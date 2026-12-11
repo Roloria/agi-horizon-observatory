@@ -78,7 +78,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 x2={x}
                 y1={topPad - 8}
                 y2={height - 16}
-                stroke="#d8ddd5"
+                stroke="var(--chart-grid)"
                 strokeWidth={1}
                 strokeDasharray="2,3"
               />
@@ -86,7 +86,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 x={x}
                 y={topPad - 14}
                 textAnchor="middle"
-                fill="#5a656a"
+                fill="var(--chart-tick)"
                 fontSize="12"
                 className="tabular-nums"
               >
@@ -101,7 +101,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
           x2={modelP50X}
           y1={topPad - 4}
           y2={height - 16}
-          stroke="#b33a2b"
+          stroke="var(--accent-bottleneck)"
           strokeWidth={1.5}
           strokeDasharray="4,3"
         />
@@ -120,8 +120,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                   y={cy - rowH / 2 + 2}
                   width={width}
                   height={rowH - 4}
-                  fill="#e6eff0"
-                  fillOpacity={0.7}
+                  fill="var(--accent-primary-soft)"
                 />
               )}
               <line
@@ -129,14 +128,14 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 x2={width}
                 y1={cy + rowH / 2}
                 y2={cy + rowH / 2}
-                stroke="#e5e8e2"
+                stroke="var(--chart-grid-minor)"
                 strokeWidth={1}
               />
 
               <text
                 x={10}
                 y={cy + 4}
-                fill={row.highlight ? '#111618' : '#354045'}
+                fill={row.highlight ? 'var(--ink-primary)' : 'var(--ink-secondary)'}
                 fontSize="13.5"
                 fontWeight={row.highlight ? '600' : '400'}
               >
@@ -148,21 +147,31 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 x2={xLate}
                 y1={cy}
                 y2={cy}
-                stroke={row.highlight ? '#194d55' : '#6e7b80'}
+                stroke={row.highlight ? 'var(--chart-series-model)' : 'var(--chart-axis)'}
                 strokeWidth={row.highlight ? 6 : 4}
-                strokeOpacity={row.highlight ? 0.35 : 0.25}
+                strokeOpacity={row.highlight ? 0.45 : 0.35}
                 strokeLinecap="round"
               />
 
-              <circle cx={xEarly} cy={cy} r={2.5} fill={row.highlight ? '#1b6b4f' : '#6e7b80'} />
-              <circle cx={xLate} cy={cy} r={2.5} fill={row.highlight ? '#194d55' : '#6e7b80'} />
+              <circle
+                cx={xEarly}
+                cy={cy}
+                r={2.5}
+                fill={row.highlight ? 'var(--accent-positive)' : 'var(--chart-axis)'}
+              />
+              <circle
+                cx={xLate}
+                cy={cy}
+                r={2.5}
+                fill={row.highlight ? 'var(--chart-series-model)' : 'var(--chart-axis)'}
+              />
 
               <circle
                 cx={xMedian}
                 cy={cy}
                 r={row.highlight ? 6 : 4.5}
-                fill={row.highlight ? '#b33a2b' : '#194d55'}
-                stroke="#ffffff"
+                fill={row.highlight ? 'var(--accent-bottleneck)' : 'var(--chart-series-model)'}
+                stroke="var(--chart-dot-stroke)"
                 strokeWidth={1.5}
               />
 
@@ -170,7 +179,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 x={width - 8}
                 y={cy + 4}
                 textAnchor="end"
-                fill={row.highlight ? '#b33a2b' : '#434e53'}
+                fill={row.highlight ? 'var(--accent-bottleneck)' : 'var(--ink-secondary)'}
                 fontSize="13"
                 fontWeight={row.highlight ? '600' : '500'}
                 className="tabular-nums"

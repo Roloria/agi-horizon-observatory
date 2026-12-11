@@ -87,7 +87,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#d8ddd5"
+                stroke="var(--chart-grid)"
                 strokeDasharray={tick === 0 ? undefined : '2,3'}
                 strokeWidth={1}
               />
@@ -95,7 +95,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                 x={pad.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#5a656a"
+                fill="var(--chart-tick)"
                 fontSize="12"
                 className="tabular-nums"
               >
@@ -105,20 +105,20 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
           );
         })}
 
-        <polygon points={bandPoints} fill="#194d55" fillOpacity={0.1} />
+        <polygon points={bandPoints} fill="var(--chart-series-model)" fillOpacity={0.14} />
 
         <polyline
           fill="none"
-          stroke="#194d55"
-          strokeOpacity={0.35}
+          stroke="var(--chart-series-model)"
+          strokeOpacity={0.45}
           strokeWidth={1.25}
           strokeDasharray="4,4"
           points={points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p80).toFixed(1)}`).join(' ')}
         />
         <polyline
           fill="none"
-          stroke="#1b6b4f"
-          strokeOpacity={0.55}
+          stroke="var(--accent-positive)"
+          strokeOpacity={0.7}
           strokeWidth={1.25}
           strokeDasharray="4,4"
           points={points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p15).toFixed(1)}`).join(' ')}
@@ -127,7 +127,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
         <path
           d={p50Path}
           fill="none"
-          stroke="#194d55"
+          stroke="var(--chart-series-model)"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />
@@ -142,8 +142,8 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                 cx={cx}
                 cy={cy}
                 r={isLast ? 5 : 3.5}
-                fill={isLast ? '#b33a2b' : '#ffffff'}
-                stroke={isLast ? '#b33a2b' : '#194d55'}
+                fill={isLast ? 'var(--accent-bottleneck)' : 'var(--bg-surface)'}
+                stroke={isLast ? 'var(--accent-bottleneck)' : 'var(--chart-series-model)'}
                 strokeWidth={2}
               />
               {isLast && (
@@ -151,7 +151,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                   x={cx - 4}
                   y={cy - 12}
                   textAnchor="end"
-                  fill="#111618"
+                  fill="var(--ink-primary)"
                   fontSize="12.5"
                   fontWeight="600"
                   className="tabular-nums"
@@ -163,7 +163,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                 x={cx}
                 y={height - 12}
                 textAnchor={i === 0 ? 'start' : isLast ? 'end' : 'middle'}
-                fill="#5a656a"
+                fill="var(--chart-tick)"
                 fontSize="12"
                 className="tabular-nums"
               >
@@ -175,11 +175,11 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
       </svg>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-1 text-[13px] text-[var(--ink-secondary)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-[2.5px] bg-[var(--accent-primary)] inline-block" />
+          <span className="w-4 h-[2.5px] bg-[var(--chart-series-model)] inline-block" />
           {t.trajectoryLegendP50}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-[10px] bg-[var(--accent-primary)]/15 border-y border-dashed border-[var(--accent-primary)]/50 inline-block" />
+          <span className="w-4 h-[10px] bg-[var(--accent-primary-soft)] border-y border-dashed border-[var(--chart-series-model)]/60 inline-block" />
           {t.trajectoryLegendBand}
         </span>
       </div>

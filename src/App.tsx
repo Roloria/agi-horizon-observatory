@@ -27,7 +27,8 @@ import { HistoricalTrajectorySection } from './components/HistoricalTrajectorySe
 import { CriticalPathChart } from './components/CriticalPathChart';
 import { ForecastTimelineChart } from './components/ForecastTimelineChart';
 import { LabsMatrixSection } from './components/LabsMatrixSection';
-import { ReportReader } from './components/ReportReader';
+import { getReportToc, ReportReader } from './components/ReportReader';
+import { SidebarNav, type ThemeMode } from './components/SidebarNav';
 
 const conditions = conditionsData as AgiCondition[];
 const labs = labsData as LabProfile[];
@@ -47,6 +48,13 @@ function getInitialLang(): Lang {
   const saved = window.localStorage.getItem('agi-obs-lang');
   if (saved === 'en' || saved === 'zh') return saved;
   return 'zh';
+}
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'dark';
+  const saved = window.localStorage.getItem('agi-obs-theme');
+  if (saved === 'light' || saved === 'dark') return saved;
+  return 'dark';
 }
 
 function buildPresetWeights(preset: WeightPreset): Record<string, number> {
@@ -97,6 +105,11 @@ function formatDisplayDate(iso: string, lang: Lang): string {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>('overview');
+  const [activeReportSection, setActiveReportSection] = useState<string>('');
   const [selectedConditionId, setSelectedConditionId] = useState<string>(
     snapshot.criticalPathConditionId || conditions[0].id
   );
@@ -111,6 +124,50 @@ export default function App() {
 
   const t = UI_COPY[lang];
   const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+  const reportChapters = useMemo(() => getReportToc(lang), [lang]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('agi-obs-theme', theme);
+    } catch {
+      // ignore storage failure
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const sectionIds = ['overview', 'trajectory', 'conditions', 'labs', 'forecasts', 'report'];
+    const handleScroll = () => {
+      const anchorOffset = window.innerWidth >= 1024 ? 140 : 180;
+      let currentMain = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= anchorOffset) {
+          currentMain = id;
+        }
+      }
+      setActiveSection(currentMain);
+
+      if (currentMain === 'report' && reportChapters.length > 0) {
+        let currentSub = reportChapters[0].id;
+        for (const ch of reportChapters) {
+          const el = document.getElementById(ch.id);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= anchorOffset + 20) {
+            currentSub = ch.id;
+          }
+        }
+        setActiveReportSection(currentSub);
+      } else {
+        setActiveReportSection('');
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [reportChapters]);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -181,94 +238,29 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--ink-primary)]">
-      {/* Compact single-line masthead navigation */}
-      <header className="sticky top-0 z-30 bg-[var(--bg-paper)]/95 backdrop-blur-xs border-b border-[var(--border-hairline)]">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <a
-            href="#overview"
-            className="font-editorial text-[20px] sm:text-[22px] font-bold tracking-tight text-[var(--ink-primary)] shrink-0"
-          >
-            {t.brand}
-          </a>
+    <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--ink-primary)] lg:flex">
+      <SidebarNav
+        lang={lang}
+        onChangeLang={setLang}
+        theme={theme}
+        onChangeTheme={setTheme}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+        mobileOpen={mobileMenuOpen}
+        onSetMobileOpen={setMobileMenuOpen}
+        activeSection={activeSection}
+        activeReportSection={activeReportSection}
+        reportChapters={reportChapters}
+        p50Days={liveModel.p50Days}
+        targetP50Date={liveModel.targetDates.p50}
+        asOfDate={effectiveAsOfDate}
+        githubRepoUrl={GITHUB_REPO_URL}
+      />
 
-          <nav
-            aria-label={lang === 'zh' ? '主导航' : 'Primary Navigation'}
-            className="hidden lg:flex items-center gap-6 text-[14px] font-medium text-[var(--ink-secondary)]"
-          >
-            <a href="#overview" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.overview}
-            </a>
-            <a href="#trajectory" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.trajectory}
-            </a>
-            <a href="#conditions" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.conditions}
-            </a>
-            <a href="#labs" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.labs}
-            </a>
-            <a href="#forecasts" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.forecasts}
-            </a>
-            <a href="#report" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
-              {t.nav.report}
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <span className="hidden sm:inline text-[13px] text-[var(--ink-muted)] tabular-nums">
-              {t.asOfLabel}: {effectiveAsOfDate}
-            </span>
-
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
-            >
-              GitHub
-              <ExternalLink className="w-3 h-3" />
-            </a>
-
-            {/* Connected Bilingual Toggle */}
-            <div
-              role="group"
-              aria-label="Language switch"
-              className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-surface)] divide-x divide-[var(--border-hairline)]"
-            >
-              <button
-                type="button"
-                onClick={() => setLang('zh')}
-                aria-pressed={lang === 'zh'}
-                className={`px-2.5 py-1 text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
-                  lang === 'zh'
-                    ? 'bg-[var(--accent-primary)] text-white'
-                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
-                }`}
-              >
-                中文
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-pressed={lang === 'en'}
-                className={`px-2.5 py-1 text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
-                  lang === 'en'
-                    ? 'bg-[var(--accent-primary)] text-white'
-                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-[1160px] mx-auto px-5 sm:px-8">
-        {/* SECTION 1: Immediate Observatory Countdown Dashboard */}
-        <section id="overview" className="pt-10 pb-14">
+      <div className="flex-1 min-w-0">
+        <main className="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10">
+          {/* SECTION 1: Immediate Observatory Countdown Dashboard */}
+          <section id="overview" className="pt-8 lg:pt-10 pb-14 scroll-mt-16 lg:scroll-mt-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
               <h1 className="text-[32px] sm:text-[42px] font-semibold text-[var(--ink-primary)] leading-[1.15]">
@@ -485,7 +477,7 @@ export default function App() {
         />
 
         {/* SECTION 2: 8 AGI Maturity Conditions + Critical Path + Embedded Weight Sensitivity */}
-        <section id="conditions" className="py-14 border-t border-[var(--border-hairline)]">
+        <section id="conditions" className="py-14 border-t border-[var(--border-hairline)] scroll-mt-16 lg:scroll-mt-4">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
             <div>
               <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
@@ -536,7 +528,7 @@ export default function App() {
                       onClick={() => applyPreset(item.id)}
                       className={`px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
                         preset === item.id
-                          ? 'bg-[var(--accent-primary)] text-white'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]'
                           : 'bg-[var(--bg-paper)] text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
                       }`}
                     >
@@ -734,7 +726,7 @@ export default function App() {
         <LabsMatrixSection labs={labs} lang={lang} />
 
         {/* SECTION 4: External Forecast Calibration Panel */}
-        <section id="forecasts" className="py-14 border-t border-[var(--border-hairline)]">
+        <section id="forecasts" className="py-14 border-t border-[var(--border-hairline)] scroll-mt-16 lg:scroll-mt-4">
           <div className="mb-7">
             <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
               {t.forecastsTitle}
@@ -820,7 +812,7 @@ export default function App() {
       </main>
 
       <footer className="mt-10 border-t border-[var(--border-strong)] bg-[var(--bg-subtle)]/70">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 text-[14px] text-[var(--ink-secondary)]">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 text-[14px] text-[var(--ink-secondary)]">
           <div className="md:col-span-6 space-y-2">
             <div className="font-editorial text-[18px] font-bold text-[var(--ink-primary)]">
               {t.footerTitle}
@@ -856,6 +848,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

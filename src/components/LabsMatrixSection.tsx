@@ -33,7 +33,7 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs, lang
   ];
 
   return (
-    <section id="labs" className="py-14 border-t border-[var(--border-hairline)]">
+    <section id="labs" className="py-14 border-t border-[var(--border-hairline)] scroll-mt-16 lg:scroll-mt-4">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
@@ -60,7 +60,7 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs, lang
                 onClick={() => setFilter(tab.key)}
                 className={`px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[var(--accent-primary)] text-white'
+                    ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -113,7 +113,7 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs, lang
                     <td className="py-3.5 px-4 align-top">
                       <div className="font-semibold text-[var(--accent-primary)]">{lab.flagship}</div>
                       <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-                        {lab.secondaryModels}
+                        {en?.secondaryModels ?? lab.secondaryModels}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top text-[14px] text-[var(--ink-secondary)]">

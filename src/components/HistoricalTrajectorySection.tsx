@@ -89,13 +89,13 @@ const COPY = {
   },
 } as const;
 
-const LANDMARK_LABELS: Record<string, { zh: string; en: string }> = {
+const LANDMARK_LABELS: Record<string, { zh: string; en: string; minSpan?: boolean }> = {
   '2020-09-01': { zh: 'GPT-3', en: 'GPT-3' },
   '2022-12-15': { zh: 'ChatGPT', en: 'ChatGPT' },
   '2023-04-15': { zh: 'GPT-4', en: 'GPT-4' },
   '2024-10-01': { zh: 'o1', en: 'o1' },
   '2025-02-01': { zh: 'DeepSeek-R1', en: 'DeepSeek-R1' },
-  '2026-06-15': { zh: 'METR 16h', en: 'METR 16h' },
+  '2026-06-15': { zh: 'METR 16h', en: 'METR 16h', minSpan: true },
   '2026-12-12': { zh: 'GPT-6 / Claude 5', en: 'GPT-6 / Claude 5' },
 };
 
@@ -381,7 +381,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
   };
 
   return (
-    <section id="trajectory" className="py-14 border-t border-[var(--border-hairline)]">
+    <section id="trajectory" className="py-14 border-t border-[var(--border-hairline)] scroll-mt-16 lg:scroll-mt-4">
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
         <div>
@@ -415,7 +415,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                 onClick={() => setRange(opt.id)}
                 className={`px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
                   range === opt.id
-                    ? 'bg-[var(--accent-primary)] text-white'
+                    ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-ink)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -444,7 +444,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                 onClick={() => setYMode(opt.id)}
                 className={`px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
                   yMode === opt.id
-                    ? 'bg-[var(--ink-primary)] text-white'
+                    ? 'bg-[var(--ink-primary)] text-[var(--bg-paper)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -477,22 +477,22 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
             {renderMetricPill(
               lang === 'zh' ? '本观测站 P50' : 'Observatory P50',
-              '#194d55',
+              'var(--chart-series-model)',
               activePoint.modelP50,
               activePoint.modelP15,
               activePoint.modelP80
             )}
             {renderMetricPill(
               'Metaculus Q5121',
-              '#b33a2b',
+              'var(--chart-series-q5121)',
               activePoint.metaculus5121,
               activePoint.metaculus5121Low,
               activePoint.metaculus5121High
             )}
-            {renderMetricPill('Metaculus Q3479', '#1b6b4f', activePoint.metaculus3479)}
+            {renderMetricPill('Metaculus Q3479', 'var(--chart-series-q3479)', activePoint.metaculus3479)}
             {renderMetricPill(
               lang === 'zh' ? '实验室领袖共识' : 'Lab Leaders',
-              '#54647a',
+              'var(--chart-series-leaders)',
               activePoint.labLeaders
             )}
           </div>
@@ -501,10 +501,10 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
         {/* Series Visibility Toggles */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-[13.5px]">
           {[
-            { key: 'model' as const, label: t.seriesModel, color: '#194d55', dashed: false },
-            { key: 'q5121' as const, label: t.seriesQ5121, color: '#b33a2b', dashed: false },
-            { key: 'q3479' as const, label: t.seriesQ3479, color: '#1b6b4f', dashed: false },
-            { key: 'leaders' as const, label: t.seriesLeaders, color: '#54647a', dashed: true },
+            { key: 'model' as const, label: t.seriesModel, color: 'var(--chart-series-model)', dashed: false },
+            { key: 'q5121' as const, label: t.seriesQ5121, color: 'var(--chart-series-q5121)', dashed: false },
+            { key: 'q3479' as const, label: t.seriesQ3479, color: 'var(--chart-series-q3479)', dashed: false },
+            { key: 'leaders' as const, label: t.seriesLeaders, color: 'var(--chart-series-leaders)', dashed: true },
           ].map((s) => {
             const on = visible[s.key];
             return (
@@ -559,7 +559,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                     x2={width - pad.right}
                     y1={y}
                     y2={y}
-                    stroke="#e2e6df"
+                    stroke="var(--chart-grid)"
                     strokeDasharray={tick === minY ? undefined : '2,3'}
                     strokeWidth={1}
                   />
@@ -567,7 +567,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                     x={pad.left - 10}
                     y={y + 4}
                     textAnchor="end"
-                    fill="#5a656a"
+                    fill="var(--chart-tick)"
                     fontSize="12"
                     className="tabular-nums"
                   >
@@ -581,7 +581,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
             <text
               x={pad.left}
               y={14}
-              fill="#5a656a"
+              fill="var(--chart-tick)"
               fontSize="12"
               fontWeight="500"
             >
@@ -596,14 +596,14 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                   x2={tk.x}
                   y1={pad.top}
                   y2={height - pad.bottom}
-                  stroke="#eef0eb"
+                  stroke="var(--chart-grid-minor)"
                   strokeWidth={1}
                 />
                 <text
                   x={tk.x}
                   y={height - pad.bottom + 20}
                   textAnchor="middle"
-                  fill="#5a656a"
+                  fill="var(--chart-tick)"
                   fontSize="12"
                   className="tabular-nums"
                 >
@@ -620,15 +620,15 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                   y1={yOf(minX)}
                   x2={xOf(maxX)}
                   y2={yOf(maxX)}
-                  stroke="#8b959a"
+                  stroke="var(--chart-axis)"
                   strokeWidth={1.25}
                   strokeDasharray="5,4"
                 />
                 <text
-                  x={xOf(maxX) - 6}
-                  y={yOf(maxX) - 8}
-                  textAnchor="end"
-                  fill="#5a656a"
+                  x={xOf(minX) + 8}
+                  y={Math.min(height - pad.bottom - 8, yOf(minX) - 6)}
+                  textAnchor="start"
+                  fill="var(--chart-tick)"
                   fontSize="11.5"
                 >
                   {t.presentDiagonal}
@@ -638,10 +638,10 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
 
             {/* Uncertainty Bands */}
             {visible.q5121 && q5121Band && (
-              <polygon points={q5121Band} fill="#b33a2b" fillOpacity={0.09} />
+              <polygon points={q5121Band} fill="var(--chart-series-q5121)" fillOpacity={0.11} />
             )}
             {visible.model && modelBand && (
-              <polygon points={modelBand} fill="#194d55" fillOpacity={0.14} />
+              <polygon points={modelBand} fill="var(--chart-series-model)" fillOpacity={0.16} />
             )}
 
             {/* Curves */}
@@ -649,7 +649,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
               <path
                 d={leadersPath}
                 fill="none"
-                stroke="#54647a"
+                stroke="var(--chart-series-leaders)"
                 strokeWidth={1.75}
                 strokeDasharray="5,4"
                 strokeLinejoin="round"
@@ -659,7 +659,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
               <path
                 d={q3479Path}
                 fill="none"
-                stroke="#1b6b4f"
+                stroke="var(--chart-series-q3479)"
                 strokeWidth={2}
                 strokeLinejoin="round"
               />
@@ -668,7 +668,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
               <path
                 d={q5121Path}
                 fill="none"
-                stroke="#b33a2b"
+                stroke="var(--chart-series-q5121)"
                 strokeWidth={2.5}
                 strokeLinejoin="round"
               />
@@ -677,48 +677,55 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
               <path
                 d={modelPath}
                 fill="none"
-                stroke="#194d55"
+                stroke="var(--chart-series-model)"
                 strokeWidth={3}
                 strokeLinejoin="round"
               />
             )}
 
-            {/* Landmark Event Ticks along bottom axis */}
-            {filtered.map((pt) => {
-              const mark = LANDMARK_LABELS[pt.date];
-              const xv = toDecYear(pt.date);
-              if (!mark || xv === null) return null;
-              const cx = xOf(xv);
-              const isSelected = pt.date === activePoint.date;
-              return (
-                <g key={pt.date}>
-                  <line
-                    x1={cx}
-                    x2={cx}
-                    y1={height - pad.bottom}
-                    y2={height - pad.bottom + 5}
-                    stroke={isSelected ? '#194d55' : '#9aa4a8'}
-                    strokeWidth={isSelected ? 2 : 1}
-                  />
-                  <text
-                    x={cx}
-                    y={height - 10}
-                    textAnchor={
-                      pt.date === filtered[0]?.date
-                        ? 'start'
-                        : pt.date === filtered[filtered.length - 1]?.date
-                          ? 'end'
-                          : 'middle'
-                    }
-                    fill={isSelected ? '#111618' : '#5a656a'}
-                    fontSize="11.5"
-                    fontWeight={isSelected ? '600' : '400'}
-                  >
-                    {lang === 'en' ? mark.en : mark.zh}
-                  </text>
-                </g>
-              );
-            })}
+            {/* Landmark Event Ticks along bottom axis (skip crowded ticks when zoomed out) */}
+            {(() => {
+              let lastShownX = -Infinity;
+              return filtered.map((pt) => {
+                const mark = LANDMARK_LABELS[pt.date];
+                const xv = toDecYear(pt.date);
+                if (!mark || xv === null) return null;
+                if (mark.minSpan && range !== 'observatory') return null;
+                const cx = xOf(xv);
+                const isLast = pt.date === filtered[filtered.length - 1]?.date;
+                if (!isLast && cx - lastShownX < 62) return null;
+                lastShownX = cx;
+                const isSelected = pt.date === activePoint.date;
+                return (
+                  <g key={pt.date}>
+                    <line
+                      x1={cx}
+                      x2={cx}
+                      y1={height - pad.bottom}
+                      y2={height - pad.bottom + 5}
+                      stroke={isSelected ? 'var(--chart-series-model)' : 'var(--chart-axis)'}
+                      strokeWidth={isSelected ? 2 : 1}
+                    />
+                    <text
+                      x={cx}
+                      y={height - 10}
+                      textAnchor={
+                        pt.date === filtered[0]?.date
+                          ? 'start'
+                          : isLast
+                            ? 'end'
+                            : 'middle'
+                      }
+                      fill={isSelected ? 'var(--ink-primary)' : 'var(--chart-tick)'}
+                      fontSize="11.5"
+                      fontWeight={isSelected ? '600' : '400'}
+                    >
+                      {lang === 'en' ? mark.en : mark.zh}
+                    </text>
+                  </g>
+                );
+              });
+            })()}
 
             {/* Active Hover/Selected Crosshair */}
             <line
@@ -726,18 +733,18 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
               x2={activeX}
               y1={pad.top}
               y2={height - pad.bottom}
-              stroke="#111618"
+              stroke="var(--ink-primary)"
               strokeWidth={1.25}
               strokeDasharray="3,3"
-              strokeOpacity={0.65}
+              strokeOpacity={0.55}
             />
 
             {/* Active Dots on Crosshair */}
             {[
-              { show: visible.leaders, iso: activePoint.labLeaders, color: '#54647a', r: 4 },
-              { show: visible.q3479, iso: activePoint.metaculus3479, color: '#1b6b4f', r: 4.5 },
-              { show: visible.q5121, iso: activePoint.metaculus5121, color: '#b33a2b', r: 5 },
-              { show: visible.model, iso: activePoint.modelP50, color: '#194d55', r: 5.5 },
+              { show: visible.leaders, iso: activePoint.labLeaders, color: 'var(--chart-series-leaders)', r: 4 },
+              { show: visible.q3479, iso: activePoint.metaculus3479, color: 'var(--chart-series-q3479)', r: 4.5 },
+              { show: visible.q5121, iso: activePoint.metaculus5121, color: 'var(--chart-series-q5121)', r: 5 },
+              { show: visible.model, iso: activePoint.modelP50, color: 'var(--chart-series-model)', r: 5.5 },
             ].map((dot, idx) => {
               const yv = valOf(activePoint, dot.iso);
               if (!dot.show || yv === null) return null;
@@ -748,7 +755,7 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
                   cy={yOf(yv)}
                   r={dot.r}
                   fill={dot.color}
-                  stroke="#ffffff"
+                  stroke="var(--chart-dot-stroke)"
                   strokeWidth={2}
                 />
               );

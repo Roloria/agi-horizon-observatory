@@ -63,7 +63,7 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
                   </span>
                 </div>
 
-                <div className="md:col-span-6">
+                <div className="md:col-span-5">
                   <div className="h-3 w-full bg-[var(--bg-subtle)] relative overflow-hidden">
                     <div
                       className="h-full transition-[width] duration-200 ease-out"
@@ -72,14 +72,14 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
                         backgroundColor: item.isHardBottleneck
                           ? 'var(--accent-bottleneck)'
                           : isBottleneck
-                            ? '#c96f44'
+                            ? 'var(--chart-bar-warn)'
                             : 'var(--accent-primary)',
                       }}
                     />
                   </div>
                 </div>
 
-                <div className="md:col-span-2 md:text-right tabular-nums">
+                <div className="md:col-span-3 md:text-right tabular-nums whitespace-nowrap">
                   <span
                     className={`text-[15px] font-semibold ${
                       item.isHardBottleneck

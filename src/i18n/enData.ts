@@ -18,6 +18,7 @@ export interface ConditionTranslation {
 
 export interface LabTranslation {
   name: string;
+  secondaryModels?: string;
   tier: string;
   weights: string;
   contextWindow: string;
@@ -405,6 +406,7 @@ export const LAB_EN: Record<string, LabTranslation> = {
   },
   qwen: {
     name: 'Alibaba (Qwen)',
+    secondaryModels: 'Qwen4 open-weight smaller variants',
     tier: 'China Tier-1',
     weights: 'Hybrid (Closed apex + Open variants)',
     contextWindow: '1M tokens',
@@ -459,6 +461,7 @@ export const LAB_EN: Record<string, LabTranslation> = {
   },
   'moonshot-kimi': {
     name: 'Moonshot AI (Kimi)',
+    secondaryModels: 'Kimi K3 (2.8T open-weight generation)',
     tier: 'China Tier-1',
     weights: 'Hybrid (K3 open + K3.1 Pro commercial)',
     contextWindow: '1M tokens',
@@ -477,6 +480,7 @@ export const LAB_EN: Record<string, LabTranslation> = {
   },
   minimax: {
     name: 'MiniMax',
+    secondaryModels: 'MiniMax multimodal voice & video suite',
     tier: 'China Tier-1',
     weights: 'Closed API led (aggressive pricing)',
     contextWindow: '1M tokens',
@@ -597,14 +601,26 @@ export const CHANGELOG_EN: Record<string, ChangelogTranslation> = {
 export const UI_COPY = {
   zh: {
     brand: 'AGI 观测站',
+    brandShort: 'AGI',
     pageTitle: 'AGI 观测站 · 全球大模型进展与通用人工智能倒计时研究',
     nav: {
       overview: '倒计时总览',
       trajectory: '历史轨迹',
-      conditions: '8 维条件',
-      labs: '大模型矩阵',
-      forecasts: '预测校准',
-      report: '研究报告',
+      conditions: '8 维成熟条件',
+      labs: '全球大模型矩阵',
+      forecasts: '外部预测校准',
+      report: '深度研究报告',
+    },
+    sidebar: {
+      miniLabel: '基准 P50 倒计时',
+      collapse: '收起侧栏',
+      expand: '展开导航',
+      themeLabel: '显示主题',
+      themeDark: '深色',
+      themeLight: '日间',
+      openMenu: '打开导航菜单',
+      closeMenu: '关闭导航菜单',
+      reportChapters: '报告章节',
     },
     asOfLabel: '观测基准',
     heroHeading: '距离经济与科研级 AGI 预计还需',
@@ -726,7 +742,8 @@ export const UI_COPY = {
     githubRepoLink: 'GitHub 开源仓库',
   },
   en: {
-    brand: 'AGI Horizon Observatory',
+    brand: 'AGI Observatory',
+    brandShort: 'AGI',
     pageTitle: 'AGI Horizon Observatory · Global Frontier AI & Countdown Research',
     nav: {
       overview: 'Countdown',
@@ -734,7 +751,18 @@ export const UI_COPY = {
       conditions: '8 Conditions',
       labs: 'Global Labs',
       forecasts: 'Benchmarks',
-      report: 'Report',
+      report: 'Research Report',
+    },
+    sidebar: {
+      miniLabel: 'Baseline P50',
+      collapse: 'Collapse',
+      expand: 'Expand',
+      themeLabel: 'Theme',
+      themeDark: 'Dark',
+      themeLight: 'Light',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      reportChapters: 'Report Chapters',
     },
     asOfLabel: 'Baseline',
     heroHeading: 'Estimated Time to Economic & Scientific AGI',
