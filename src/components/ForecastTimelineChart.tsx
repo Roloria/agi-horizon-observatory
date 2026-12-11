@@ -1,11 +1,13 @@
 import React from 'react';
 import type { ExternalForecast } from '../types/data';
+import { FORECAST_EN, UI_COPY, type Lang } from '../i18n/enData';
 
 interface ForecastTimelineChartProps {
   forecasts: ExternalForecast[];
   modelP15Date: string;
   modelP50Date: string;
   modelP80Date: string;
+  lang: Lang;
 }
 
 function dateToDecimalYear(iso: string): number {
@@ -18,11 +20,13 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
   modelP15Date,
   modelP50Date,
   modelP80Date,
+  lang,
 }) => {
+  const t = UI_COPY[lang];
   const rows = [
     {
       id: 'our-model',
-      label: '本观测站综合模型（8 维 + 校准）',
+      label: t.ourModelRow,
       early: dateToDecimalYear(modelP15Date),
       median: dateToDecimalYear(modelP50Date),
       late: dateToDecimalYear(modelP80Date),
@@ -31,7 +35,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
     },
     ...forecasts.map((f) => ({
       id: f.id,
-      label: f.source,
+      label: lang === 'en' ? FORECAST_EN[f.id]?.source ?? f.source : f.source,
       early: dateToDecimalYear(f.earlyDate),
       median: dateToDecimalYear(f.medianDate),
       late: dateToDecimalYear(f.lateDate),
@@ -45,7 +49,7 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
   const ticks = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
 
   const width = 920;
-  const leftCol = 250;
+  const leftCol = 285;
   const rightPad = 76;
   const topPad = 34;
   const rowH = 38;
@@ -63,9 +67,8 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
         viewBox={`0 0 ${width} ${height}`}
         className="w-full min-w-[680px] h-auto"
         role="img"
-        aria-label="本模型与外部权威 AGI 时间线预测区间对照图"
+        aria-label={t.forecastsTitle}
       >
-        {/* Year ticks & vertical grid */}
         {ticks.map((yr) => {
           const x = xOf(yr);
           return (
@@ -93,7 +96,6 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
           );
         })}
 
-        {/* Vertical reference line for Our Model P50 */}
         <line
           x1={modelP50X}
           x2={modelP50X}
@@ -104,7 +106,6 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
           strokeDasharray="4,3"
         />
 
-        {/* Forecast rows */}
         {rows.map((row, idx) => {
           const cy = topPad + idx * rowH + rowH / 2;
           const xEarly = xOf(row.early);
@@ -132,7 +133,6 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 strokeWidth={1}
               />
 
-              {/* Label */}
               <text
                 x={10}
                 y={cy + 4}
@@ -143,7 +143,6 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 {row.label}
               </text>
 
-              {/* Early to Late Range Whisker */}
               <line
                 x1={xEarly}
                 x2={xLate}
@@ -155,11 +154,9 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 strokeLinecap="round"
               />
 
-              {/* End ticks */}
               <circle cx={xEarly} cy={cy} r={2.5} fill={row.highlight ? '#1b6b4f' : '#6e7b80'} />
               <circle cx={xLate} cy={cy} r={2.5} fill={row.highlight ? '#194d55' : '#6e7b80'} />
 
-              {/* Median Diamond / Circle */}
               <circle
                 cx={xMedian}
                 cy={cy}
@@ -169,7 +166,6 @@ export const ForecastTimelineChart: React.FC<ForecastTimelineChartProps> = ({
                 strokeWidth={1.5}
               />
 
-              {/* Median date text at right */}
               <text
                 x={width - 8}
                 y={cy + 4}

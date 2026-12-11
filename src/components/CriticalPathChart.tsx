@@ -1,18 +1,21 @@
 import React from 'react';
 import type { ConditionHorizonBreakdown } from '../../shared/agi-engine.mjs';
+import { CONDITION_EN, UI_COPY, type Lang } from '../i18n/enData';
 
 interface CriticalPathChartProps {
   breakdown: ConditionHorizonBreakdown[];
   selectedId: string;
   onSelect: (id: string) => void;
+  lang: Lang;
 }
 
 export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
   breakdown,
   selectedId,
   onSelect,
+  lang,
 }) => {
-  // Sort descending by remaining baseYears so the slowest critical-path bottlenecks appear at top
+  const t = UI_COPY[lang];
   const sorted = [...breakdown].sort((a, b) => b.baseYears - a.baseYears);
   const maxYears = Math.max(4.5, ...sorted.map((d) => d.baseYears)) * 1.08;
 
@@ -20,10 +23,10 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
     <div className="w-full">
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
         <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
-          关键路径剩余年数排序（木桶短板视图）
+          {t.criticalPathTitle}
         </h3>
         <span className="text-[14px] text-[var(--ink-muted)]">
-          点击任意维度展开基准数据与卡点详情
+          {t.criticalPathHint}
         </span>
       </div>
 
@@ -33,28 +36,29 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
           const isBottleneck = item.isHardBottleneck || item.baseYears >= 3.0;
           const barPct = Math.min(100, (item.baseYears / maxYears) * 100);
           const readinessPct = Math.round((item.score / item.threshold) * 100);
+          const label = lang === 'en' ? CONDITION_EN[item.id]?.shortName ?? item.shortName : item.shortName;
 
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => onSelect(item.id)}
-              className={`w-full text-left py-3.5 px-3 -mx-3 rounded-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
+              className={`w-full text-left py-3.5 px-3 -mx-3 rounded-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] cursor-pointer ${
                 isSelected ? 'bg-[var(--bg-subtle)]' : 'hover:bg-[var(--bg-subtle)]/60'
               }`}
             >
               <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center">
                 <div className="md:col-span-4 flex flex-col">
                   <span className="text-[15px] font-medium text-[var(--ink-primary)] leading-snug">
-                    {item.shortName}
+                    {label}
                     {item.isHardBottleneck && (
                       <span className="ml-2 text-[13px] font-semibold text-[var(--accent-bottleneck)]">
-                        最慢关键路径
+                        {t.slowestBadge}
                       </span>
                     )}
                   </span>
                   <span className="text-[13px] text-[var(--ink-muted)] tabular-nums">
-                    当前 {item.score} / 门槛 {item.threshold}（达标度 {readinessPct}% · 权重 {Math.round(item.normalizedWeight * 100)}%）
+                    {t.currentWord} {item.score} / {t.thresholdWord} {item.threshold} ({t.readinessPctWord} {readinessPct}% · {t.weightPrefix} {Math.round(item.normalizedWeight * 100)}%)
                   </span>
                 </div>
 
@@ -82,10 +86,12 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
                         : 'text-[var(--ink-primary)]'
                     }`}
                   >
-                    还需 {item.baseYears.toFixed(2)} 年
+                    {t.needPrefix ? `${t.needPrefix} ` : ''}
+                    {item.baseYears.toFixed(2)} {t.yearsUnit}
                   </span>
                   <span className="block text-[13px] text-[var(--ink-muted)]">
-                    约 {item.baseDays.toLocaleString('zh-CN')} 天
+                    {t.approxDaysPrefix}
+                    {item.baseDays.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US')} {t.daysUnit.toLowerCase()}
                   </span>
                 </div>
               </div>

@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import type { LabProfile } from '../types/data';
+import { LAB_EN, UI_COPY, type Lang } from '../i18n/enData';
 
 interface LabsMatrixSectionProps {
   labs: LabProfile[];
+  lang: Lang;
 }
 
 type FilterKey = 'ALL' | 'US' | 'CN' | 'OPEN';
 
-export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) => {
+export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs, lang }) => {
+  const t = UI_COPY[lang];
   const [filter, setFilter] = useState<FilterKey>('ALL');
   const [expandedId, setExpandedId] = useState<string>(labs[0]?.id ?? 'openai');
 
@@ -20,12 +23,12 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
   });
 
   const tabs: Array<{ key: FilterKey; label: string }> = [
-    { key: 'ALL', label: `全部实验室 (${labs.length})` },
-    { key: 'US', label: `美国第一梯队 (${labs.filter((l) => l.region === 'US').length})` },
-    { key: 'CN', label: `中国第一梯队 (${labs.filter((l) => l.region === 'CN').length})` },
+    { key: 'ALL', label: `${t.tabAll} (${labs.length})` },
+    { key: 'US', label: `${t.tabUS} (${labs.filter((l) => l.region === 'US').length})` },
+    { key: 'CN', label: `${t.tabCN} (${labs.filter((l) => l.region === 'CN').length})` },
     {
       key: 'OPEN',
-      label: `开源与混合路线 (${labs.filter((l) => l.weights.includes('开源') || l.weights.includes('混合')).length})`,
+      label: `${t.tabOpen} (${labs.filter((l) => l.weights.includes('开源') || l.weights.includes('混合')).length})`,
     },
   ];
 
@@ -34,17 +37,16 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
-            全球 11 家 AI 大模型实验室最新进展矩阵
+            {t.labsTitle}
           </h2>
           <p className="mt-2 text-[16px] text-[var(--ink-secondary)] editorial-prose">
-            覆盖美国五强与中国六强截至 2026 年 12 月的最新旗舰型号、核心架构创新与公开基准表现。点击任意行查看详细技术档案。
+            {t.labsSubtitle}
           </p>
         </div>
 
-        {/* Connected segmented control (non-button cluster) */}
         <div
           role="tablist"
-          aria-label="按地区或开源策略筛选大模型实验室"
+          aria-label={t.labsTitle}
           className="inline-flex flex-wrap border border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-x divide-[var(--border-hairline)] self-start"
         >
           {tabs.map((tab) => {
@@ -69,22 +71,31 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
         </div>
       </div>
 
-      {/* Editorial data matrix table */}
       <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-x-auto">
         <table className="w-full min-w-[780px] border-collapse text-left">
           <thead>
             <tr className="border-b border-[var(--border-strong)] bg-[var(--bg-subtle)]/70 text-[14px] text-[var(--ink-secondary)]">
-              <th className="py-3 px-4 font-semibold">实验室 / 阵营</th>
-              <th className="py-3 px-4 font-semibold">最新旗舰型号</th>
-              <th className="py-3 px-4 font-semibold">权重策略</th>
-              <th className="py-3 px-4 font-semibold">上下文</th>
-              <th className="py-3 px-4 font-semibold">代表架构与前沿指标</th>
-              <th className="py-3 px-4 font-semibold text-right">档案</th>
+              <th className="py-3 px-4 font-semibold">{t.colLab}</th>
+              <th className="py-3 px-4 font-semibold">{t.colFlagship}</th>
+              <th className="py-3 px-4 font-semibold">{t.colWeights}</th>
+              <th className="py-3 px-4 font-semibold">{t.colContext}</th>
+              <th className="py-3 px-4 font-semibold">{t.colArch}</th>
+              <th className="py-3 px-4 font-semibold text-right">{t.colDossier}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border-hairline)] text-[15px]">
             {filtered.map((lab) => {
               const isExpanded = expandedId === lab.id;
+              const en = lang === 'en' ? LAB_EN[lab.id] : undefined;
+              const name = en?.name ?? lab.name;
+              const weights = en?.weights ?? lab.weights;
+              const contextWindow = en?.contextWindow ?? lab.contextWindow;
+              const architecture = en?.architecture ?? lab.architecture;
+              const headlineMetrics = en?.headlineMetrics ?? lab.headlineMetrics;
+              const coreEdge = en?.coreEdge ?? lab.coreEdge;
+              const latestMilestone = en?.latestMilestone ?? lab.latestMilestone;
+              const agiStance = en?.agiStance ?? lab.agiStance;
+
               return (
                 <React.Fragment key={lab.id}>
                   <tr
@@ -94,9 +105,9 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
                     }`}
                   >
                     <td className="py-3.5 px-4 align-top">
-                      <div className="font-semibold text-[var(--ink-primary)]">{lab.name}</div>
+                      <div className="font-semibold text-[var(--ink-primary)]">{name}</div>
                       <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-                        {lab.region === 'US' ? '美国' : '中国'} · {lab.releaseWindow}
+                        {lab.region === 'US' ? t.regionUS : t.regionCN} · {lab.releaseWindow}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top">
@@ -106,22 +117,22 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top text-[14px] text-[var(--ink-secondary)]">
-                      {lab.weights}
+                      {weights}
                     </td>
                     <td className="py-3.5 px-4 align-top text-[14px] text-[var(--ink-primary)] tabular-nums">
-                      {lab.contextWindow}
+                      {contextWindow}
                     </td>
                     <td className="py-3.5 px-4 align-top">
                       <div className="text-[14px] text-[var(--ink-primary)] font-medium">
-                        {lab.headlineMetrics[0]?.benchmark}：{lab.headlineMetrics[0]?.value}
+                        {headlineMetrics[0]?.benchmark}: {headlineMetrics[0]?.value}
                       </div>
                       <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-                        {lab.architecture}
+                        {architecture}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top text-right">
                       <span className="inline-flex items-center gap-1 text-[14px] text-[var(--accent-primary)] font-medium">
-                        {isExpanded ? '收起' : '详情'}
+                        {isExpanded ? t.collapse : t.details}
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </span>
                     </td>
@@ -134,26 +145,26 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
                           <div className="lg:col-span-7 space-y-3">
                             <div>
                               <span className="text-[13px] font-semibold text-[var(--ink-muted)]">
-                                核心差异化优势
+                                {t.edgeLabel}
                               </span>
                               <p className="mt-1 text-[15px] text-[var(--ink-primary)]">
-                                {lab.coreEdge}
+                                {coreEdge}
                               </p>
                             </div>
                             <div>
                               <span className="text-[13px] font-semibold text-[var(--ink-muted)]">
-                                2026 年末关键里程碑
+                                {t.milestoneLabel}
                               </span>
                               <p className="mt-1 text-[15px] text-[var(--ink-primary)]">
-                                {lab.latestMilestone}
+                                {latestMilestone}
                               </p>
                             </div>
                             <div>
                               <span className="text-[13px] font-semibold text-[var(--ink-muted)]">
-                                AGI 路线与时间表立场
+                                {t.stanceLabel}
                               </span>
                               <p className="mt-1 text-[15px] text-[var(--ink-secondary)]">
-                                {lab.agiStance}
+                                {agiStance}
                               </p>
                             </div>
                           </div>
@@ -161,10 +172,10 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
                           <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[var(--border-hairline)] pt-4 lg:pt-0 lg:pl-6 flex flex-col justify-between">
                             <div>
                               <span className="text-[13px] font-semibold text-[var(--ink-muted)]">
-                                核心基准与架构观测指标
+                                {t.metricsLabel}
                               </span>
                               <dl className="mt-2 divide-y divide-[var(--border-hairline)]">
-                                {lab.headlineMetrics.map((m) => (
+                                {headlineMetrics.map((m) => (
                                   <div
                                     key={m.benchmark}
                                     className="py-2 flex items-baseline justify-between gap-4 text-[14px]"
@@ -184,7 +195,7 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-primary)] hover:underline"
                               >
-                                访问官方主页与技术公告
+                                {t.visitLabLink}
                                 <ExternalLink className="w-3.5 h-3.5" />
                               </a>
                             </div>
@@ -200,22 +211,21 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs }) =>
         </table>
       </div>
 
-      {/* Bilateral US-China & Closed vs Open concise synthesis */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[var(--border-hairline)]">
         <div>
           <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
-            中美双极代差研判：从单点落后转向结构互补
+            {t.usCnTitle}
           </h3>
           <p className="mt-2 text-[15px] text-[var(--ink-secondary)]">
-            美国五强在 ARC-AGI-2 顶层抽象推理、OSWorld 桌面操控、长程自主软件工程与 ASL-4 级前沿安全验证上保持微弱领先；中国六强则全面迈入 1M 上下文与 2T 至 3T 级稀疏 MoE 时代，凭借 CSA、mHC、Loop Transformer 与 MSA2 等底层架构创新将代差压缩至 3 至 6 个月，并在 HLE 跨学科难题（Kimi K3.1 Pro 约 70%）、极低推理成本与原生视频世界生成（Seedance 2.5）实现并跑或局部领跑。
+            {t.usCnBody}
           </p>
         </div>
         <div>
           <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
-            闭源与开源新分工：顶层冲高与底层通缩并行
+            {t.closedOpenTitle}
           </h3>
           <p className="mt-2 text-[15px] text-[var(--ink-secondary)]">
-            2026 年末行业已形成清晰分层：OpenAI GPT-6.2 Astra、Anthropic Claude Fable/Mythos 5.2、Google Gemini 4 Carbon 以及阿里 Qwen4-Max、Meta Muse Wonder 走闭源商业冲顶路线，承担最严苛的科研与企业级自治任务；而 DeepSeek-V4、Llama 4（10M 上下文）、Kimi K3 与 Qwen4 衍生开源家族则锁死全行业推理成本底线，加速全球开发者与私有部署生态普及。
+            {t.closedOpenBody}
           </p>
         </div>
       </div>

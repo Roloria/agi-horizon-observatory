@@ -1,11 +1,13 @@
 import React from 'react';
 import type { ChangelogEntry } from '../types/data';
+import { UI_COPY, type Lang } from '../i18n/enData';
 
 interface CountdownTrajectoryChartProps {
   changelog: ChangelogEntry[];
   currentP50: number;
   currentP15: number;
   currentP80: number;
+  lang: Lang;
 }
 
 export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> = ({
@@ -13,8 +15,10 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
   currentP50,
   currentP15,
   currentP80,
+  lang,
 }) => {
-  // Reverse chronological changelog into ascending timeline
+  const t = UI_COPY[lang];
+
   const points = [...changelog].reverse().map((item, idx, arr) => {
     const isLatest = idx === arr.length - 1;
     return {
@@ -57,19 +61,18 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
     <div className="w-full">
       <div className="flex items-baseline justify-between gap-4 mb-2">
         <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
-          历史基准倒计时演进与 P15 至 P80 情景带
+          {t.trajectoryTitle}
         </h3>
         <span className="text-[13px] text-[var(--ink-muted)] tabular-nums">
-          单位：天
+          {t.trajectoryUnit}
         </span>
       </div>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-auto overflow-visible"
         role="img"
-        aria-label="历史 AGI 倒计时演进与不确定性区间图"
+        aria-label={t.trajectoryTitle}
       >
-        {/* Horizontal gridlines */}
         {yTicks.map((tick) => {
           const y = yOf(tick);
           return (
@@ -97,10 +100,8 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
           );
         })}
 
-        {/* P15-P80 uncertainty ribbon */}
         <polygon points={bandPoints} fill="#194d55" fillOpacity={0.1} />
 
-        {/* Upper (P80) & Lower (P15) subtle bounds */}
         <polyline
           fill="none"
           stroke="#194d55"
@@ -118,7 +119,6 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
           points={points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p15).toFixed(1)}`).join(' ')}
         />
 
-        {/* P50 solid main trajectory */}
         <path
           d={p50Path}
           fill="none"
@@ -127,7 +127,6 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
           strokeLinejoin="round"
         />
 
-        {/* Data points & X axis dates */}
         {points.map((p, i) => {
           const cx = xOf(i);
           const cy = yOf(p.p50);
@@ -152,7 +151,7 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
                   fontWeight="600"
                   className="tabular-nums"
                 >
-                  {p.p50} 天
+                  {p.p50} {lang === 'zh' ? '天' : 'd'}
                 </text>
               )}
               <text
@@ -172,11 +171,11 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-1 text-[13px] text-[var(--ink-secondary)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-4 h-[2.5px] bg-[var(--accent-primary)] inline-block" />
-          基准预测（P50）
+          {t.trajectoryLegendP50}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-4 h-[10px] bg-[var(--accent-primary)]/15 border-y border-dashed border-[var(--accent-primary)]/50 inline-block" />
-          最快下限（P15）至保守上限（P80）区间
+          {t.trajectoryLegendBand}
         </span>
       </div>
     </div>

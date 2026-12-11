@@ -1,6 +1,11 @@
+**中文** | [English](./README.en.md)
+
 # AGI 观测站 · 全球大模型进展与通用人工智能倒计时
 
 基于 **8 大 AGI 成熟条件关键路径模型 + 外部权威预测校准** 的研究报告与动态倒计时网站。
+
+**在线观测站**：https://roloria.github.io/agi-horizon-observatory/  
+**完整研究报告**：[中文报告](./report/AGI_Progress_Research_Report_2026.md) · [English Report](./report/AGI_Progress_Research_Report_2026_EN.md)
 
 ## 核心内容与文件结构
 

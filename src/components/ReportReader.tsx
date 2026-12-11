@@ -1,10 +1,16 @@
 import React, { useMemo } from 'react';
 import { Download } from 'lucide-react';
-import reportMarkdown from '../../report/AGI_Progress_Research_Report_2026.md?raw';
+import reportZh from '../../report/AGI_Progress_Research_Report_2026.md?raw';
+import reportEn from '../../report/AGI_Progress_Research_Report_2026_EN.md?raw';
+import { UI_COPY, type Lang } from '../i18n/enData';
 
 interface SectionAnchor {
   id: string;
   title: string;
+}
+
+interface ReportReaderProps {
+  lang: Lang;
 }
 
 function slugify(text: string): string {
@@ -18,7 +24,6 @@ function slugify(text: string): string {
 }
 
 function renderInline(text: string): React.ReactNode[] {
-  // Handle **bold**, `code`, and clean inline math markers cleanly
   const normalized = text
     .replace(/\$([^$]+)\$/g, (_, math: string) => math.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\/g, ''))
     .replace(/——/g, '：');
@@ -46,9 +51,12 @@ function renderInline(text: string): React.ReactNode[] {
   });
 }
 
-export const ReportReader: React.FC = () => {
+export const ReportReader: React.FC<ReportReaderProps> = ({ lang }) => {
+  const t = UI_COPY[lang];
+  const activeMarkdown = lang === 'en' ? reportEn : reportZh;
+
   const { toc, blocks } = useMemo(() => {
-    const lines = reportMarkdown.split(/\r?\n/);
+    const lines = activeMarkdown.split(/\r?\n/);
     const anchors: SectionAnchor[] = [];
     const parsed: Array<
       | { type: 'h2'; id: string; text: string }
@@ -145,14 +153,17 @@ export const ReportReader: React.FC = () => {
     }
 
     return { toc: anchors, blocks: parsed };
-  }, []);
+  }, [activeMarkdown]);
 
   const handleDownload = () => {
-    const blob = new Blob([reportMarkdown], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([activeMarkdown], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'AGI_Progress_Research_Report_2026.md';
+    a.download =
+      lang === 'en'
+        ? 'AGI_Progress_Research_Report_2026_EN.md'
+        : 'AGI_Progress_Research_Report_2026.md';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -162,10 +173,10 @@ export const ReportReader: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
         <div>
           <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
-            完整研究报告正文（与仓库 Markdown 单源同步）
+            {t.reportTitle}
           </h2>
           <p className="mt-2 text-[16px] text-[var(--ink-secondary)] editorial-prose">
-            正文内容直接读取仓库中的独立研究报告文件，确保站内阅读与离线归档文档完全一致。
+            {t.reportSubtitle}
           </p>
         </div>
 
@@ -175,18 +186,17 @@ export const ReportReader: React.FC = () => {
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--accent-primary)] text-white text-[14px] font-medium hover:bg-[#133b42] transition-colors duration-150 cursor-pointer self-start"
         >
           <Download className="w-4 h-4" />
-          下载完整 Markdown 报告
+          {t.downloadReport}
         </button>
       </div>
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Sticky chapter index */}
         <aside className="lg:col-span-3">
           <div className="lg:sticky lg:top-20">
             <h3 className="text-[14px] font-semibold text-[var(--ink-muted)] pb-2 border-b border-[var(--border-hairline)]">
-              报告章节目录
+              {t.reportToc}
             </h3>
-            <nav aria-label="研究报告目录" className="mt-3 space-y-2">
+            <nav aria-label={t.reportToc} className="mt-3 space-y-2">
               {toc.map((item) => (
                 <a
                   key={item.id}
@@ -200,7 +210,6 @@ export const ReportReader: React.FC = () => {
           </div>
         </aside>
 
-        {/* Report prose body */}
         <article className="lg:col-span-9 space-y-5">
           {blocks.map((block, idx) => {
             if (block.type === 'h2') {
