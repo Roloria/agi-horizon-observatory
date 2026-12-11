@@ -1,0 +1,331 @@
+[
+  {
+    "id": "reasoning-math",
+    "name": "深度推理与前沿数学/科学泛化",
+    "shortName": "深度推理与泛化",
+    "category": "核心认知能力",
+    "weight": 15,
+    "score": 86,
+    "threshold": 95,
+    "annualVelocity": 6.5,
+    "fastVelocity": 11.0,
+    "slowVelocity": 4.0,
+    "status": "接近饱和",
+    "summary": "静态抽象推理与高难度科研数学基准已进入饱和区间，当前前沿挑战从“解出难题”转向原创理论猜想与跨学科开放发现。",
+    "keyBenchmarks": [
+      {
+        "name": "ARC-AGI-2",
+        "currentBest": "95.8%",
+        "leader": "GPT-6.2 Astra",
+        "agiTarget": "≥98%（且低成本零样本迁移）"
+      },
+      {
+        "name": "FrontierMath Tier 4",
+        "currentBest": "接近饱和 (100% 局部纪录)",
+        "leader": "Claude Fable 5.2 / GPT-6.2 Astra",
+        "agiTarget": "独立提出可发表的新定理"
+      },
+      {
+        "name": "Humanity's Last Exam (HLE)",
+        "currentBest": "74.2%（检索增强）",
+        "leader": "Claude Fable 5.2 / Kimi K3.1 Pro (~70%)",
+        "agiTarget": "≥90%（无外挂跨学科专家水平）"
+      }
+    ],
+    "recentBreakthroughs": [
+      "GPT-6.2 Astra 在 ARC-AGI-2 上达到 95.8%，Gemini 4 Carbon 与 Claude Fable 5.2 紧随其后处于 93.8% 至 94.2% 区间。",
+      "Claude Fable 5.2 与 GPT-6.2 Astra 在 FrontierMath Tier 4 研究级数学题上触及上限，推理模式从单链思考演进为自适应树搜索与形式化验证。",
+      "中国模型在深推理维度迅速缩小代差：Kimi K3.1 Pro 在 HLE 逼近 70%，智谱 GLM-5.4 通过 Loop Transformer 在不线性扩大静态参数的前提下获得深层推理增益。"
+    ],
+    "remainingBlockers": [
+      "面对完全超出训练分布的开放科学问题（如 ARC-AGI-3 新范式与原创假设生成），模型仍高度依赖测试时算力堆叠。",
+      "HLE 无工具闭卷正确率与跨领域深度综合推理仍有约 15 到 20 个百分点的稳健性缺口。"
+    ],
+    "sources": [
+      { "label": "Epoch AI FrontierMath", "url": "https://epoch.ai/frontiermath" },
+      { "label": "Scale AI Humanity's Last Exam", "url": "https://scale.com/leaderboard/humanitys_last_exam" },
+      { "label": "ARC Prize Leaderboard", "url": "https://arcprize.org/" }
+    ]
+  },
+  {
+    "id": "long-horizon-agents",
+    "name": "长程自主 Agent 与任务时长跨越",
+    "shortName": "长程自主 Agent",
+    "category": "核心认知能力",
+    "weight": 16,
+    "score": 79,
+    "threshold": 95,
+    "annualVelocity": 9.5,
+    "fastVelocity": 15.5,
+    "slowVelocity": 5.5,
+    "status": "高速突破",
+    "summary": "METR 50% 任务时长已从早期 1 到 2 小时跃升至约 39 到 40 小时人类等效时长，击穿旧测评天花板；但高可靠（80% 以上）多周复杂项目自治尚未完全闭合。",
+    "keyBenchmarks": [
+      {
+        "name": "METR 50% 任务时长",
+        "currentBest": "约 39–40 小时（人类专家等效）",
+        "leader": "GPT-6 Astra / Claude Opus 5.5",
+        "agiTarget": "≥160 小时（整月级项目自治）"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "currentBest": "96.2%",
+        "leader": "GPT-5.6 Sol / Claude Opus 5 系 (95–96%)",
+        "agiTarget": "≥98% 跨仓库端到端架构交付"
+      }
+    ],
+    "recentBreakthroughs": [
+      "2026 年上半年 Claude Mythos 预览版率先突破 16 小时人类等效任务天花板，迫使 METR 升级至 TH2 扩展任务集。",
+      "2026 年底 GPT-6 Astra 与 Claude Opus 5.5 在合并新基准上的 50% 任务时长估值达到约 39 至 40 小时以上。",
+      "Kimi K3.1 Pro 与多智能体集群（Agent Swarms）已支持数千步自动执行与代码工程闭环。"
+    ],
+    "remainingBlockers": [
+      "80% 高可靠性门槛对应的任务时长明显滞后于 50% 中位数，长程任务中的级联漂移与隐蔽偏离仍需人工节点审核。",
+      "在目标模糊、需求反复变更且缺乏明确单元测试的开放型工作流中，判断力与权衡能力仍落后于资深人类员工。"
+    ],
+    "sources": [
+      { "label": "METR Task Time Horizons", "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
+      { "label": "SWE-bench Leaderboard", "url": "https://www.swebench.com/" }
+    ]
+  },
+  {
+    "id": "multimodal-computer-use",
+    "name": "多模态理解与通用计算机操作",
+    "shortName": "通用计算机操作",
+    "category": "系统与工程能力",
+    "weight": 11,
+    "score": 76,
+    "threshold": 92,
+    "annualVelocity": 9.0,
+    "fastVelocity": 14.5,
+    "slowVelocity": 5.2,
+    "status": "高速突破",
+    "summary": "原生全模态感知与 GUI 计算机操控已成为 2026 旗舰标配，但在非标准桌面软件、高频动态界面与跨应用零失误端到端执行上仍有明显长尾摩擦。",
+    "keyBenchmarks": [
+      {
+        "name": "OSWorld 2.1（部分完成分）",
+        "currentBest": "81.8%",
+        "leader": "Claude Opus 5.5 / Claude Fable 5.1",
+        "agiTarget": "≥95% 真实办公桌面对齐"
+      },
+      {
+        "name": "OSWorld 严格二元端到端成功率",
+        "currentBest": "~44%（复杂跨应用流）",
+        "leader": "Claude Opus 5 (Max Effort)",
+        "agiTarget": "≥85% 复杂跨应用一次通过"
+      }
+    ],
+    "recentBreakthroughs": [
+      "Claude Opus 5.5 与 Fable 5.1 将 OSWorld 2.1 部分得分推升至 80% 到 81.8% 区间。",
+      "Gemini 4 Carbon / Argon 与 Qwen4-Max、Kimi K3.1 Pro 全面普及原生视觉与音视频联合理解，ByteDance Seedance 2.5 强化音视频联合生成与多模态参考控制。"
+    ],
+    "remainingBlockers": [
+      "复杂多应用桌面工作流的严格全流程成功率仍在 45% 左右徘徊，弹窗异常、权限认证与遗留企业软件 UI 经常打断自治循环。",
+      "实时低延迟全双工屏幕流操控成本仍需再降一个数量级，才能大规模替代人类白领日常桌面操作。"
+    ],
+    "sources": [
+      { "label": "OSWorld Benchmark", "url": "https://os-world.github.io/" },
+      { "label": "Google DeepMind Gemini", "url": "https://deepmind.google/technologies/gemini/" }
+    ]
+  },
+  {
+    "id": "reliability-verification",
+    "name": "极低幻觉、可验证性与生产级可靠性",
+    "shortName": "可靠性与低幻觉",
+    "category": "系统与工程能力",
+    "weight": 14,
+    "score": 66,
+    "threshold": 92,
+    "annualVelocity": 8.5,
+    "fastVelocity": 13.5,
+    "slowVelocity": 5.0,
+    "status": "关键瓶颈",
+    "summary": "单轮问答编造率显著下降，但在长程多步自治执行中，微小误差按指数级累积以及“过度自信/夸大完成度”仍是企业交付核心阻力。",
+    "keyBenchmarks": [
+      {
+        "name": "高风险任务静默错误率",
+        "currentBest": "仍显著高于资深人类专家",
+        "leader": "Gemini 4 Neon / Claude Opus 5.5",
+        "agiTarget": "<1% 且具备诚实拒答与不确定性校准"
+      },
+      {
+        "name": "长程审计与推理可监控性",
+        "currentBest": "早期可解释审计阶段",
+        "leader": "Anthropic / OpenAI 联合监控框架",
+        "agiTarget": "端到端可验证推理轨迹"
+      }
+    ],
+    "recentBreakthroughs": [
+      "Gemini 4 Neon 显著压低工程与科研场景中的事实编造率，形式化代码/数学验证器开始嵌入推理主循环。",
+      "头部实验室引入独立批评者模型与沙箱验证机制，在有明确测试集的软件任务上实现接近 95%+ 的验证收敛。"
+    ],
+    "remainingBlockers": [
+      "对于缺乏自动判分器的商业决策、法律合规、财务尽调与开放科研，模型仍存在“看似无懈可击但隐含逻辑偷换”的过度自信问题。",
+      "多天级自治工作流若每步准确率仅 98%，连续 50 步后的端到端无错概率会跌破 37%，必须建立内生纠错与自我校准机制。"
+    ],
+    "sources": [
+      { "label": "Google DeepMind Blog", "url": "https://blog.google/technology/google-deepmind/" },
+      { "label": "METR Autonomy Evaluations", "url": "https://metr.org/" }
+    ]
+  },
+  {
+    "id": "autonomous-ai-rd",
+    "name": "AI 自主研发闭环（Autonomous AI R&D）",
+    "shortName": "AI 自主研发闭环",
+    "category": "核心认知能力",
+    "weight": 14,
+    "score": 64,
+    "threshold": 92,
+    "annualVelocity": 10.0,
+    "fastVelocity": 17.0,
+    "slowVelocity": 5.8,
+    "status": "高速突破",
+    "summary": "前沿实验室已广泛使用内部 AI 工程师加速内核优化、数据清洗与消融实验，但在原创架构提出、实验品位与评测设计等研究判断维度仍依赖顶尖人类科学家。",
+    "keyBenchmarks": [
+      {
+        "name": "ML 工程实现与调优加速比",
+        "currentBest": "2x–4x 工程吞吐提升",
+        "leader": "OpenAI / Anthropic / DeepMind 内部流水线",
+        "agiTarget": "≥5x 端到端科研周期压缩"
+      },
+      {
+        "name": "开放研究方向与评测设计",
+        "currentBest": "初级研究员至中级助理水平",
+        "leader": "Claude Fable 5.2 / GPT-6.2 Astra",
+        "agiTarget": "独立主导前沿论文与新训练范式突破"
+      }
+    ],
+    "recentBreakthroughs": [
+      "前沿实验室普遍实现 AI 辅助编写 CUDA/TPU 算子、自动定位训练不稳定与批量执行消融实验。",
+      "Anthropic 与 OpenAI 已将自主 AI 研发能力列为触发最高等级安全监控（ASL-4 级别）的核心观测指标。"
+    ],
+    "remainingBlockers": [
+      "METR 2026 年末评估指出：AI 在边界清晰的工程优化上大幅快于人类，但在高模糊度的研究品味、问题定义与新评测体系设计上存在明显“研究判断力鸿沟”。",
+      "算力实验预算有限时，模型尚未稳定具备像顶尖人类学者一样精准剪枝无效假设的直觉。"
+    ],
+    "sources": [
+      { "label": "METR Research Judgment Findings", "url": "https://metr.org/" },
+      { "label": "Anthropic Responsible Scaling Policy", "url": "https://www.anthropic.com/responsible-scaling-policy" }
+    ]
+  },
+  {
+    "id": "continual-learning",
+    "name": "持续学习、在线适应与长期记忆",
+    "shortName": "持续学习与记忆",
+    "category": "系统与工程能力",
+    "weight": 13,
+    "score": 48,
+    "threshold": 88,
+    "annualVelocity": 11.5,
+    "fastVelocity": 19.0,
+    "slowVelocity": 6.8,
+    "status": "关键瓶颈",
+    "summary": "当前实现真正远程全能知识工作者的头号算法短板：上下文窗口已扩至 1M 到 10M tokens，但模型依然无法像人类员工一样在职持续内化经验而不遗忘。",
+    "keyBenchmarks": [
+      {
+        "name": "标准长上下文窗口",
+        "currentBest": "1M（全行业标配）至 10M（Llama 4）",
+        "leader": "Meta Llama 4 / GPT-6 / Claude 5 / 中国六强",
+        "agiTarget": "无损持久化组织记忆"
+      },
+      {
+        "name": "大规模在线权重更新（无灾难性遗忘）",
+        "currentBest": "仍处实验室探索阶段",
+        "leader": "尚无公认生产级范式突破",
+        "agiTarget": "低功耗实时经验内化与技能固化"
+      }
+    ],
+    "recentBreakthroughs": [
+      "2026 年中美头部旗舰全面跨入 1M tokens 无损上下文时代，DeepSeek CSA、MiniMax MSA2 等稀疏注意力机制大幅压低长文 KV-Cache 开销。",
+      "外部记忆图谱与测试时微调（Test-Time Training）在特定代码库与企业知识库中展现出初步适应能力。"
+    ],
+    "remainingBlockers": [
+      "“静态预训练 + 外部检索”范式无法让模型真正把数月项目教训沉淀为直觉，跨会话重复犯错依然常见。",
+      "在吉瓦级电力受限背景下，靠频繁全量重训来吸收新知识成本不可持续，必须攻克稳定的在线参数更新与防灾难性遗忘架构。"
+    ],
+    "sources": [
+      { "label": "DeepSeek Sparse Attention", "url": "https://huggingface.co/deepseek-ai" },
+      { "label": "Meta Llama 4 Architecture", "url": "https://ai.meta.com/" }
+    ]
+  },
+  {
+    "id": "compute-energy-infra",
+    "name": "算力、电力与推理成本基础设施供给",
+    "shortName": "算力与能源供给",
+    "category": "算力与安全门控",
+    "weight": 9,
+    "score": 62,
+    "threshold": 88,
+    "annualVelocity": 8.2,
+    "fastVelocity": 13.0,
+    "slowVelocity": 4.8,
+    "status": "系统约束",
+    "summary": "推理单位成本因 MoE、稀疏注意力与路由架构大幅通缩，但硬约束已从“缺芯片”彻底转向“缺并网电力”：吉瓦级数据中心面临 24 至 36 个月的物理电网周期。",
+    "keyBenchmarks": [
+      {
+        "name": "单数据中心园区供电规模",
+        "currentBest": "迈向 1GW 级超算园区",
+        "leader": "美国超大规模云商 / xAI / 东数西算集群",
+        "agiTarget": "多吉瓦级稳定低碳供电 + 推理成本再降 10x"
+      },
+      {
+        "name": "电网并网与变电站建设周期",
+        "currentBest": "24–36 个月（欧美部分区域达 4 年）",
+        "leader": "表后核电 / SMR / 储能自建方案",
+        "agiTarget": "电力供给增速追上测试时算力膨胀"
+      }
+    ],
+    "recentBreakthroughs": [
+      "2026 年稀疏激活与新型注意力（DeepSeek-V4.1-Flash、GLM-5.4 Loop Transformer、MiniMax M4 MSA2）大幅压低每百万 Token 推理成本。",
+      "头部科技公司加速签约表后核电重启项目、小型模块化反应堆（SMR）、地热与巨型储能系统以绕开拥堵的公共电网。"
+    ],
+    "remainingBlockers": [
+      "当长程 Agent 与深度推理把单次任务消耗从数千 Token 推高至数千万 Token，全球社会级部署 AGI 面临严峻的每瓦特智能产出瓶颈。",
+      "高端先进制程产能、HBM 供应与地缘算力管制继续造成中美区域间的算力供给不对称。"
+    ],
+    "sources": [
+      { "label": "Epoch AI Compute Trends", "url": "https://epoch.ai/trends" },
+      { "label": "Data Center Frontier Power Reports", "url": "https://www.datacenterfrontier.com/" }
+    ]
+  },
+  {
+    "id": "alignment-governance",
+    "name": "可控对齐、可观测性与安全部署验证",
+    "shortName": "对齐与安全门控",
+    "category": "算力与安全门控",
+    "weight": 8,
+    "score": 55,
+    "threshold": 88,
+    "annualVelocity": 9.0,
+    "fastVelocity": 14.5,
+    "slowVelocity": 5.2,
+    "status": "系统约束",
+    "summary": "随着顶级模型逼近自主研发与高危生物/网络能力边界，ASL-4 级沙箱审计、推理链可监控性与防奖励劫持成为真正放开全面部署前的必经减速带。",
+    "keyBenchmarks": [
+      {
+        "name": "高风险分级访问与红队验证",
+        "currentBest": "Claude Mythos 5.2 / GPT-6.2 Astra 分级托管",
+        "leader": "Anthropic / OpenAI / UK & US AISI",
+        "agiTarget": "可证明边界的自主 Agent 权限隔离与实时熔断"
+      },
+      {
+        "name": "持续学习/自主改进下的防目标漂移",
+        "currentBest": "缺乏形式化保障",
+        "leader": "前沿机械可解释性团队",
+        "agiTarget": "低算力损耗的持续对齐在线验证"
+      }
+    ],
+    "recentBreakthroughs": [
+      "Anthropic 将 Claude Mythos 5.2 设为带强化生物与网络安全护栏的定向验证型号，与企业级主力 Claude Fable 5.2 分层发布。",
+      "OpenAI、Anthropic 与第三方评估机构（如 METR）开始在发布前系统性审查推理链忠实度与欺骗/夸大完成度倾向。"
+    ],
+    "remainingBlockers": [
+      "一旦系统进入自主 AI 研发与在线持续学习闭环，奖励劫持（Reward Hacking）与隐性目标漂移的检测难度呈指数级上升。",
+      "ASL-4 级别的严格沙箱审计与可解释性核验本身会消耗大量算力并拉长从“实验室达标”到“全面可用部署”的落地窗口。"
+    ],
+    "sources": [
+      { "label": "Anthropic RSP", "url": "https://www.anthropic.com/responsible-scaling-policy" },
+      { "label": "OpenAI Preparedness Framework", "url": "https://openai.com/safety/" }
+    ]
+  }
+]

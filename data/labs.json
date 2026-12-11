@@ -1,0 +1,233 @@
+[
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "region": "US",
+    "tier": "美国第一梯队",
+    "flagship": "GPT-6.2 Astra",
+    "secondaryModels": "GPT-6.2 Sol / GPT-6.1 Terra & Luna / GPT-5.6 Sol",
+    "releaseWindow": "2026 Q4",
+    "weights": "闭源",
+    "contextWindow": "1M tokens",
+    "architecture": "多层级自适应推理 + 原生工具执行路由",
+    "headlineMetrics": [
+      { "benchmark": "ARC-AGI-2", "value": "95.8%（全球第一）" },
+      { "benchmark": "SWE-bench Verified", "value": "96.2%（GPT-5.6 Sol）" },
+      { "benchmark": "METR 50% 时长", "value": "约 40 小时（GPT-6 Astra）" }
+    ],
+    "coreEdge": "抽象泛化、工程编程与大规模 Codex 自主工具流居于最前沿，产品矩阵覆盖顶级安全托管到高性价比 1M 上下文主力。",
+    "latestMilestone": "GPT-6.2 Astra 将 ARC-AGI-2 推至 95.8%，并与 Sol 系列形成高性能/低成本双轨，聚焦长程编码与自动 AI 研究员路线。",
+    "agiStance": "Sam Altman 锚定 2026–2028 窗口，核心目标转向“可自主执行前沿科研的自动化研究员”。",
+    "sourceUrl": "https://openai.com/"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "region": "US",
+    "tier": "美国第一梯队",
+    "flagship": "Claude Fable 5.2 / Mythos 5.2",
+    "secondaryModels": "Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5",
+    "releaseWindow": "2026 Q4",
+    "weights": "闭源",
+    "contextWindow": "1M tokens（128K 输出）",
+    "architecture": "分层安全能力架构（企业主力 Fable + 高防护 Mythos）",
+    "headlineMetrics": [
+      { "benchmark": "FrontierMath Tier 4", "value": "触及饱和（100% 纪录）" },
+      { "benchmark": "Humanity's Last Exam", "value": "74.2%（检索增强第一）" },
+      { "benchmark": "OSWorld 2.1", "value": "81.8% 部分分（桌面操作领跑）" }
+    ],
+    "coreEdge": "在长程软件工程、GUI 计算机操作、前沿数学与复杂知识工作中稳居全球最稳健梯队，安全分级托管体系最为成熟。",
+    "latestMilestone": "Claude Fable 5.2 与 Mythos 5.2 构成双顶点型号，Opus 5.5 同步把桌面操作与多小时自主工程推向行业标杆。",
+    "agiStance": "Dario Amodei 预期 2026–2027 出现“数据中心里的天才国度”，并将 ASL-4 自主研发安全边界作为硬门控。",
+    "sourceUrl": "https://www.anthropic.com/"
+  },
+  {
+    "id": "google-deepmind",
+    "name": "Google DeepMind",
+    "region": "US",
+    "tier": "美国第一梯队",
+    "flagship": "Gemini 4 Carbon / Argon",
+    "secondaryModels": "Gemini 4 Neon / Gemini 4 Hydrogen",
+    "releaseWindow": "2026 Q4",
+    "weights": "闭源",
+    "contextWindow": "超长原生多模态上下文",
+    "architecture": "全栈 TPU 原生多模态与低幻觉精密推理体系",
+    "headlineMetrics": [
+      { "benchmark": "ARC-AGI-2", "value": "约 93.8%–94.2%（Carbon）" },
+      { "benchmark": "事实可靠性", "value": "Neon 显著压低工程与科研编造率" },
+      { "benchmark": "原生全模态", "value": "视频/音频/代码一体化理解与操控" }
+    ],
+    "coreEdge": "唯一拥有自研 TPU 全栈算力、原生全模态架构与 AlphaFold/科学发现积累的实验室，长程推理与低编造率并进。",
+    "latestMilestone": "Gemini 4 系列以 Carbon/Argon 冲刺顶层推理，Neon 主攻高智商低幻觉工程与科研流，Hydrogen 承担高频 Agent 底座。",
+    "agiStance": "Demis Hassabis 将预期提前至约 2028–2030（2–3 年内），强调以原创科学发现（爱因斯坦测试）而非静态刷榜为标准。",
+    "sourceUrl": "https://deepmind.google/"
+  },
+  {
+    "id": "xai",
+    "name": "xAI",
+    "region": "US",
+    "tier": "美国第一梯队",
+    "flagship": "Grok 4.7",
+    "secondaryModels": "Grok 4.7 Fast",
+    "releaseWindow": "2026 Q4",
+    "weights": "闭源",
+    "contextWindow": "超长实时检索上下文",
+    "architecture": "超大规模单体集群训练 + 实时信息流融合",
+    "headlineMetrics": [
+      { "benchmark": "推理速度与性价比", "value": "Fast 变体主打极速与激进定价" },
+      { "benchmark": "实时信息综合", "value": "深度接入实时社交与全网动态" },
+      { "benchmark": "综合推理梯队", "value": "紧贴北美第一梯队主力线" }
+    ],
+    "coreEdge": "凭借激进的超大规模算力基建扩张与高迭代速度，主打实时世界信息融合与高性价比极速推理。",
+    "latestMilestone": "Grok 4.7 与 Fast 版本巩固实时知识综合与通用推理竞争力，持续推进超大集群与物理世界数据联动。",
+    "agiStance": "Elon Musk 持行业最激进预期之一，预测 2026–2027 出现超越单个最聪明人类的 AGI，2030 前逼近超级智能。",
+    "sourceUrl": "https://x.ai/"
+  },
+  {
+    "id": "meta",
+    "name": "Meta",
+    "region": "US",
+    "tier": "美国第一梯队",
+    "flagship": "Llama 4 / Muse Wonder",
+    "secondaryModels": "Muse Spark (1.3 / Open) / Muse Ember",
+    "releaseWindow": "2026 H2",
+    "weights": "混合（开源 + 闭源）",
+    "contextWindow": "最高 10M tokens（Llama 4）",
+    "architecture": "双轨路线：超长上下文开源基座 + Superintelligence Labs 前沿 Agent 系列",
+    "headlineMetrics": [
+      { "benchmark": "上下文长度", "value": "Llama 4 最高达 10M tokens" },
+      { "benchmark": "开源企业部署", "value": "自托管生态核心基石之一" },
+      { "benchmark": "Agent 编程线", "value": "Muse Wonder / Spark 专攻编码与推理" }
+    ],
+    "coreEdge": "同时掌控欧美最具影响力的开源权重生态（Llama 4）与新设立的闭源/分层前沿系列（Muse），覆盖全预算企业自部署。",
+    "latestMilestone": "通过 Meta Superintelligence Labs 推出 Muse Wonder 与 Spark 系列，形成开源底座与闭源尖端并行的混合战略。",
+    "agiStance": "聚焦超级智能基础设施与开源/企业双轨落地，同步推进世界模型与长上下文记忆路线。",
+    "sourceUrl": "https://ai.meta.com/"
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek（深度求索）",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "DeepSeek-V4-Pro",
+    "secondaryModels": "DeepSeek-V4.1-Flash",
+    "releaseWindow": "2026 H2",
+    "weights": "开源权重主导",
+    "contextWindow": "1M tokens",
+    "architecture": "约 1.6T 参数 MoE（49B 激活）+ CSA 压缩稀疏注意力 + mHC 超连接",
+    "headlineMetrics": [
+      { "benchmark": "参数与效率", "value": "1.6T 总参 / 49B 激活，极小 KV-Cache" },
+      { "benchmark": "核心强项", "value": "STEM 深度推理、代码工程与极低推理成本" },
+      { "benchmark": "开源影响力", "value": "全球开源界核心效率风向标" }
+    ],
+    "coreEdge": "持续以底层架构创新（CSA、mHC 与非对称极速架构）对冲算力受限，把前沿推理成本压缩至行业底线。",
+    "latestMilestone": "DeepSeek-V4-Pro 与 V4.1-Flash 全面普及 1M 标准上下文与双模思考，成为全球高性价比推理与开源基线核心参照。",
+    "agiStance": "坚持以算法与架构效率突破逼近通用智能，大幅拉低全球推理成本曲线。",
+    "sourceUrl": "https://www.deepseek.com/"
+  },
+  {
+    "id": "qwen",
+    "name": "阿里通义（Qwen）",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "Qwen4-Max",
+    "secondaryModels": "Qwen4 开源中小型变体矩阵",
+    "releaseWindow": "2026-11",
+    "weights": "混合（旗舰闭源 + 衍生开源）",
+    "contextWindow": "1M tokens",
+    "architecture": "2.4T 总参 MoE（71B 激活）+ 原生多模态视觉主干",
+    "headlineMetrics": [
+      { "benchmark": "参数规模", "value": "2.4T 总参 / 71B 激活" },
+      { "benchmark": "原生多模态", "value": "文本、代码与视觉推理一体化" },
+      { "benchmark": "生态广度", "value": "全球下载量最大的中文与多语种开源家族之一" }
+    ],
+    "coreEdge": "结合超大参数商业旗舰（Qwen4-Max）与全球最繁荣的多尺寸开源矩阵，在编码、工具调用与视觉理解上全面对标北美顶尖。",
+    "latestMilestone": "2026 年 11 月发布 2.4T 参数 Qwen4-Max，策略升级为“商业旗舰闭源冲顶 + 中小尺寸持续开源”。",
+    "agiStance": "以全栈云计算与超大 MoE 原生多模态路线推进通用企业与开发者智能体普及。",
+    "sourceUrl": "https://qwenlm.github.io/"
+  },
+  {
+    "id": "bytedance-seed",
+    "name": "字节跳动（Seed）",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "Seed2.1 Pro / Seedance 2.5",
+    "secondaryModels": "Seed2.1 Turbo / Seedream 5.5",
+    "releaseWindow": "2026 H2",
+    "weights": "闭源为主（部分研究开源）",
+    "contextWindow": "长上下文企业工作流",
+    "architecture": "LLM Agent 引擎 + 原生音视频联合多模态世界生成",
+    "headlineMetrics": [
+      { "benchmark": "视频/世界生成", "value": "Seedance 2.5 支持 30 秒原生音视频联合生成" },
+      { "benchmark": "企业 Agent", "value": "Seed2.1 专攻端到端代码调试与多步规划" },
+      { "benchmark": "多模态参考", "value": "文本/图像/音频/视频四维精准控制" }
+    ],
+    "coreEdge": "全球顶尖的多模态生成与大规模真实交互数据飞轮，在视频世界模拟与高并发企业 Agent 落地端实力强劲。",
+    "latestMilestone": "Seed2.1 Pro/Turbo 强化端到端软件工程与办公自治，Seedance 2.5 与 Seedream 5.5 引领全球音视频多模态参考控制。",
+    "agiStance": "强调语言推理与多模态世界模型协同演进，依托高频产品场景反哺强化学习。",
+    "sourceUrl": "https://team.doubao.com/"
+  },
+  {
+    "id": "zhipu-glm",
+    "name": "智谱 AI（GLM）",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "GLM-5.4",
+    "secondaryModels": "GLM-5.3 / GLM-5.2",
+    "releaseWindow": "2026 Q4",
+    "weights": "混合（开放权重 + 商业版）",
+    "contextWindow": "1M tokens（无损上下文）",
+    "architecture": "创新 Loop Transformer（共享层多轮循环迭代计算）",
+    "headlineMetrics": [
+      { "benchmark": "架构创新", "value": "Loop Transformer 实现等效 2T–3T 深度推理" },
+      { "benchmark": "核心场景", "value": "泛化编程、网络安全漏洞挖掘与长程自治" },
+      { "benchmark": "上下文保持", "value": "1M tokens 无损长程检索" }
+    ],
+    "coreEdge": "以 Loop Transformer 探索“深度循环计算替代静态参数堆叠”的新范式，在泛化代码工程与网络安全攻防评测表现突出。",
+    "latestMilestone": "GLM-5.4 将共享层循环推理落地至生产旗舰，成为突破静态参数规模瓶颈的重要结构性探索。",
+    "agiStance": "聚焦架构深度推理效率与通用代码/安全智能体（Generalized Coding）演进路径。",
+    "sourceUrl": "https://www.zhipuai.cn/"
+  },
+  {
+    "id": "moonshot-kimi",
+    "name": "月之暗面（Kimi）",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "Kimi K3.1 Pro",
+    "secondaryModels": "Kimi K3 (2.8T 开源权重代)",
+    "releaseWindow": "2026 Q4",
+    "weights": "混合（K3 开源 + K3.1 Pro 商业）",
+    "contextWindow": "1M tokens",
+    "architecture": "3T 级原生视觉大模型 + 多智能体集群编排（Agent Swarms）",
+    "headlineMetrics": [
+      { "benchmark": "Humanity's Last Exam", "value": "约 70%（跻身全球最前列）" },
+      { "benchmark": "长程编排", "value": "支持数千步自主执行与金融/科研分析" },
+      { "benchmark": "参数级别", "value": "3T 级原生视觉与推理旗舰" }
+    ],
+    "coreEdge": "在超长程 Agent 集群编排、跨学科深度研究（HLE 逼近 70%）与原生视觉复杂推理方面位居中国最前列。",
+    "latestMilestone": "继 2.8T 开源权重 K3 之后，Kimi K3.1 Pro 在 HLE、长程编码、金融投研与 3D 内容生成上全面冲顶。",
+    "agiStance": "以强化学习扩展推理深度与多 Agent 集群协同，推动数字研究助手走向全自主。",
+    "sourceUrl": "https://www.moonshot.cn/"
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax",
+    "region": "CN",
+    "tier": "中国第一梯队",
+    "flagship": "MiniMax M4",
+    "secondaryModels": "MiniMax 多模态语音/视频家族",
+    "releaseWindow": "2026-12",
+    "weights": "闭源 API 主导（高性价比）",
+    "contextWindow": "1M tokens",
+    "architecture": "2.74T 稀疏 MoE（66B 激活）+ MSA2 新一代低显存注意力",
+    "headlineMetrics": [
+      { "benchmark": "参数与注意力", "value": "2.74T 总参 / 66B 激活 + MSA2 注意力" },
+      { "benchmark": "系统工程", "value": "擅长复杂系统级代码与完整数字制品生成" },
+      { "benchmark": "成本优势", "value": "受限算力下提供极具侵略性的 API 定价" }
+    ],
+    "coreEdge": "专注稀疏架构与低显存长上下文注意力（MSA2），在严格算力约束下交付系统级软件工程与高性价比长程吞吐。",
+    "latestMilestone": "2026 年 12 月推出 2.74T 参数的 MiniMax M4，利用 MSA2 显著降低每 Token 显存占用并提速 1M 上下文推理。",
+    "agiStance": "以底层注意力效率与系统工程实用性驱动大规模可负担的通用智能体普及。",
+    "sourceUrl": "https://www.minimaxi.com/"
+  }
+]

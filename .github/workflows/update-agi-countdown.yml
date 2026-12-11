@@ -1,0 +1,57 @@
+name: Daily AGI Countdown Refresh
+
+on:
+  schedule:
+    # 每天 UTC 02:00（北京时间 10:00）自动刷新外部预测并重算倒计时
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      note:
+        description: '可选：本次手动触发的更新说明'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-agi-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync external signals and recompute AGI countdown
+        env:
+          # 可选配置：在仓库 Secrets 中添加 METACULUS_API_TOKEN 可直接拉取最新中位数分布
+          METACULUS_API_TOKEN: ${{ secrets.METACULUS_API_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.note }}" ]; then
+            node scripts/update-agi-data.mjs --note "${{ github.event.inputs.note }}"
+          else
+            node scripts/update-agi-data.mjs
+          fi
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Commit updated AGI snapshot
+        run: |
+          git config user.name "agi-observatory-bot"
+          git config user.email "bot@agi-observatory.local"
+          git add data/agi-state.json data/forecasts.json data/changelog.json
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "chore(data): daily AGI countdown refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

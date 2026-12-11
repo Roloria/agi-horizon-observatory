@@ -1,0 +1,184 @@
+import React from 'react';
+import type { ChangelogEntry } from '../types/data';
+
+interface CountdownTrajectoryChartProps {
+  changelog: ChangelogEntry[];
+  currentP50: number;
+  currentP15: number;
+  currentP80: number;
+}
+
+export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> = ({
+  changelog,
+  currentP50,
+  currentP15,
+  currentP80,
+}) => {
+  // Reverse chronological changelog into ascending timeline
+  const points = [...changelog].reverse().map((item, idx, arr) => {
+    const isLatest = idx === arr.length - 1;
+    return {
+      date: item.date.slice(0, 7),
+      p50: isLatest ? currentP50 : item.p50Days,
+      p15: isLatest ? currentP15 : item.p15Days,
+      p80: isLatest ? currentP80 : item.p80Days,
+      event: item.event,
+    };
+  });
+
+  const width = 520;
+  const height = 248;
+  const pad = { top: 24, right: 24, bottom: 38, left: 50 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const maxY = Math.max(2400, ...points.map((p) => p.p80)) * 1.04;
+  const minY = 0;
+
+  const xOf = (i: number) =>
+    pad.left + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+  const yOf = (val: number) =>
+    pad.top + plotH - ((val - minY) / (maxY - minY)) * plotH;
+
+  const p50Path = points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(p.p50).toFixed(1)}`)
+    .join(' ');
+
+  const bandPoints = [
+    ...points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p80).toFixed(1)}`),
+    ...[...points]
+      .reverse()
+      .map((p, idx) => `${xOf(points.length - 1 - idx).toFixed(1)},${yOf(p.p15).toFixed(1)}`),
+  ].join(' ');
+
+  const yTicks = [0, 600, 1200, 1800, 2400];
+
+  return (
+    <div className="w-full">
+      <div className="flex items-baseline justify-between gap-4 mb-2">
+        <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+          历史基准倒计时演进与 P15 至 P80 情景带
+        </h3>
+        <span className="text-[13px] text-[var(--ink-muted)] tabular-nums">
+          单位：天
+        </span>
+      </div>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="w-full h-auto overflow-visible"
+        role="img"
+        aria-label="历史 AGI 倒计时演进与不确定性区间图"
+      >
+        {/* Horizontal gridlines */}
+        {yTicks.map((tick) => {
+          const y = yOf(tick);
+          return (
+            <g key={tick}>
+              <line
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+                stroke="#d8ddd5"
+                strokeDasharray={tick === 0 ? undefined : '2,3'}
+                strokeWidth={1}
+              />
+              <text
+                x={pad.left - 10}
+                y={y + 4}
+                textAnchor="end"
+                fill="#5a656a"
+                fontSize="12"
+                className="tabular-nums"
+              >
+                {tick}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* P15-P80 uncertainty ribbon */}
+        <polygon points={bandPoints} fill="#194d55" fillOpacity={0.1} />
+
+        {/* Upper (P80) & Lower (P15) subtle bounds */}
+        <polyline
+          fill="none"
+          stroke="#194d55"
+          strokeOpacity={0.35}
+          strokeWidth={1.25}
+          strokeDasharray="4,4"
+          points={points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p80).toFixed(1)}`).join(' ')}
+        />
+        <polyline
+          fill="none"
+          stroke="#1b6b4f"
+          strokeOpacity={0.55}
+          strokeWidth={1.25}
+          strokeDasharray="4,4"
+          points={points.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.p15).toFixed(1)}`).join(' ')}
+        />
+
+        {/* P50 solid main trajectory */}
+        <path
+          d={p50Path}
+          fill="none"
+          stroke="#194d55"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+
+        {/* Data points & X axis dates */}
+        {points.map((p, i) => {
+          const cx = xOf(i);
+          const cy = yOf(p.p50);
+          const isLast = i === points.length - 1;
+          return (
+            <g key={p.date}>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isLast ? 5 : 3.5}
+                fill={isLast ? '#b33a2b' : '#ffffff'}
+                stroke={isLast ? '#b33a2b' : '#194d55'}
+                strokeWidth={2}
+              />
+              {isLast && (
+                <text
+                  x={cx - 4}
+                  y={cy - 12}
+                  textAnchor="end"
+                  fill="#111618"
+                  fontSize="12.5"
+                  fontWeight="600"
+                  className="tabular-nums"
+                >
+                  {p.p50} 天
+                </text>
+              )}
+              <text
+                x={cx}
+                y={height - 12}
+                textAnchor={i === 0 ? 'start' : isLast ? 'end' : 'middle'}
+                fill="#5a656a"
+                fontSize="12"
+                className="tabular-nums"
+              >
+                {p.date}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-1 text-[13px] text-[var(--ink-secondary)]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-4 h-[2.5px] bg-[var(--accent-primary)] inline-block" />
+          基准预测（P50）
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-4 h-[10px] bg-[var(--accent-primary)]/15 border-y border-dashed border-[var(--accent-primary)]/50 inline-block" />
+          最快下限（P15）至保守上限（P80）区间
+        </span>
+      </div>
+    </div>
+  );
+};

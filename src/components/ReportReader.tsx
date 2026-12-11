@@ -1,0 +1,302 @@
+import React, { useMemo } from 'react';
+import { Download } from 'lucide-react';
+import reportMarkdown from '../../report/AGI_Progress_Research_Report_2026.md?raw';
+
+interface SectionAnchor {
+  id: string;
+  title: string;
+}
+
+function slugify(text: string): string {
+  return (
+    'sec-' +
+    text
+      .replace(/[^\u4e00-\u9fa5a-zA-Z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .toLowerCase()
+  );
+}
+
+function renderInline(text: string): React.ReactNode[] {
+  // Handle **bold**, `code`, and clean inline math markers cleanly
+  const normalized = text
+    .replace(/\$([^$]+)\$/g, (_, math: string) => math.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\/g, ''))
+    .replace(/——/g, '：');
+
+  const tokens = normalized.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**')) {
+      return (
+        <strong key={i} className="font-semibold text-[var(--ink-primary)]">
+          {tok.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (tok.startsWith('`') && tok.endsWith('`')) {
+      return (
+        <code
+          key={i}
+          className="px-1.5 py-0.5 bg-[var(--bg-subtle)] text-[var(--accent-primary)] text-[14px] rounded-xs"
+        >
+          {tok.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{tok}</React.Fragment>;
+  });
+}
+
+export const ReportReader: React.FC = () => {
+  const { toc, blocks } = useMemo(() => {
+    const lines = reportMarkdown.split(/\r?\n/);
+    const anchors: SectionAnchor[] = [];
+    const parsed: Array<
+      | { type: 'h2'; id: string; text: string }
+      | { type: 'h3'; text: string }
+      | { type: 'p'; text: string }
+      | { type: 'quote'; lines: string[] }
+      | { type: 'ul'; items: string[] }
+      | { type: 'ol'; items: string[] }
+      | { type: 'table'; headers: string[]; rows: string[][] }
+      | { type: 'formula'; text: string }
+    > = [];
+
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i].trim();
+      if (!line || line === '---' || line.startsWith('# ')) {
+        i += 1;
+        continue;
+      }
+
+      if (line.startsWith('## ')) {
+        const title = line.slice(3).trim();
+        const id = slugify(title);
+        anchors.push({ id, title });
+        parsed.push({ type: 'h2', id, text: title });
+        i += 1;
+        continue;
+      }
+
+      if (line.startsWith('### ')) {
+        parsed.push({ type: 'h3', text: line.slice(4).trim() });
+        i += 1;
+        continue;
+      }
+
+      if (line.startsWith('> ')) {
+        const qLines: string[] = [];
+        while (i < lines.length && lines[i].trim().startsWith('> ')) {
+          qLines.push(lines[i].trim().slice(2).trim());
+          i += 1;
+        }
+        parsed.push({ type: 'quote', lines: qLines });
+        continue;
+      }
+
+      if (line.startsWith('$$') && line.endsWith('$$')) {
+        parsed.push({ type: 'formula', text: line.slice(2, -2).trim() });
+        i += 1;
+        continue;
+      }
+
+      if (line.startsWith('|')) {
+        const tableLines: string[] = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          tableLines.push(lines[i].trim());
+          i += 1;
+        }
+        if (tableLines.length >= 2) {
+          const splitRow = (r: string) =>
+            r
+              .replace(/^\|/, '')
+              .replace(/\|$/, '')
+              .split('|')
+              .map((cell) => cell.trim());
+          const headers = splitRow(tableLines[0]);
+          const rows = tableLines.slice(2).map(splitRow);
+          parsed.push({ type: 'table', headers, rows });
+        }
+        continue;
+      }
+
+      if (line.startsWith('- ')) {
+        const items: string[] = [];
+        while (i < lines.length && lines[i].trim().startsWith('- ')) {
+          items.push(lines[i].trim().slice(2).trim());
+          i += 1;
+        }
+        parsed.push({ type: 'ul', items });
+        continue;
+      }
+
+      if (/^\d+\.\s+/.test(line)) {
+        const items: string[] = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
+          i += 1;
+        }
+        parsed.push({ type: 'ol', items });
+        continue;
+      }
+
+      parsed.push({ type: 'p', text: line });
+      i += 1;
+    }
+
+    return { toc: anchors, blocks: parsed };
+  }, []);
+
+  const handleDownload = () => {
+    const blob = new Blob([reportMarkdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'AGI_Progress_Research_Report_2026.md';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <section id="report" className="py-14 border-t border-[var(--border-hairline)]">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
+        <div>
+          <h2 className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight">
+            完整研究报告正文（与仓库 Markdown 单源同步）
+          </h2>
+          <p className="mt-2 text-[16px] text-[var(--ink-secondary)] editorial-prose">
+            正文内容直接读取仓库中的独立研究报告文件，确保站内阅读与离线归档文档完全一致。
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleDownload}
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--accent-primary)] text-white text-[14px] font-medium hover:bg-[#133b42] transition-colors duration-150 cursor-pointer self-start"
+        >
+          <Download className="w-4 h-4" />
+          下载完整 Markdown 报告
+        </button>
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Sticky chapter index */}
+        <aside className="lg:col-span-3">
+          <div className="lg:sticky lg:top-20">
+            <h3 className="text-[14px] font-semibold text-[var(--ink-muted)] pb-2 border-b border-[var(--border-hairline)]">
+              报告章节目录
+            </h3>
+            <nav aria-label="研究报告目录" className="mt-3 space-y-2">
+              {toc.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="block text-[14px] text-[var(--ink-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150 leading-snug"
+                >
+                  {item.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+
+        {/* Report prose body */}
+        <article className="lg:col-span-9 space-y-5">
+          {blocks.map((block, idx) => {
+            if (block.type === 'h2') {
+              return (
+                <h2
+                  key={idx}
+                  id={block.id}
+                  className="pt-6 text-[24px] font-semibold text-[var(--ink-primary)] border-t border-[var(--border-hairline)] first:border-t-0 first:pt-0 scroll-mt-20"
+                >
+                  {block.text}
+                </h2>
+              );
+            }
+            if (block.type === 'h3') {
+              return (
+                <h3 key={idx} className="pt-2 text-[17px] font-semibold text-[var(--ink-primary)]">
+                  {block.text}
+                </h3>
+              );
+            }
+            if (block.type === 'quote') {
+              return (
+                <blockquote
+                  key={idx}
+                  className="border-l-2 border-[var(--accent-primary)] pl-4 py-1 bg-[var(--bg-subtle)]/60 space-y-1 text-[15px] text-[var(--ink-secondary)]"
+                >
+                  {block.lines.map((l, j) => (
+                    <div key={j}>{renderInline(l)}</div>
+                  ))}
+                </blockquote>
+              );
+            }
+            if (block.type === 'formula') {
+              return (
+                <div
+                  key={idx}
+                  className="py-3 px-4 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[14px] text-[var(--ink-primary)] overflow-x-auto tabular-nums"
+                >
+                  <code>{block.text}</code>
+                </div>
+              );
+            }
+            if (block.type === 'table') {
+              return (
+                <div key={idx} className="overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+                    <thead>
+                      <tr className="bg-[var(--bg-subtle)]/70 border-b border-[var(--border-strong)]">
+                        {block.headers.map((h, j) => (
+                          <th key={j} className="py-2.5 px-3 font-semibold text-[var(--ink-secondary)]">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-hairline)]">
+                      {block.rows.map((r, ri) => (
+                        <tr key={ri}>
+                          {r.map((cell, ci) => (
+                            <td key={ci} className="py-2.5 px-3 align-top text-[var(--ink-primary)] tabular-nums">
+                              {renderInline(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+            if (block.type === 'ul') {
+              return (
+                <ul key={idx} className="list-disc pl-5 space-y-2 text-[16px] text-[var(--ink-secondary)] editorial-prose">
+                  {block.items.map((item, j) => (
+                    <li key={j}>{renderInline(item)}</li>
+                  ))}
+                </ul>
+              );
+            }
+            if (block.type === 'ol') {
+              return (
+                <ol key={idx} className="list-decimal pl-5 space-y-2 text-[16px] text-[var(--ink-secondary)] editorial-prose">
+                  {block.items.map((item, j) => (
+                    <li key={j}>{renderInline(item)}</li>
+                  ))}
+                </ol>
+              );
+            }
+            return (
+              <p key={idx} className="text-[16px] text-[var(--ink-secondary)] editorial-prose">
+                {renderInline(block.text)}
+              </p>
+            );
+          })}
+        </article>
+      </div>
+    </section>
+  );
+};

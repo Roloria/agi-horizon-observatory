@@ -1,0 +1,124 @@
+[
+  {
+    "id": "metaculus-q3479",
+    "source": "Metaculus 弱通用智能（Q3479）",
+    "category": "预测市场",
+    "definition": "通过特定认知、编程与多模态综合测试基准的“弱通用 AI”（不要求物理机器人具身）。",
+    "earlyDate": "2027-04-01",
+    "medianDate": "2027-10-15",
+    "lateDate": "2029-06-01",
+    "calibrationWeight": 0.2,
+    "url": "https://www.metaculus.com/questions/3479/",
+    "notes": "与本报告“数字经济与科研通用智能”门槛较为接近但略偏宽松（不含全面组织级可靠部署要求）。",
+    "liveMeta": {
+      "questionId": 3479,
+      "forecasters": 1789,
+      "status": "open",
+      "lastSyncedAt": "2026-12-11T16:38:25.094Z",
+      "sourceMode": "public-metadata"
+    }
+  },
+  {
+    "id": "metaculus-q5121",
+    "source": "Metaculus 通用人工智能（Q5121）",
+    "category": "预测市场",
+    "definition": "公开宣布并经严格对抗性测试验证的完整 General AI 系统（含广泛跨领域泛化与实体/复杂环境执行要求）。",
+    "earlyDate": "2028-09-01",
+    "medianDate": "2031-03-01",
+    "lateDate": "2036-01-01",
+    "calibrationWeight": 0.35,
+    "url": "https://www.metaculus.com/questions/5121/",
+    "notes": "比本报告的“数字经济与科研 AGI”口径更严格，但代表了全球高质量预测者社区的理性锚点。",
+    "liveMeta": {
+      "questionId": 5121,
+      "forecasters": 1930,
+      "status": "open",
+      "lastSyncedAt": "2026-12-11T16:38:25.519Z",
+      "sourceMode": "public-metadata"
+    }
+  },
+  {
+    "id": "metr-horizon",
+    "source": "METR 任务时长指数外推",
+    "category": "实证外推",
+    "definition": "按历史 4 至 7 个月倍增曲线，从 2026 年末约 40 小时（50% 时长）外推至 1 个月级（~160–200 小时且 80% 高可靠）自主软件/科研项目。",
+    "earlyDate": "2027-11-01",
+    "medianDate": "2028-11-01",
+    "lateDate": "2030-09-01",
+    "calibrationWeight": 0.25,
+    "url": "https://metr.org/",
+    "notes": "实证外推显示纯工程时长增长极快，但 METR 同时提醒“开放科研判断力”与高可靠性存在结构性滞后。"
+  },
+  {
+    "id": "epoch-ai-trend",
+    "source": "Epoch AI 算力与算法趋势评估",
+    "category": "实证外推",
+    "definition": "综合训练算力年均 4x 增速、算法效率翻倍周期与实体电力/数据供给限制，评估经济级自动化拐点。",
+    "earlyDate": "2028-06-01",
+    "medianDate": "2030-06-01",
+    "lateDate": "2033-06-01",
+    "calibrationWeight": 0,
+    "url": "https://epoch.ai/",
+    "notes": "Epoch AI 不直接发布单一 AGI 日期，其宏观投入模型为本报告“算力与能源”及“经济摩擦”参数提供核心约束参照。"
+  },
+  {
+    "id": "lab-leaders-consensus",
+    "source": "前沿实验室领袖公开预测合成",
+    "category": "实验室领袖",
+    "definition": "综合 OpenAI（Altman 2026–2028）、Anthropic（Amodei 2026–2027）、DeepMind（Hassabis 2028–2030）、xAI（Musk 2026–2027）公开时间窗中位数。",
+    "earlyDate": "2027-06-01",
+    "medianDate": "2028-09-01",
+    "lateDate": "2030-06-01",
+    "calibrationWeight": 0.2,
+    "url": "https://deepmind.google/",
+    "notes": "实验室负责人掌握内部未发布前沿研发信号，但通常偏向能力上限视角，易低估电网建设、安全审核与组织部署摩擦。"
+  },
+  {
+    "id": "sam-altman",
+    "source": "Sam Altman（OpenAI）",
+    "category": "实验室领袖",
+    "definition": "在绝大多数具备经济价值的工作上超越人类的高度自主系统。",
+    "earlyDate": "2027-01-01",
+    "medianDate": "2028-01-01",
+    "lateDate": "2029-06-01",
+    "calibrationWeight": 0,
+    "url": "https://openai.com/",
+    "notes": "强调数学与代码已初现局部超人能力，重点冲刺全自动 AI 研究员，但承认算力与基础设施节奏存在现实约束。"
+  },
+  {
+    "id": "dario-amodei",
+    "source": "Dario Amodei（Anthropic）",
+    "category": "实验室领袖",
+    "definition": "“数据中心里的天才国度”：在多学科达到诺贝尔奖得主级别智力与高度自主性。",
+    "earlyDate": "2026-12-31",
+    "medianDate": "2027-09-01",
+    "lateDate": "2029-01-01",
+    "calibrationWeight": 0,
+    "url": "https://www.anthropic.com/",
+    "notes": "对底层技术爬坡持最激进预期之一，但同时高度强调 ASL-4 自主研发安全边界与社会吸收延迟。"
+  },
+  {
+    "id": "demis-hassabis",
+    "source": "Demis Hassabis（Google DeepMind）",
+    "category": "实验室领袖",
+    "definition": "通过“爱因斯坦测试”：具备深层原创科学推理与创造力，而非仅刷高静态基准。",
+    "earlyDate": "2028-06-01",
+    "medianDate": "2029-06-01",
+    "lateDate": "2031-01-01",
+    "calibrationWeight": 0,
+    "url": "https://deepmind.google/",
+    "notes": "曾坚持 5–10 年稳健判断，2026 年末受多模态推理与科学发现加速驱动，将预期前移至 2–3 年区间。"
+  },
+  {
+    "id": "elon-musk",
+    "source": "Elon Musk（xAI）",
+    "category": "实验室领袖",
+    "definition": "明确超越地球上任何单个最聪明人类的 AI，并在 2030 前逼近超越全人类总和的数字超级智能。",
+    "earlyDate": "2027-01-01",
+    "medianDate": "2027-09-01",
+    "lateDate": "2029-06-01",
+    "calibrationWeight": 0,
+    "url": "https://x.ai/",
+    "notes": "赌注押在超大规模单体集群与实时物理/数字数据闭环，但历史时间表普遍偏乐观。"
+  }
+]
