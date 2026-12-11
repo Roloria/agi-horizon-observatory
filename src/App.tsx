@@ -4,6 +4,7 @@ import conditionsData from '../data/conditions.json';
 import labsData from '../data/labs.json';
 import forecastsData from '../data/forecasts.json';
 import changelogData from '../data/changelog.json';
+import historyData from '../data/forecast-history.json';
 import stateSnapshotData from '../data/agi-state.json';
 import { computeAgiCountdown, diffDays, formatIsoDate } from '../shared/agi-engine.mjs';
 import type {
@@ -11,6 +12,7 @@ import type {
   AgiStateSnapshot,
   ChangelogEntry,
   ExternalForecast,
+  ForecastHistoryPoint,
   LabProfile,
 } from './types/data';
 import {
@@ -21,6 +23,7 @@ import {
   type Lang,
 } from './i18n/enData';
 import { CountdownTrajectoryChart } from './components/CountdownTrajectoryChart';
+import { HistoricalTrajectorySection } from './components/HistoricalTrajectorySection';
 import { CriticalPathChart } from './components/CriticalPathChart';
 import { ForecastTimelineChart } from './components/ForecastTimelineChart';
 import { LabsMatrixSection } from './components/LabsMatrixSection';
@@ -30,6 +33,7 @@ const conditions = conditionsData as AgiCondition[];
 const labs = labsData as LabProfile[];
 const forecasts = forecastsData as ExternalForecast[];
 const changelog = changelogData as ChangelogEntry[];
+const forecastHistory = historyData as ForecastHistoryPoint[];
 const snapshot = stateSnapshotData as AgiStateSnapshot;
 
 type WeightPreset = 'default' | 'capability' | 'infra-safety';
@@ -189,6 +193,9 @@ export default function App() {
           >
             <a href="#overview" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
               {t.nav.overview}
+            </a>
+            <a href="#trajectory" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
+              {t.nav.trajectory}
             </a>
             <a href="#conditions" className="hover:text-[var(--accent-primary)] transition-colors duration-150">
               {t.nav.conditions}
@@ -459,6 +466,15 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* SECTION 1.5: Metaculus-Style Historical AGI Forecast Trajectory (2020-2026) */}
+        <HistoricalTrajectorySection
+          history={forecastHistory}
+          liveP50Date={liveModel.targetDates.p50}
+          liveP15Date={liveModel.targetDates.p15}
+          liveP80Date={liveModel.targetDates.p80}
+          lang={lang}
+        />
 
         {/* SECTION 2: 8 AGI Maturity Conditions + Critical Path + Embedded Weight Sensitivity */}
         <section id="conditions" className="py-14 border-t border-[var(--border-hairline)]">

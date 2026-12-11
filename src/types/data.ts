@@ -38,3 +38,19 @@ export interface AgiStateSnapshot extends AgiCountdownResult {
   lastUpdatedIso: string;
   syncLogs: string[];
 }
+
+export interface ForecastHistoryPoint {
+  date: string;
+  metaculus5121: string | null;
+  metaculus5121Low: string | null;
+  metaculus5121High: string | null;
+  metaculus3479: string | null;
+  labLeaders: string | null;
+  modelP50: string | null;
+  modelP15: string | null;
+  modelP80: string | null;
+  milestoneZh: string;
+  milestoneEn: string;
+  noteZh: string;
+  noteEn: string;
+}

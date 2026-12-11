@@ -124,10 +124,11 @@ async function syncMetaculusQuestion(questionId) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const [conditions, forecasts, changelog] = await Promise.all([
+  const [conditions, forecasts, changelog, history] = await Promise.all([
     readJson('conditions.json'),
     readJson('forecasts.json'),
     readJson('changelog.json'),
+    readJson('forecast-history.json'),
   ]);
 
   let prevState = null;
@@ -225,6 +226,56 @@ async function main() {
     syncLogs,
   };
 
+  // 4. Sync or append point in data/forecast-history.json for historical trajectory chart
+  const q5121 = forecasts.find((f) => f.id === 'metaculus-q5121');
+  const q3479 = forecasts.find((f) => f.id === 'metaculus-q3479');
+  const labConsensus = forecasts.find((f) => f.id === 'lab-leaders-consensus');
+  const historyPoint = {
+    date: args.asOf,
+    metaculus5121: q5121?.medianDate ?? null,
+    metaculus5121Low: q5121?.earlyDate ?? null,
+    metaculus5121High: q5121?.lateDate ?? null,
+    metaculus3479: q3479?.medianDate ?? null,
+    labLeaders: labConsensus?.medianDate ?? null,
+    modelP50: computed.targetDates.p50,
+    modelP15: computed.targetDates.p15,
+    modelP80: computed.targetDates.p80,
+    milestoneZh:
+      args.eventTitle ||
+      (conditionsChanged ? '成熟度参数更新与倒计时重算' : '每日观测快照自动刷新'),
+    milestoneEn:
+      args.eventTitle ||
+      (conditionsChanged
+        ? 'Maturity Parameter Update & Recalculation'
+        : 'Automated Daily Observatory Snapshot'),
+    noteZh:
+      args.note ||
+      `基准 P50 倒计时 ${computed.p50Days} 天（预计抵达 ${computed.targetDates.p50}），最慢关键短板为${computed.criticalPathConditionName}。`,
+    noteEn:
+      args.note ||
+      `Baseline P50 countdown at ${computed.p50Days} days (target ${computed.targetDates.p50}).`,
+  };
+
+  const existingIdx = history.findIndex((p) => p.date === args.asOf);
+  if (existingIdx >= 0) {
+    history[existingIdx] = {
+      ...history[existingIdx],
+      metaculus5121: historyPoint.metaculus5121 ?? history[existingIdx].metaculus5121,
+      metaculus5121Low: historyPoint.metaculus5121Low ?? history[existingIdx].metaculus5121Low,
+      metaculus5121High: historyPoint.metaculus5121High ?? history[existingIdx].metaculus5121High,
+      metaculus3479: historyPoint.metaculus3479 ?? history[existingIdx].metaculus3479,
+      labLeaders: historyPoint.labLeaders ?? history[existingIdx].labLeaders,
+      modelP50: historyPoint.modelP50,
+      modelP15: historyPoint.modelP15,
+      modelP80: historyPoint.modelP80,
+      ...(args.eventTitle ? { milestoneZh: args.eventTitle, milestoneEn: args.eventTitle } : {}),
+      ...(args.note ? { noteZh: args.note, noteEn: args.note } : {}),
+    };
+  } else {
+    history.push(historyPoint);
+    history.sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   console.log('\n=== AGI Horizon Observatory · Recompute Summary ===');
   console.log(`As-of date       : ${nextState.asOfDate}`);
   console.log(`P50 Baseline     : ${nextState.p50Days} days (target ${nextState.targetDates.p50})`);
@@ -246,8 +297,9 @@ async function main() {
   if (changelogUpdated) {
     await writeJson('changelog.json', changelog);
   }
+  await writeJson('forecast-history.json', history);
   await writeJson('agi-state.json', nextState);
-  console.log('\n[ok] Updated data/agi-state.json, data/forecasts.json' + (changelogUpdated ? ', data/changelog.json' : '') + (conditionsChanged ? ', data/conditions.json' : ''));
+  console.log('\n[ok] Updated data/agi-state.json, data/forecasts.json, data/forecast-history.json' + (changelogUpdated ? ', data/changelog.json' : '') + (conditionsChanged ? ', data/conditions.json' : ''));
 }
 
 main().catch((err) => {
