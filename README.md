@@ -10,7 +10,7 @@
 ## 核心内容与文件结构
 
 - [`report/AGI_Progress_Research_Report_2026.md`](./report/AGI_Progress_Research_Report_2026.md)：完整中文研究报告（与网站内“深度研究报告”板块单源同步）
-- [`shared/agi-engine.mjs`](./shared/agi-engine.mjs)：前后端共享的确定性倒计时测算引擎（加权三次幂平均 $L_3$ + 最慢硬短板门控 + 70%/30% 外部预测校准）
+- [`shared/agi-engine.mjs`](./shared/agi-engine.mjs)：前后端共享的确定性倒计时测算引擎（平移等变加权 SoftMax $\beta = 0.8$ + 最慢硬短板门控 + 70%/30% 外部预测校准）
 - [`data/`](./data/)：结构化 JSON 数据层
   - `conditions.json`：8 大 AGI 成熟条件得分、门槛、推进速率、基准、突破与瓶颈
   - `labs.json`：全球中美双极 11 家一线大模型实验室最新旗舰与架构对比

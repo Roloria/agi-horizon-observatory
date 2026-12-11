@@ -6,10 +6,11 @@
     "category": "核心认知能力",
     "weight": 15,
     "score": 86,
+    "assessedAt": "2026-12-12",
     "threshold": 95,
     "annualVelocity": 6.5,
-    "fastVelocity": 11.0,
-    "slowVelocity": 4.0,
+    "fastVelocity": 11,
+    "slowVelocity": 4,
     "status": "接近饱和",
     "summary": "静态抽象推理与高难度科研数学基准已进入饱和区间，当前前沿挑战从“解出难题”转向原创理论猜想与跨学科开放发现。",
     "keyBenchmarks": [
@@ -42,9 +43,18 @@
       "HLE 无工具闭卷正确率与跨领域深度综合推理仍有约 15 到 20 个百分点的稳健性缺口。"
     ],
     "sources": [
-      { "label": "Epoch AI FrontierMath", "url": "https://epoch.ai/frontiermath" },
-      { "label": "Scale AI Humanity's Last Exam", "url": "https://scale.com/leaderboard/humanitys_last_exam" },
-      { "label": "ARC Prize Leaderboard", "url": "https://arcprize.org/" }
+      {
+        "label": "Epoch AI FrontierMath",
+        "url": "https://epoch.ai/frontiermath"
+      },
+      {
+        "label": "Scale AI Humanity's Last Exam",
+        "url": "https://scale.com/leaderboard/humanitys_last_exam"
+      },
+      {
+        "label": "ARC Prize Leaderboard",
+        "url": "https://arcprize.org/"
+      }
     ]
   },
   {
@@ -54,6 +64,7 @@
     "category": "核心认知能力",
     "weight": 16,
     "score": 79,
+    "assessedAt": "2026-12-12",
     "threshold": 95,
     "annualVelocity": 9.5,
     "fastVelocity": 15.5,
@@ -84,8 +95,14 @@
       "在目标模糊、需求反复变更且缺乏明确单元测试的开放型工作流中，判断力与权衡能力仍落后于资深人类员工。"
     ],
     "sources": [
-      { "label": "METR Task Time Horizons", "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
-      { "label": "SWE-bench Leaderboard", "url": "https://www.swebench.com/" }
+      {
+        "label": "METR Task Time Horizons",
+        "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+      },
+      {
+        "label": "SWE-bench Leaderboard",
+        "url": "https://www.swebench.com/"
+      }
     ]
   },
   {
@@ -95,8 +112,9 @@
     "category": "系统与工程能力",
     "weight": 11,
     "score": 76,
+    "assessedAt": "2026-12-12",
     "threshold": 92,
-    "annualVelocity": 9.0,
+    "annualVelocity": 9,
     "fastVelocity": 14.5,
     "slowVelocity": 5.2,
     "status": "高速突破",
@@ -124,8 +142,14 @@
       "实时低延迟全双工屏幕流操控成本仍需再降一个数量级，才能大规模替代人类白领日常桌面操作。"
     ],
     "sources": [
-      { "label": "OSWorld Benchmark", "url": "https://os-world.github.io/" },
-      { "label": "Google DeepMind Gemini", "url": "https://deepmind.google/technologies/gemini/" }
+      {
+        "label": "OSWorld Benchmark",
+        "url": "https://os-world.github.io/"
+      },
+      {
+        "label": "Google DeepMind Gemini",
+        "url": "https://deepmind.google/technologies/gemini/"
+      }
     ]
   },
   {
@@ -135,10 +159,11 @@
     "category": "系统与工程能力",
     "weight": 14,
     "score": 66,
+    "assessedAt": "2026-12-12",
     "threshold": 92,
     "annualVelocity": 8.5,
     "fastVelocity": 13.5,
-    "slowVelocity": 5.0,
+    "slowVelocity": 5,
     "status": "关键瓶颈",
     "summary": "单轮问答编造率显著下降，但在长程多步自治执行中，微小误差按指数级累积以及“过度自信/夸大完成度”仍是企业交付核心阻力。",
     "keyBenchmarks": [
@@ -164,8 +189,14 @@
       "多天级自治工作流若每步准确率仅 98%，连续 50 步后的端到端无错概率会跌破 37%，必须建立内生纠错与自我校准机制。"
     ],
     "sources": [
-      { "label": "Google DeepMind Blog", "url": "https://blog.google/technology/google-deepmind/" },
-      { "label": "METR Autonomy Evaluations", "url": "https://metr.org/" }
+      {
+        "label": "Google DeepMind Blog",
+        "url": "https://blog.google/technology/google-deepmind/"
+      },
+      {
+        "label": "METR Autonomy Evaluations",
+        "url": "https://metr.org/"
+      }
     ]
   },
   {
@@ -175,9 +206,10 @@
     "category": "核心认知能力",
     "weight": 14,
     "score": 64,
+    "assessedAt": "2026-12-12",
     "threshold": 92,
-    "annualVelocity": 10.0,
-    "fastVelocity": 17.0,
+    "annualVelocity": 10,
+    "fastVelocity": 17,
     "slowVelocity": 5.8,
     "status": "高速突破",
     "summary": "前沿实验室已广泛使用内部 AI 工程师加速内核优化、数据清洗与消融实验，但在原创架构提出、实验品位与评测设计等研究判断维度仍依赖顶尖人类科学家。",
@@ -204,8 +236,14 @@
       "算力实验预算有限时，模型尚未稳定具备像顶尖人类学者一样精准剪枝无效假设的直觉。"
     ],
     "sources": [
-      { "label": "METR Research Judgment Findings", "url": "https://metr.org/" },
-      { "label": "Anthropic Responsible Scaling Policy", "url": "https://www.anthropic.com/responsible-scaling-policy" }
+      {
+        "label": "METR Research Judgment Findings",
+        "url": "https://metr.org/"
+      },
+      {
+        "label": "Anthropic Responsible Scaling Policy",
+        "url": "https://www.anthropic.com/responsible-scaling-policy"
+      }
     ]
   },
   {
@@ -215,9 +253,10 @@
     "category": "系统与工程能力",
     "weight": 13,
     "score": 48,
+    "assessedAt": "2026-12-12",
     "threshold": 88,
     "annualVelocity": 11.5,
-    "fastVelocity": 19.0,
+    "fastVelocity": 19,
     "slowVelocity": 6.8,
     "status": "关键瓶颈",
     "summary": "当前实现真正远程全能知识工作者的头号算法短板：上下文窗口已扩至 1M 到 10M tokens，但模型依然无法像人类员工一样在职持续内化经验而不遗忘。",
@@ -244,8 +283,14 @@
       "在吉瓦级电力受限背景下，靠频繁全量重训来吸收新知识成本不可持续，必须攻克稳定的在线参数更新与防灾难性遗忘架构。"
     ],
     "sources": [
-      { "label": "DeepSeek Sparse Attention", "url": "https://huggingface.co/deepseek-ai" },
-      { "label": "Meta Llama 4 Architecture", "url": "https://ai.meta.com/" }
+      {
+        "label": "DeepSeek Sparse Attention",
+        "url": "https://huggingface.co/deepseek-ai"
+      },
+      {
+        "label": "Meta Llama 4 Architecture",
+        "url": "https://ai.meta.com/"
+      }
     ]
   },
   {
@@ -255,9 +300,10 @@
     "category": "算力与安全门控",
     "weight": 9,
     "score": 62,
+    "assessedAt": "2026-12-12",
     "threshold": 88,
     "annualVelocity": 8.2,
-    "fastVelocity": 13.0,
+    "fastVelocity": 13,
     "slowVelocity": 4.8,
     "status": "系统约束",
     "summary": "推理单位成本因 MoE、稀疏注意力与路由架构大幅通缩，但硬约束已从“缺芯片”彻底转向“缺并网电力”：吉瓦级数据中心面临 24 至 36 个月的物理电网周期。",
@@ -284,8 +330,14 @@
       "高端先进制程产能、HBM 供应与地缘算力管制继续造成中美区域间的算力供给不对称。"
     ],
     "sources": [
-      { "label": "Epoch AI Compute Trends", "url": "https://epoch.ai/trends" },
-      { "label": "Data Center Frontier Power Reports", "url": "https://www.datacenterfrontier.com/" }
+      {
+        "label": "Epoch AI Compute Trends",
+        "url": "https://epoch.ai/trends"
+      },
+      {
+        "label": "Data Center Frontier Power Reports",
+        "url": "https://www.datacenterfrontier.com/"
+      }
     ]
   },
   {
@@ -295,8 +347,9 @@
     "category": "算力与安全门控",
     "weight": 8,
     "score": 55,
+    "assessedAt": "2026-12-12",
     "threshold": 88,
-    "annualVelocity": 9.0,
+    "annualVelocity": 9,
     "fastVelocity": 14.5,
     "slowVelocity": 5.2,
     "status": "系统约束",
@@ -324,8 +377,14 @@
       "ASL-4 级别的严格沙箱审计与可解释性核验本身会消耗大量算力并拉长从“实验室达标”到“全面可用部署”的落地窗口。"
     ],
     "sources": [
-      { "label": "Anthropic RSP", "url": "https://www.anthropic.com/responsible-scaling-policy" },
-      { "label": "OpenAI Preparedness Framework", "url": "https://openai.com/safety/" }
+      {
+        "label": "Anthropic RSP",
+        "url": "https://www.anthropic.com/responsible-scaling-policy"
+      },
+      {
+        "label": "OpenAI Preparedness Framework",
+        "url": "https://openai.com/safety/"
+      }
     ]
   }
 ]

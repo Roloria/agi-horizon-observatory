@@ -2,8 +2,8 @@
 
 > **Observation Baseline**: 2026-12-12  
 > **Target Definition (Day 0 Anchor)**: Economic & Scientific General Intelligence ("Remote All-Round Knowledge Worker + Autonomous AI R&D Loop", excluding physical humanoid embodiment)  
-> **Baseline Consensus Countdown (P50)**: **1,058 Days** (Projected arrival: **2029-11-04**)  
-> **Scenario Range**: Fastest Plausible Lower Bound (P15) **594 Days** (2028-07-28) | Conservative Upper Bound (P80) **1,933 Days** (2032-03-28)  
+> **Baseline Consensus Countdown (P50)**: **1,059 Days** (Projected arrival: **2029-11-05**)  
+> **Scenario Range**: Fastest Plausible Lower Bound (P15) **585 Days** (2028-07-19) | Conservative Upper Bound (P80) **1,974 Days** (2032-05-08)  
 > **Composite Maturity Score**: **68.3 / 91.7** (74.5% weighted readiness; Current Critical-Path Bottlenecks: **Alignment & Safety Gating 3.67 yrs**, **Continual Learning & Memory 3.48 yrs**, **Compute & Grid Power Supply 3.17 yrs**)
 
 ---
@@ -14,7 +14,7 @@ As of December 2026, global frontier AI development is undergoing its most conse
 
 Drawing on late-2026 flagship releases across 11 leading US and Chinese AI laboratories, public benchmark leaderboards, and empirical scaling studies, this report establishes an auditable **8-Dimension AGI Critical-Path Model** calibrated against Metaculus, METR, and frontier lab leadership forecasts:
 
-1. **Baseline Countdown Stands at 1,058 Days (~2.90 Years, Targeting November 2029)**: Our internal 8-dimension critical-path model yields 1,158 days (3.17 years), while external calibration anchors (Metaculus Q3479 / Q5121, METR time-horizon extrapolation, and lab leader consensus) average 824 days (2.26 years). Blending them at 70% / 30% produces a P50 consensus of 1,058 days. Should continual learning and autonomous AI R&D see a paradigm breakthrough in 2027, the fastest plausible path (P15) compresses to **594 days (July 2028)**. Conversely, grid interconnection delays and stricter ASL-4 verification push the conservative bound (P80) to **1,933 days (March 2032)**.
+1. **Baseline Countdown Stands at 1,059 Days (~2.90 Years, Targeting November 2029)**: Our internal 8-dimension critical-path model yields 1,128 days (3.09 years), while external calibration anchors (Metaculus Q3479 / Q5121, METR time-horizon extrapolation, and lab leader consensus) average 899 days (2.46 years). Blending them at 70% / 30% produces a P50 consensus of 1,059 days. Should continual learning and autonomous AI R&D see a paradigm breakthrough in 2027, the fastest plausible path (P15) compresses to **585 days (July 2028)**. Conversely, grid interconnection delays and stricter ASL-4 verification push the conservative bound (P80) to **1,974 days (May 2032)**.
 2. **Cognitive & Software Ceilings Repeatedly Breached**: ARC-AGI-2 (95.8%), FrontierMath Tier 4 (near saturation), and SWE-bench Verified (96.2%) have approached upper limits. Meanwhile, METR's 50% autonomous task time horizon has surged past the legacy 16-hour evaluation ceiling to **~39–40 human-equivalent hours** by late 2026.
 3. **Bipolar US–China Equilibrium**: Five US frontier labs (OpenAI, Anthropic, Google DeepMind, xAI, Meta) retain a narrow lead in abstract fluid reasoning, GUI computer use, and formal safety gating. Six Chinese frontrunners (DeepSeek, Alibaba Qwen, ByteDance Seed, Zhipu GLM, Moonshot Kimi, MiniMax) have compressed the gap to 3–6 months—and achieved parity in cost efficiency, cross-disciplinary HLE (~70%), and native audio-video world generation—via universal 1M-token contexts, 2T–3T sparse MoE models, and architectural innovations (CSA, mHC, Loop Transformer, MSA2).
 4. **The "Barrel Staves" Dictating the Final Three Years**: Frontier models remain trapped in a "static weights + external retrieval" paradigm without catastrophic-forgetting-free continual learning. At the same time, infrastructure constraints have flipped from GPU silicon shortages to **24–36 month gigawatt grid interconnection queues**, alongside ASL-4 autonomous R&D auditing requirements.
@@ -34,12 +34,12 @@ This observatory anchors **Day 0** on a clear operational milestone—**Digital 
 
 ### 2.2 Mathematical Formula: Bottleneck Critical-Path + External Calibration
 
-To prevent simple weighted averages from masking fatal weaknesses (e.g., 99% math performance cannot compensate for 48% continual learning or missing grid power), the engine combines a **weighted cubic power mean ($p = 3$) with a hard-bottleneck anchor**:
+To prevent simple weighted averages from masking fatal weaknesses (e.g., 99% math performance cannot compensate for 48% continual learning or missing grid power) while keeping projected arrival dates strictly invariant as calendar time passes, the engine combines a **translation-equivariant weighted SoftMax (Log-Sum-Exp, $\beta = 0.8\text{ yr}^{-1}$) with a hard-bottleneck anchor**:
 
-1. **Per-Condition Remaining Years**: For each dimension $i \in \{1..8\}$ with current score $s_i \in [0,100]$, threshold $\tau_i$, and scenario velocity $v_i^{(k)}$ ($k \in \{\text{fast}, \text{base}, \text{slow}\}$):
-   $$T_i^{(k)} = \max\left(0,\ \frac{\tau_i - s_i}{v_i^{(k)}}\right)$$
-2. **Internal 8-Dimension Critical Path**: With normalized weights $\tilde{w}_i$, compute the bottleneck-amplified power mean $L_3^{(k)} = \left(\sum_i \tilde{w}_i (T_i^{(k)})^3\right)^{1/3}$ and slowest hard bottleneck $T_{\max}^{(k)} = \max_i T_i^{(k)}$:
-   $$T_{\text{internal}}^{(k)} = 0.65 \cdot L_3^{(k)} + 0.35 \cdot T_{\max}^{(k)}$$
+1. **Per-Condition Remaining Years**: For each dimension $i \in \{1..8\}$ with assessed score $s_i \in [0,100]$ on date `assessedAt`, threshold $\tau_i$, elapsed years $e_i$ since assessment, and scenario velocity $v_i^{(k)}$ ($k \in \{\text{fast}, \text{base}, \text{slow}\}$):
+   $$T_i^{(k)} = \max\left(0,\ \frac{\tau_i - s_i}{v_i^{(k)}} - e_i\right)$$
+2. **Internal 8-Dimension Critical Path**: With normalized weights $\tilde{w}_i$, compute the translation-equivariant bottleneck mean $\text{SoftMax}_\beta^{(k)} = \frac{1}{\beta}\ln\left(\sum_i \tilde{w}_i e^{\beta T_i^{(k)}}\right)$ and slowest hard bottleneck $T_{\max}^{(k)} = \max_i T_i^{(k)}$:
+   $$T_{\text{internal}}^{(k)} = 0.65 \cdot \text{SoftMax}_\beta^{(k)} + 0.35 \cdot T_{\max}^{(k)}$$
 3. **External Calibration Anchor**: Weighted combination of Metaculus Weakly General AI (Q3479, 20%), Metaculus General AI (Q5121, 35%), METR horizon extrapolation (25%), and frontier lab leader consensus (20%).
 4. **Final Blended Countdown**: **70% Internal Critical-Path Model + 30% External Calibration**, yielding P50 (baseline), P15 (fastest plausible), and P80 (conservative), with live interactive weight-sensitivity sliders on the website.
 
@@ -95,9 +95,9 @@ To prevent simple weighted averages from masking fatal weaknesses (e.g., 99% mat
 
 | Source | Category | Scope Nuance | Early | Median | Late | Calibration Role |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **This Model (8-Dim + Calibrated)** | Composite | Economic & Scientific Digital AGI | 2028-07 | **2029-11** | 2032-03 | 70% Internal Critical Path + 30% External Blend |
-| **Metaculus Q3479 (Weakly General)** | Crowd Forecast | Cognitive/coding suite, no robotics | 2027-04 | 2027-10 | 2029-06 | Optimistic anchor (20% weight; 1,789 forecasters synced) |
-| **Metaculus Q5121 (General AI)** | Crowd Forecast | Adversarial general AI criteria | 2028-09 | 2031-03 | 2036-01 | Stricter anchor (35% weight; 1,930 forecasters synced) |
+| **This Model (8-Dim + Calibrated)** | Composite | Economic & Scientific Digital AGI | 2028-07 | **2029-11** | 2032-05 | 70% Internal Critical Path + 30% External Blend |
+| **Metaculus Q3479 (Weakly General)** | Crowd Forecast | Cognitive/coding suite, no robotics | 2027-04 | 2027-10 | 2029-06 | Optimistic anchor (20% weight; 1,789 forecasters synced; curated median unless token set) |
+| **Metaculus Q5121 (General AI)** | Crowd Forecast | Adversarial general AI criteria | 2028-09 | 2031-03 | 2036-01 | Stricter anchor (35% weight; 1,931 forecasters synced; curated median unless token set) |
 | **METR Horizon Extrapolation** | Empirical | 4–7 mo doubling to 1-mo projects | 2027-11 | 2028-11 | 2030-09 | Fast engineering curve (25% weight) |
 | **Frontier Lab Leaders Consensus** | Leadership | Altman / Amodei / Hassabis / Musk | 2027-06 | 2028-09 | 2030-06 | Insider velocity signal (20% weight) |
 

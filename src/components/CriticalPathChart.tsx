@@ -35,7 +35,8 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
           const isSelected = item.id === selectedId;
           const isBottleneck = item.isHardBottleneck || item.baseYears >= 3.0;
           const barPct = Math.min(100, (item.baseYears / maxYears) * 100);
-          const readinessPct = Math.round((item.score / item.threshold) * 100);
+          const displayScore = item.projectedScore ?? item.score;
+          const readinessPct = Math.round((displayScore / item.threshold) * 100);
           const label = lang === 'en' ? CONDITION_EN[item.id]?.shortName ?? item.shortName : item.shortName;
 
           return (
@@ -58,7 +59,7 @@ export const CriticalPathChart: React.FC<CriticalPathChartProps> = ({
                     )}
                   </span>
                   <span className="text-[13px] text-[var(--ink-muted)] tabular-nums">
-                    {t.currentWord} {item.score} / {t.thresholdWord} {item.threshold} ({t.readinessPctWord} {readinessPct}% · {t.weightPrefix} {Math.round(item.normalizedWeight * 100)}%)
+                    {t.currentWord} {displayScore} / {t.thresholdWord} {item.threshold} ({t.readinessPctWord} {readinessPct}% · {t.weightPrefix} {Math.round(item.normalizedWeight * 100)}%)
                   </span>
                 </div>
 

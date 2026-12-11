@@ -131,10 +131,19 @@ export const LabsMatrixSection: React.FC<LabsMatrixSectionProps> = ({ labs, lang
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top text-right">
-                      <span className="inline-flex items-center gap-1 text-[14px] text-[var(--accent-primary)] font-medium">
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-label={`${isExpanded ? t.collapse : t.details} ${name}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedId(isExpanded ? '' : lab.id);
+                        }}
+                        className="inline-flex items-center gap-1 text-[14px] text-[var(--accent-primary)] font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-xs cursor-pointer"
+                      >
                         {isExpanded ? t.collapse : t.details}
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </span>
+                      </button>
                     </td>
                   </tr>
 

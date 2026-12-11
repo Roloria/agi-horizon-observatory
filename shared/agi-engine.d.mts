@@ -5,6 +5,7 @@ export interface AgiCondition {
   category: '核心认知能力' | '系统与工程能力' | '算力与安全门控';
   weight: number;
   score: number;
+  assessedAt?: string;
   threshold: number;
   annualVelocity: number;
   fastVelocity: number;
@@ -48,6 +49,7 @@ export interface ConditionHorizonBreakdown {
   shortName: string;
   category: string;
   score: number;
+  projectedScore: number;
   threshold: number;
   gap: number;
   progressRatio: number;
@@ -105,7 +107,8 @@ export function diffDays(fromIso: string, toIso: string): number;
 export function computeConditionHorizons(
   conditions: AgiCondition[],
   weightOverrides?: Record<string, number>,
-  velocityMultiplier?: number
+  velocityMultiplier?: number,
+  asOfDate?: string | null
 ): ConditionHorizonBreakdown[];
 export function computeExternalCalibration(
   forecasts: ExternalForecast[],

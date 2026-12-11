@@ -36,7 +36,7 @@ const changelog = changelogData as ChangelogEntry[];
 const forecastHistory = historyData as ForecastHistoryPoint[];
 const snapshot = stateSnapshotData as AgiStateSnapshot;
 
-type WeightPreset = 'default' | 'capability' | 'infra-safety';
+type WeightPreset = 'default' | 'capability' | 'infra-safety' | 'custom';
 
 const GITHUB_REPO_URL = 'https://github.com/Roloria/agi-horizon-observatory';
 
@@ -117,8 +117,13 @@ export default function App() {
     document.title = t.pageTitle;
     try {
       window.localStorage.setItem('agi-obs-lang', lang);
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
     } catch {
-      // ignore storage failure
+      // ignore storage/history failure
     }
   }, [lang, t.pageTitle]);
 
@@ -427,14 +432,17 @@ export default function App() {
                     return (
                       <tr key={`${entry.date}-${idx}`} className={idx === 0 ? 'bg-[var(--accent-primary-soft)]/35' : ''}>
                         <td className="py-3 px-4 align-top font-medium text-[var(--ink-primary)] tabular-nums">
-                          {entry.date}
+                          <div>{entry.date}</div>
+                          <div className="text-[12.5px] font-normal text-[var(--ink-muted)] mt-0.5">
+                            {entry.backcast ? t.backcastTag : t.liveTag}
+                          </div>
                         </td>
                         <td className="py-3 px-4 align-top tabular-nums">
                           <span className="font-semibold text-[var(--ink-primary)]">
-                            {entry.p50Days.toLocaleString(locale)} {t.daysUnit}
+                            {entry.targetP50 ?? `${entry.p50Days.toLocaleString(locale)} ${t.daysUnit}`}
                           </span>
                           <span className="block text-[13px] text-[var(--ink-muted)]">
-                            {t.rangeWord} {entry.p15Days} {t.toWord} {entry.p80Days}
+                            {entry.p50Days.toLocaleString(locale)} {t.daysUnit} ({t.rangeWord} {entry.p15Days} {t.toWord} {entry.p80Days})
                           </span>
                         </td>
                         <td className="py-3 px-4 align-top font-semibold tabular-nums">
@@ -556,7 +564,7 @@ export default function App() {
                         step={1}
                         value={weightOverrides[c.id]}
                         onChange={(e) => {
-                          setPreset('default');
+                          setPreset('custom');
                           setWeightOverrides((prev) => ({
                             ...prev,
                             [c.id]: Number(e.target.value),
@@ -635,7 +643,7 @@ export default function App() {
                   <div>
                     <div className="text-[var(--ink-muted)] text-[13px]">{t.scoreThreshold}</div>
                     <div className="font-semibold text-[var(--ink-primary)]">
-                      {selectedCondition.score} / {selectedCondition.threshold}
+                      {selectedBreakdown.projectedScore ?? selectedCondition.score} / {selectedCondition.threshold}
                     </div>
                   </div>
                   <div>

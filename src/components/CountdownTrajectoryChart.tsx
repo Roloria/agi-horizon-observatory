@@ -36,7 +36,9 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
-  const maxY = Math.max(2400, ...points.map((p) => p.p80)) * 1.04;
+  const rawMax = Math.max(2400, ...points.map((p) => p.p80));
+  const yStep = rawMax > 2600 ? 750 : 600;
+  const maxY = Math.ceil(rawMax / yStep) * yStep;
   const minY = 0;
 
   const xOf = (i: number) =>
@@ -55,7 +57,10 @@ export const CountdownTrajectoryChart: React.FC<CountdownTrajectoryChartProps> =
       .map((p, idx) => `${xOf(points.length - 1 - idx).toFixed(1)},${yOf(p.p15).toFixed(1)}`),
   ].join(' ');
 
-  const yTicks = [0, 600, 1200, 1800, 2400];
+  const yTicks: number[] = [];
+  for (let tick = 0; tick <= maxY; tick += yStep) {
+    yTicks.push(tick);
+  }
 
   return (
     <div className="w-full">

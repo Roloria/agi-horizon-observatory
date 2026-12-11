@@ -10,7 +10,7 @@ An interactive research observatory and dynamic countdown tracking global fronti
 ## Architecture & Repository Structure
 
 - [`report/AGI_Progress_Research_Report_2026_EN.md`](./report/AGI_Progress_Research_Report_2026_EN.md) & [`report/AGI_Progress_Research_Report_2026.md`](./report/AGI_Progress_Research_Report_2026.md): Bilingual research reports synced directly into the web reader
-- [`shared/agi-engine.mjs`](./shared/agi-engine.mjs): Deterministic countdown engine (weighted cubic power mean $L_3$ + hard bottleneck anchor + 70%/30% external calibration) shared by the React UI and Node CLI
+- [`shared/agi-engine.mjs`](./shared/agi-engine.mjs): Deterministic countdown engine (translation-equivariant weighted SoftMax $\beta = 0.8$ + hard bottleneck anchor + 70%/30% external calibration) shared by the React UI and Node CLI
 - [`data/`](./data/): Structured JSON data layer (`conditions.json`, `labs.json`, `forecasts.json`, `changelog.json`, `agi-state.json`)
 - [`scripts/update-agi-data.mjs`](./scripts/update-agi-data.mjs): CLI updater that syncs live Metaculus API endpoints and recomputes P50 / P15 / P80 countdown days
 - [`.github/workflows/`](./.github/workflows/): Daily automated data refresh (`update-agi-countdown.yml`) and static GitHub Pages deployment (`deploy-pages.yml`)

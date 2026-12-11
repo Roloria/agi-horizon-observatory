@@ -54,12 +54,14 @@ const COPY = {
     seriesLeaders: '前沿实验室领袖共识',
     presentDiagonal: '现实时间线 (y = x · 0 天抵达)',
     snapshotLabel: '历史观测节点',
+    backcastTag: '回溯估算',
+    liveTag: '实测快照',
     horizonPrefix: '距当时',
     yearsUnit: '年',
     notLaunched: '尚未建站',
     yLabelYear: '预测抵达年份',
     yLabelRem: '距当时剩余年数',
-    hint: '注：2020 至 2026 年初的 Metaculus 曲线依据 Q5121 / Q3479 公开历史中位数重建；每日运行更新脚本后将自动向 data/forecast-history.json 追加新观测点。',
+    hint: '注：2020 至 2026 Q3 的轨迹节点为依据 Metaculus 公开历史记录与模型回推重建的回溯估算；2026-12-12 起为每日自动滚动或事件触发追加的实测快照（data/forecast-history.json）。支持鼠标滑过、触屏拖动或键盘左右方向键回溯。',
   },
   en: {
     title: 'Historical AGI Forecast Trajectory (2020–2026)',
@@ -76,12 +78,14 @@ const COPY = {
     seriesLeaders: 'Frontier Lab Leaders Consensus',
     presentDiagonal: 'Present-Day Diagonal (y = x · Arrival)',
     snapshotLabel: 'Observation Point',
+    backcastTag: 'Backcast',
+    liveTag: 'Live Snapshot',
     horizonPrefix: 'Horizon:',
     yearsUnit: 'yrs',
     notLaunched: 'Pre-launch',
     yLabelYear: 'Predicted Arrival Year',
     yLabelRem: 'Years Remaining From Date',
-    hint: 'Note: Historical Metaculus trajectories (2020–2026) reflect documented Q5121 / Q3479 community medians; running the automated daily updater appends new snapshots to data/forecast-history.json.',
+    hint: 'Note: Points from 2020 through Q3 2026 are reconstructed historical medians and model backcasts; entries from 2026-12-12 onward are live observatory snapshots stored in data/forecast-history.json. Scrub with mouse, touch, or Left/Right arrow keys.',
   },
 } as const;
 
@@ -308,6 +312,27 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
     setActiveDate(closest.date);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    if (filtered.length === 0) return;
+    const curIdx = Math.max(
+      0,
+      filtered.findIndex((p) => p.date === activePoint.date)
+    );
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActiveDate(filtered[Math.max(0, curIdx - 1)].date);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActiveDate(filtered[Math.min(filtered.length - 1, curIdx + 1)].date);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveDate(filtered[0].date);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveDate(filtered[filtered.length - 1].date);
+    }
+  };
+
   const activeX = xOf(toDecYear(activePoint.date) ?? maxX);
 
   const toggleSeries = (key: keyof SeriesVisibility) => {
@@ -436,7 +461,10 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
         <div className="pb-5 mb-5 border-b border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-5">
             <div className="text-[13px] font-semibold text-[var(--accent-primary)] tabular-nums">
-              {t.snapshotLabel} · {activePoint.date}
+              {t.snapshotLabel} · {activePoint.date} ·{' '}
+              <span className="font-normal text-[var(--ink-muted)]">
+                {activePoint.backcast ? t.backcastTag : t.liveTag}
+              </span>
             </div>
             <div className="mt-1 text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
               {lang === 'en' ? activePoint.milestoneEn : activePoint.milestoneZh}
@@ -507,11 +535,19 @@ export const HistoricalTrajectorySection: React.FC<HistoricalTrajectorySectionPr
           <svg
             ref={svgRef}
             viewBox={`0 0 ${width} ${height}`}
-            className="w-full min-w-[680px] h-auto select-none cursor-crosshair"
+            tabIndex={0}
+            className="w-full min-w-[680px] h-auto select-none cursor-crosshair focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             role="img"
             aria-label={t.title}
             onMouseMove={(e) => handlePointerScrub(e.clientX)}
             onClick={(e) => handlePointerScrub(e.clientX)}
+            onTouchStart={(e) => {
+              if (e.touches[0]) handlePointerScrub(e.touches[0].clientX);
+            }}
+            onTouchMove={(e) => {
+              if (e.touches[0]) handlePointerScrub(e.touches[0].clientX);
+            }}
+            onKeyDown={handleKeyDown}
           >
             {/* Horizontal grid & Y ticks */}
             {yTicks.map((tick) => {

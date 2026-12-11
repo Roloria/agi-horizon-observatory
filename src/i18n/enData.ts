@@ -570,27 +570,27 @@ export const CHANGELOG_EN: Record<string, ChangelogTranslation> = {
   '2026-12-12': {
     event: 'Late-2026 Bipolar Flagship Wave & METR 40-Hour Threshold Verified',
     summary:
-      'Releases of GPT-6.2 Astra (95.8% ARC-AGI-2), Claude Fable 5.2 (74.2% HLE / FrontierMath peak), Gemini 4 Carbon, Qwen4-Max, GLM-5.4, and MiniMax M4 drove reasoning and coding near ceilings; however, alignment gating, continual learning gaps, and 24-36 month grid queues hold the critical path, trimming 60 days vs Q3.',
+      'Releases of GPT-6.2 Astra (95.8% ARC-AGI-2), Claude Fable 5.2 (74.2% HLE / FrontierMath peak), Gemini 4 Carbon, Qwen4-Max, GLM-5.4, and MiniMax M4 drove reasoning and coding near ceilings; however, alignment gating, continual learning gaps, and 24-36 month grid queues hold the critical path. First live observatory snapshot: projected arrival pulled 41 days earlier than the Q3 backcast.',
   },
   '2026-09-20': {
     event: 'US/EU Gigawatt Grid Queue Delays & Tighter ASL-4 Verification',
     summary:
-      '24-36 month substation bottlenecks and stricter tiered safety gating for high-risk capabilities extended infrastructure and governance lead times, pushing the baseline +28 days.',
+      '24-36 month substation bottlenecks and stricter tiered safety gating for high-risk capabilities extended infrastructure and governance lead times, pushing the backcast arrival date +28 days later.',
   },
   '2026-06-15': {
     event: 'Universal 1M Context & Agents Breaching 16-Hour Legacy Ceiling',
     summary:
-      'Early Claude Mythos previews broke METR 16-hour task ceilings while 1M-token contexts and inference cost deflation rolled out across US and Chinese labs, pulling the countdown forward by 95 days.',
+      'Early Claude Mythos previews broke METR 16-hour task ceilings while 1M-token contexts and inference cost deflation rolled out across US and Chinese labs, pulling the backcast arrival date 95 days earlier.',
   },
   '2026-02-01': {
     event: 'Test-Time Compute Scaling & Sparse MoE Efficiency Validated',
     summary:
-      'Adaptive tree-search reasoning and sparse attention architectures diffused rapidly, raising math and coding ceilings under constrained compute and cutting 135 days from the horizon.',
+      'Adaptive tree-search reasoning and sparse attention architectures diffused rapidly, raising math and coding ceilings under constrained compute and pulling the backcast arrival date 135 days earlier.',
   },
   '2025-09-01': {
-    event: '8-Dimension AGI Critical-Path Baseline Established',
+    event: 'Backcast Starting Point: 8-Dimension Critical-Path Baseline',
     summary:
-      'Established initial tracking anchored on Digital Economic & Scientific AGI across 8 maturity conditions calibrated against Metaculus and METR.',
+      'Retroactive baseline reconstructed with the same 8-dimension framework anchored on Digital Economic & Scientific AGI. Entries prior to 2026-12-12 are backcast estimates illustrating trend direction rather than contemporaneous live logs.',
   },
 };
 
@@ -613,9 +613,9 @@ export const UI_COPY = {
     etaPrefix: '预计抵达',
     p15Title: '最快加速情景下限（P15）',
     p80Title: '保守上限情景（P80）',
-    deltaLabel: '较上期调整：',
-    deltaAccel: '天（加速）',
-    deltaDelay: '天（延后）',
+    deltaLabel: '抵达日较上期：',
+    deltaAccel: '天（提前）',
+    deltaDelay: '天（推迟）',
     readinessLabel: '8 维综合成熟度：',
     bottleneckLabel: '最慢关键短板：',
     heroSummary:
@@ -631,17 +631,20 @@ export const UI_COPY = {
     trajectoryLegendP50: '基准预测（P50）',
     trajectoryLegendBand: '最快下限（P15）至保守上限（P80）区间',
     changelogTitle: '倒计时变更日志（Changelog）',
-    changelogSubtitle: '记录历次前沿模型突破、基准饱和与基础设施约束对预期天数的净影响',
+    changelogSubtitle:
+      '记录历次预测抵达日（targetP50）的净变动，剥离自然日流逝；2026-12-12 之前标注为回溯估算',
     colDate: '更新日期',
-    colBaseline: '基准倒计时',
-    colDelta: '相对变化',
+    colBaseline: '预计抵达 / 剩余',
+    colDelta: '抵达日变动',
     colDriver: '核心驱动事件与归因',
     rangeWord: '区间',
     toWord: '至',
-    initialBaseline: '初始基线',
+    initialBaseline: '回溯起点',
+    backcastTag: '回溯估算',
+    liveTag: '实测快照',
     conditionsTitle: '8 大 AGI 成熟条件与木桶短板关键路径',
     conditionsSubtitle:
-      'AGI 达成受限于最慢的必要条件而非单一强项。模型采用加权三次幂均值叠加最慢硬短板（65% / 35%）推演关键路径。',
+      'AGI 达成受限于最慢的必要条件而非单一强项。模型采用平移等变加权 SoftMax（β = 0.8）叠加最慢硬短板（65% / 35%）推演关键路径，确保自然日流逝不产生抵达日漂移。',
     toggleSensitivityOpen: '收起权重敏感度检验',
     toggleSensitivityClosed: '调节维度权重检验敏感度',
     sensitivityTitle: '权重敏感度与外部校准比例检验',
@@ -740,9 +743,9 @@ export const UI_COPY = {
     etaPrefix: 'Projected Arrival',
     p15Title: 'Fastest Plausible Lower Bound (P15)',
     p80Title: 'Conservative Upper Bound (P80)',
-    deltaLabel: 'vs. Prior Snapshot: ',
-    deltaAccel: 'd (Accelerated)',
-    deltaDelay: 'd (Delayed)',
+    deltaLabel: 'Target Shift vs Prior: ',
+    deltaAccel: 'd (Earlier)',
+    deltaDelay: 'd (Later)',
     readinessLabel: '8-Dim Composite Readiness: ',
     bottleneckLabel: 'Critical-Path Bottleneck: ',
     heroSummary:
@@ -759,17 +762,19 @@ export const UI_COPY = {
     trajectoryLegendBand: 'Fastest (P15) to Conservative (P80) Band',
     changelogTitle: 'Countdown Changelog',
     changelogSubtitle:
-      'Tracks how frontier releases, benchmark saturation, and grid/safety constraints shifted the net countdown',
+      'Tracks net shifts in projected P50 arrival date (independent of natural calendar countdown); pre-launch entries are labeled as backcasts',
     colDate: 'Date',
-    colBaseline: 'P50 Countdown',
-    colDelta: 'Net Shift',
+    colBaseline: 'Target / Remaining',
+    colDelta: 'Target Shift',
     colDriver: 'Key Drivers & Attribution',
     rangeWord: 'Range',
     toWord: 'to',
-    initialBaseline: 'Initial Baseline',
+    initialBaseline: 'Backcast Start',
+    backcastTag: 'Backcast',
+    liveTag: 'Live Snapshot',
     conditionsTitle: '8 AGI Maturity Conditions & Critical-Path Bottlenecks',
     conditionsSubtitle:
-      'AGI arrival is governed by the slowest necessary condition rather than peak test scores. The engine combines a weighted cubic power mean with the slowest hard bottleneck (65% / 35%).',
+      'AGI arrival is governed by the slowest necessary condition rather than peak test scores. The engine combines a translation-equivariant weighted SoftMax (beta = 0.8) with the slowest hard bottleneck (65% / 35%) so target dates stay invariant as days pass.',
     toggleSensitivityOpen: 'Hide Weight Sensitivity',
     toggleSensitivityClosed: 'Adjust Dimension Weights',
     sensitivityTitle: 'Weight Sensitivity & Calibration Blend Controls',

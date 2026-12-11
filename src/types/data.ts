@@ -28,7 +28,11 @@ export interface ChangelogEntry {
   p50Days: number;
   p15Days: number;
   p80Days: number;
+  targetP50?: string;
+  targetP15?: string;
+  targetP80?: string;
   deltaDays: number;
+  backcast?: boolean;
   event: string;
   summary: string;
 }
@@ -49,6 +53,8 @@ export interface ForecastHistoryPoint {
   modelP50: string | null;
   modelP15: string | null;
   modelP80: string | null;
+  backcast?: boolean;
+  auto?: boolean;
   milestoneZh: string;
   milestoneEn: string;
   noteZh: string;

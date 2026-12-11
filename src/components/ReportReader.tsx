@@ -23,12 +23,30 @@ function slugify(text: string): string {
   );
 }
 
+function cleanMathText(math: string): string {
+  return math
+    .replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\\tilde\{([^}]+)\}/g, '$1~')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1) / ($2)')
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\cdot/g, '·')
+    .replace(/\\sum_i/g, 'Σ_i')
+    .replace(/\\max_i/g, 'max_i')
+    .replace(/\\max/g, 'max')
+    .replace(/\\ln/g, 'ln')
+    .replace(/\\beta/g, 'β')
+    .replace(/\\tau/g, 'τ')
+    .replace(/\\in/g, '∈')
+    .replace(/\\,/g, ' ')
+    .replace(/\\/g, '');
+}
+
 function renderInline(text: string): React.ReactNode[] {
   const normalized = text
-    .replace(/\$([^$]+)\$/g, (_, math: string) => math.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\/g, ''))
+    .replace(/\$([^$]+)\$/g, (_, math: string) => cleanMathText(math))
     .replace(/——/g, '：');
 
-  const tokens = normalized.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = normalized.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\))/g);
   return tokens.map((tok, i) => {
     if (tok.startsWith('**') && tok.endsWith('**')) {
       return (
@@ -38,13 +56,41 @@ function renderInline(text: string): React.ReactNode[] {
       );
     }
     if (tok.startsWith('`') && tok.endsWith('`')) {
+      const inner = tok.slice(1, -1);
+      if (/^https?:\/\//.test(inner)) {
+        return (
+          <a
+            key={i}
+            href={inner}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[var(--accent-primary)] hover:underline break-all"
+          >
+            {inner}
+          </a>
+        );
+      }
       return (
         <code
           key={i}
           className="px-1.5 py-0.5 bg-[var(--bg-subtle)] text-[var(--accent-primary)] text-[14px] rounded-xs"
         >
-          {tok.slice(1, -1)}
+          {inner}
         </code>
+      );
+    }
+    const linkMatch = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={i}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noreferrer"
+          className="text-[var(--accent-primary)] hover:underline"
+        >
+          {linkMatch[1]}
+        </a>
       );
     }
     return <React.Fragment key={i}>{tok}</React.Fragment>;
@@ -248,7 +294,7 @@ export const ReportReader: React.FC<ReportReaderProps> = ({ lang }) => {
                   key={idx}
                   className="py-3 px-4 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[14px] text-[var(--ink-primary)] overflow-x-auto tabular-nums"
                 >
-                  <code>{block.text}</code>
+                  <code>{cleanMathText(block.text)}</code>
                 </div>
               );
             }
