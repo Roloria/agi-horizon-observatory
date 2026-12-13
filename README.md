@@ -42,7 +42,8 @@
 | **3. 8 大 AGI 成熟条件关键路径与敏感度调节** | 按剩余年数排序高亮最慢“木桶短板”；支持一键切换「默认研究权重 / 偏重纯模型能力 / 偏重电力与安全门控」，或拖动 8 项滑块实时重算 `X` 天。 |
 | **4. 全球中美 11 家大模型实验室矩阵** | 覆盖美国五强与中国六强旗舰型号、参数/稀疏架构、上下文窗口、公开基准与 AGI 立场；支持按阵营与开源策略筛选、行内展开深度档案。 |
 | **5. 外部权威预测校准面板** | 并排比对 **Metaculus Q5121 / Q3479**、**METR 任务时长指数外推**、**Epoch AI 算力趋势** 与 **Altman / Amodei / Hassabis / Musk** 公开时间线。 |
-| **6. 双主题 + 双语 + 单源同步研究报告** | 默认**精密天文台暗色**（深炭黑 × 琥珀金），支持一键切换**纯净瑞士白日间**（纯白 × 皇家钴蓝）、`中文 | EN` 全站实时切换，并配可折叠左侧导航栏与移动端抽屉菜单；站内阅读器直接渲染仓库 Markdown 报告并支持一键下载。 |
+| **6. 自动情报流 + 每周审核 PR** | 每日自动拉取 OpenAI / DeepMind / METR RSS、HuggingFace 开源榜与 Epoch AI 模型库渲染到站内；每周一自动检测新旗舰（如 `GPT-6.3 Astra`）并生成 GitHub Review PR。 |
+| **7. 双主题 + 双语 + 单源同步研究报告** | 默认**精密天文台暗色**（深炭黑 × 琥珀金），支持一键切换**纯净瑞士白日间**（纯白 × 皇家钴蓝）、`中文 | EN` 全站实时切换，并配可折叠左侧导航栏与移动端抽屉菜单；站内阅读器直接渲染仓库 Markdown 报告并支持一键下载。 |
 
 ---
 
@@ -91,15 +92,20 @@ agi-horizon-observatory/
 │   ├── labs.json              # 全球 11 家大模型实验室旗舰与基准数据
 │   ├── forecasts.json         # Metaculus / METR / Epoch AI / 领袖预测锚点
 │   ├── forecast-history.json  # 2020–2026 历史预测轨迹点（脚本自动追加/滚动）
+│   ├── live-signals.json      # 每日自动抓取的官方 RSS / HF / Epoch / SWE-bench 信号
+│   ├── weekly-digest.json     # 每周智能对比生成的待审清单与动态摘要
 │   ├── changelog.json         # 预测抵达日变动日志（targetP50 净偏移）
 │   └── agi-state.json         # 自动生成的最新倒计时快照
 ├── report/
 │   ├── AGI_Progress_Research_Report_2026.md     # 中文完整研究报告
 │   └── AGI_Progress_Research_Report_2026_EN.md  # English Research Report
 ├── shared/agi-engine.mjs      # 前后端共享的确定性 AGI 倒计时测算引擎
-├── scripts/update-agi-data.mjs# Node.js 自动拉取外部预测与重算 CLI
+├── scripts/
+│   ├── collect-live-signals.mjs # 抓取 OpenAI/DeepMind/METR RSS + HF + Epoch + SWE-bench
+│   ├── update-agi-data.mjs      # 同步外部信号、Metaculus 并重算倒计时 CLI
+│   └── weekly-ai-review.mjs     # 每周新模型检测与可选 LLM 结构化调分 PR 生成器
 ├── src/                       # React + TypeScript + Tailwind 前端应用
-└── .github/workflows/         # 每日定时刷新与 GitHub Pages 自动部署
+└── .github/workflows/         # 每日刷新、每周智能审核 PR 与 Pages 自动部署
 ```
 
 ### 常用维护命令
@@ -109,20 +115,28 @@ agi-horizon-observatory/
 npm install
 npm run dev
 
-# 2. 日常同步 Metaculus 公开状态并按今日重算倒计时（会更新 data/*.json）
+# 2. 日常同步 Metaculus + 官方 RSS/HF/Epoch/SWE-bench 信号并重算倒计时
 npm run update:data
 
-# 3. 当某项 AGI 成熟条件出现重大突破时，一键调分并写入 Changelog 与历史轨迹
+# 3. 仅抓取外部最新情报流（更新 data/live-signals.json）
+npm run scan:signals
+
+# 4. 预览每周智能审核报告（加 LLM_API_KEY 可生成结构化调分建议）
+npm run weekly:review -- --dry-run
+
+# 5. 当某项 AGI 成熟条件出现重大突破时，一键调分并写入 Changelog 与历史轨迹
 npm run update:data -- --set-condition continual-learning=56 --event "生产级在线持续学习突破" --note "新架构在 1M 上下文下实现无遗忘实时权重更新"
 
-# 4. 预演模式（仅在终端查看重算结果，不改动任何文件）
+# 6. 预演模式（仅在终端查看重算结果，不改动任何文件）
 npm run update:dry -- --set-condition alignment-governance=64
 
-# 5. 构建生产静态站（输出至 dist/，可部署于 GitHub Pages / Vercel / Cloudflare Pages）
+# 7. 构建生产静态站（输出至 dist/，可部署于 GitHub Pages / Vercel / Cloudflare Pages）
 npm run build
 ```
 
-> **提示**：在仓库 `Settings → Secrets and variables → Actions` 中添加可选密钥 `METACULUS_API_TOKEN` 后，每日定时工作流 [update-agi-countdown.yml](./.github/workflows/update-agi-countdown.yml) 将自动从 Metaculus API 拉取 Q3479 / Q5121 的最新社区中位数与置信区间。
+> **自动化密钥配置（可选）**：
+> - `METACULUS_API_TOKEN`（GitHub Secrets）：配置后每日自动拉取 Metaculus Q3479 / Q5121 实时社区中位数。
+> - `OPENAI_API_KEY` 或 `LLM_API_KEY`（GitHub Secrets，可配 `LLM_BASE_URL` / `LLM_MODEL` 变量）：配置后每周一工作流 [weekly-ai-pr.yml](./.github/workflows/weekly-ai-pr.yml) 将自动基于本周外部信号生成有出处的打分/旗舰更新建议并提交 Pull Request（未配置时仍会自动执行确定性新模型检测并开出审核 PR）。
 
 ---
 

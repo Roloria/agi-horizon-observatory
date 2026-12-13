@@ -1,0 +1,300 @@
+{
+  "generatedAtIso": "2026-12-13T02:19:21.179Z",
+  "sources": [
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 833
+    },
+    {
+      "id": "openai-rss",
+      "name": "OpenAI RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 1029
+    },
+    {
+      "id": "metr-rss",
+      "name": "METR RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 1457
+    },
+    {
+      "id": "huggingface-api",
+      "name": "HuggingFace Hub Registry",
+      "status": "ok",
+      "count": 10,
+      "latencyMs": 1016
+    },
+    {
+      "id": "epoch-notable-csv",
+      "name": "Epoch AI Notable Models",
+      "status": "ok",
+      "count": 8,
+      "latencyMs": 1475
+    },
+    {
+      "id": "swebench-json",
+      "name": "SWE-bench Verified JSON",
+      "status": "ok",
+      "count": 180,
+      "latencyMs": 1184
+    }
+  ],
+  "latestAnnouncements": [
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Easing power grid congestion",
+      "date": "2026-12-11",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Introducing GPT-6.3 Astra",
+      "date": "2026-12-11",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "date": "2026-12-11",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "How do AI agents behave when facing human and AI adversaries?",
+      "date": "2026-12-11",
+      "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Accurate, robust transcription for real-world audio",
+      "date": "2026-12-10",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "date": "2026-12-10",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Investing in San Francisco",
+      "date": "2026-12-10",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Honoring human rights defenders",
+      "date": "2026-12-10",
+      "url": "https://openai.com/index/honoring-human-rights-defenders"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Additional privacy information for Australian users",
+      "date": "2026-12-10",
+      "url": "https://openai.com/policies/au-privacy-information"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Reconstructing molecular structures with AI",
+      "date": "2026-12-10",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "date": "2026-12-08",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+      "date": "2026-12-05",
+      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/"
+    }
+  ],
+  "latestOpenReleases": [
+    {
+      "org": "Qwen",
+      "labId": "qwen",
+      "modelId": "Qwen/Qwen4-35B-A3B",
+      "lastModified": "2026-12-08",
+      "likes": 8915,
+      "downloads": 269386,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "org": "ByteDance-Seed",
+      "labId": "bytedance-seed",
+      "modelId": "ByteDance-Seed/GenFirst",
+      "lastModified": "2026-12-02",
+      "likes": 8,
+      "downloads": 0,
+      "url": "https://huggingface.co/ByteDance-Seed/GenFirst"
+    },
+    {
+      "org": "moonshotai",
+      "labId": "moonshot-kimi",
+      "modelId": "moonshotai/Kimi-K3",
+      "lastModified": "2026-12-01",
+      "likes": 11934,
+      "downloads": 429111,
+      "url": "https://huggingface.co/moonshotai/Kimi-K3"
+    },
+    {
+      "org": "moonshotai",
+      "labId": "moonshot-kimi",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "lastModified": "2026-11-25",
+      "likes": 2137,
+      "downloads": 158225,
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "org": "MiniMaxAI",
+      "labId": "minimax",
+      "modelId": "MiniMaxAI/MiniMax-H3",
+      "lastModified": "2026-11-24",
+      "likes": 7194,
+      "downloads": 5536280,
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+    },
+    {
+      "org": "MiniMaxAI",
+      "labId": "minimax",
+      "modelId": "MiniMaxAI/MiniMax-M2",
+      "lastModified": "2026-11-19",
+      "likes": 1503,
+      "downloads": 96504,
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+    },
+    {
+      "org": "deepseek-ai",
+      "labId": "deepseek",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "lastModified": "2026-11-10",
+      "likes": 5850,
+      "downloads": 518594,
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "org": "deepseek-ai",
+      "labId": "deepseek",
+      "modelId": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "lastModified": "2026-10-16",
+      "likes": 4991,
+      "downloads": 490610,
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    {
+      "org": "zai-org",
+      "labId": "zhipu-glm",
+      "modelId": "zai-org/GLM-5.3-Flash",
+      "lastModified": "2026-10-15",
+      "likes": 3307,
+      "downloads": 4875288,
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "org": "meta-llama",
+      "labId": "meta",
+      "modelId": "meta-llama/Prompt-Guard-86M",
+      "lastModified": "2025-11-12",
+      "likes": 438,
+      "downloads": 28725,
+      "url": "https://huggingface.co/meta-llama/Prompt-Guard-86M"
+    }
+  ],
+  "latestEpochModels": [
+    {
+      "model": "Gemini 4 Carbon",
+      "organization": "Google DeepMind",
+      "date": "2026-11-10",
+      "parameters": null,
+      "activeParameters": null,
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+    },
+    {
+      "model": "Claude Mythos 5.2",
+      "organization": "Anthropic",
+      "date": "2026-11-09",
+      "parameters": null,
+      "activeParameters": null,
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2 "
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "organization": "Anthropic",
+      "date": "2026-11-09",
+      "parameters": null,
+      "activeParameters": null,
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2 "
+    },
+    {
+      "model": "Inkling 2 Small",
+      "organization": "Thinking Machines",
+      "date": "2026-11-05",
+      "parameters": "594.0B",
+      "activeParameters": "17.0B",
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
+    {
+      "model": "Ripple-65B Preview",
+      "organization": "Ricursive Intelligence",
+      "date": "2026-11-04",
+      "parameters": "65.0B",
+      "activeParameters": "65.0B",
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "organization": "DeepSeek",
+      "date": "2026-10-17",
+      "parameters": "552.0B",
+      "activeParameters": "16.0B",
+      "url": "https://api-docs.deepseek.com/news/news261017"
+    },
+    {
+      "model": "MAI-Base-2",
+      "organization": "Microsoft",
+      "date": "2026-10-15",
+      "parameters": "2.80T",
+      "activeParameters": "80.0B",
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
+    {
+      "model": "Grok Voice 3.0",
+      "organization": "xAI",
+      "date": "2026-10-14",
+      "parameters": null,
+      "activeParameters": null,
+      "url": "https://x.ai/news/grok-voice-3"
+    }
+  ],
+  "benchmarkSnapshots": {
+    "sweBenchVerified": {
+      "topModel": "Sonar Foundation Agent + Claude 4.5 Opus",
+      "resolvedPct": 79.2,
+      "submissionDate": "2025-12-05",
+      "url": "https://www.swebench.com/"
+    },
+    "epochNotableCount": 1104
+  }
+}

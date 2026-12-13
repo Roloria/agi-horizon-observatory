@@ -25,6 +25,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeAgiCountdown, diffDays } from '../shared/agi-engine.mjs';
+import { collectLiveSignals } from './collect-live-signals.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -195,32 +196,47 @@ async function main() {
     conditionsChanged = true;
   }
 
-  // 2. Sync live Metaculus API endpoints (public metadata or authenticated medians)
+  // 2. Sync live Metaculus API endpoints + structured public feeds (RSS, HuggingFace, Epoch, SWE-bench)
   const syncLogs = [];
+  let liveSignals = null;
   if (!args.skipNetwork) {
-    for (const forecast of forecasts) {
-      const qid = forecast.liveMeta?.questionId;
-      if (!qid) continue;
-      const live = await syncMetaculusQuestion(qid);
-      if (live.ok) {
-        forecast.liveMeta = {
-          ...forecast.liveMeta,
-          forecasters: live.forecasters ?? forecast.liveMeta.forecasters,
-          status: live.status ?? forecast.liveMeta.status,
-          lastSyncedAt: new Date().toISOString(),
-          sourceMode: live.sourceMode,
-        };
-        if (live.medianDate) {
-          forecast.medianDate = live.medianDate;
-          forecast.earlyDate = live.earlyDate;
-          forecast.lateDate = live.lateDate;
-        }
-        syncLogs.push(
-          `Metaculus Q${qid}: ok (${live.sourceMode}, forecasters=${live.forecasters ?? 'n/a'})`
-        );
-      } else {
-        syncLogs.push(`Metaculus Q${qid}: fallback (${live.error})`);
-      }
+    const [, collectedSignals] = await Promise.all([
+      Promise.all(
+        forecasts.map(async (forecast) => {
+          const qid = forecast.liveMeta?.questionId;
+          if (!qid) return;
+          const live = await syncMetaculusQuestion(qid);
+          if (live.ok) {
+            forecast.liveMeta = {
+              ...forecast.liveMeta,
+              forecasters: live.forecasters ?? forecast.liveMeta.forecasters,
+              status: live.status ?? forecast.liveMeta.status,
+              lastSyncedAt: new Date().toISOString(),
+              sourceMode: live.sourceMode,
+            };
+            if (live.medianDate) {
+              forecast.medianDate = live.medianDate;
+              forecast.earlyDate = live.earlyDate;
+              forecast.lateDate = live.lateDate;
+            }
+            syncLogs.push(
+              `Metaculus Q${qid}: ok (${live.sourceMode}, forecasters=${live.forecasters ?? 'n/a'})`
+            );
+          } else {
+            syncLogs.push(`Metaculus Q${qid}: fallback (${live.error})`);
+          }
+        })
+      ),
+      collectLiveSignals().catch((err) => {
+        syncLogs.push(`LiveSignals: fallback (${err instanceof Error ? err.message : String(err)})`);
+        return null;
+      }),
+    ]);
+
+    if (collectedSignals) {
+      liveSignals = collectedSignals;
+      const okFeeds = collectedSignals.sources.filter((s) => s.status === 'ok').length;
+      syncLogs.push(`LiveFeeds: ${okFeeds}/${collectedSignals.sources.length} ok`);
     }
   } else {
     syncLogs.push('Network sync skipped (--skip-network)');
@@ -357,8 +373,12 @@ async function main() {
   }
   await writeJson('forecast-history.json', history);
   await writeJson('agi-state.json', nextState);
+  if (liveSignals) {
+    await writeJson('live-signals.json', liveSignals);
+  }
   console.log(
     '\n[ok] Updated data/agi-state.json, data/forecasts.json, data/forecast-history.json' +
+      (liveSignals ? ', data/live-signals.json' : '') +
       (changelogUpdated ? ', data/changelog.json' : '') +
       (conditionsChanged ? ', data/conditions.json' : '')
   );

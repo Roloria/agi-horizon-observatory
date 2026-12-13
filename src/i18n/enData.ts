@@ -609,6 +609,7 @@ export const UI_COPY = {
       conditions: '8 维成熟条件',
       labs: '全球大模型矩阵',
       forecasts: '外部预测校准',
+      signals: '实时外部情报流',
       report: '深度研究报告',
     },
     sidebar: {
@@ -751,7 +752,8 @@ export const UI_COPY = {
       conditions: '8 Conditions',
       labs: 'Global Labs',
       forecasts: 'Benchmarks',
-      report: 'Research Report',
+      signals: 'Live Signals',
+      report: 'Report',
     },
     sidebar: {
       miniLabel: 'Baseline P50',

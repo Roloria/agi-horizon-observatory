@@ -42,6 +42,7 @@ Predictions on when AGI will arrive range from "next year" to "decades away" dep
 | **8 AGI Maturity Conditions & Sensitivity Sliders** | Ranks dimensions by remaining horizon to expose the slowest barrel staves. Toggle presets (*Default / Capability-Weighted / Power & Safety-Weighted*) or drag sliders to recompute `X` days live. |
 | **Global Top-11 Frontier AI Labs Matrix** | Tracks 5 US and 6 Chinese Tier-1 laboratories across flagship releases, sparse architectures, context windows, and benchmark records with region/open-weight filters and expandable technical dossiers. |
 | **External Forecast Calibration Panel** | Benchmarks our model side-by-side against **Metaculus Q5121 & Q3479**, **METR time-horizon extrapolation**, **Epoch AI compute trends**, and **Altman / Amodei / Hassabis / Musk** timelines. |
+| **Live External Signals + Weekly Review PR** | Syncs OpenAI / DeepMind / METR RSS, HuggingFace Hub, Epoch AI CSV & SWE-bench JSON daily; runs weekly flagship-release detection and opens a GitHub Review PR automatically every Monday. |
 | **Dual Themes, Bilingual UI & Report Reader** | Ships with **Precision Observatory Dark** (default charcoal + amber gold) and **Pure Swiss Light** (white + royal cobalt), instant `中文 | EN` switching, collapsible sidebar navigation with scroll-spy, and single-source Markdown report rendering. |
 
 ---
@@ -91,15 +92,20 @@ agi-horizon-observatory/
 │   ├── labs.json              # 11 US & Chinese Tier-1 AI lab profiles
 │   ├── forecasts.json         # Metaculus / METR / Epoch AI / Lab leader anchors
 │   ├── forecast-history.json  # 2020–2026 trajectory series (auto-maintained by CLI)
+│   ├── live-signals.json      # Daily synced RSS, HuggingFace, Epoch & SWE-bench feeds
+│   ├── weekly-digest.json     # Weekly signal diff & AI review digest
 │   ├── changelog.json         # Target-date shift history (targetP50 deltas)
 │   └── agi-state.json         # Generated deterministic countdown snapshot
 ├── report/
 │   ├── AGI_Progress_Research_Report_2026_EN.md  # Full English Research Report
 │   └── AGI_Progress_Research_Report_2026.md     # Full Chinese Research Report
 ├── shared/agi-engine.mjs      # Shared math engine for React UI & Node.js CLI
-├── scripts/update-agi-data.mjs# CLI to sync Metaculus & recompute countdown
+├── scripts/
+│   ├── collect-live-signals.mjs # Fetches OpenAI/DeepMind/METR RSS + HF + Epoch + SWE-bench
+│   ├── update-agi-data.mjs      # Syncs Metaculus + signals & recomputes countdown
+│   └── weekly-ai-review.mjs     # Weekly flagship detector & optional LLM PR proposer
 ├── src/                       # React + TypeScript + Tailwind frontend
-└── .github/workflows/         # Daily cron refresh & automated GitHub Pages deploy
+└── .github/workflows/         # Daily cron, weekly review PR & GitHub Pages deploy
 ```
 
 ### Quick Start & CLI Commands
@@ -109,20 +115,28 @@ agi-horizon-observatory/
 npm install
 npm run dev
 
-# 2. Sync Metaculus public metadata and recompute countdown for today
+# 2. Sync Metaculus + live RSS/HF/Epoch/SWE-bench feeds and recompute countdown
 npm run update:data
 
-# 3. Re-score a maturity dimension on a major breakthrough and log to Changelog
+# 3. Fetch external intelligence feeds only (updates data/live-signals.json)
+npm run scan:signals
+
+# 4. Preview weekly review digest (set LLM_API_KEY for AI-proposed score diffs)
+npm run weekly:review -- --dry-run
+
+# 5. Re-score a maturity dimension on a major breakthrough and log to Changelog
 npm run update:data -- --set-condition continual-learning=56 --event "Online Continual Learning Breakthrough" --note "Zero-forgetting weight adaptation demonstrated at 1M context"
 
-# 4. Dry-run simulation (preview output without modifying files)
+# 6. Dry-run simulation (preview output without modifying files)
 npm run update:dry -- --set-condition alignment-governance=64
 
-# 5. Build static site (outputs to dist/ for GitHub Pages / Vercel / Cloudflare)
+# 7. Build static site (outputs to dist/ for GitHub Pages / Vercel / Cloudflare)
 npm run build
 ```
 
-> **Tip**: Add an optional `METACULUS_API_TOKEN` in repository `Settings → Secrets and variables → Actions` so [update-agi-countdown.yml](./.github/workflows/update-agi-countdown.yml) pulls live community median dates and confidence intervals from Metaculus Q3479 & Q5121 automatically.
+> **Optional Automation Secrets**:
+> - `METACULUS_API_TOKEN` (GitHub Secrets): Enables pulling live community median dates and confidence intervals from Metaculus Q3479 & Q5121 daily.
+> - `OPENAI_API_KEY` or `LLM_API_KEY` (plus optional `LLM_BASE_URL` / `LLM_MODEL` Variables): Enables [weekly-ai-pr.yml](./.github/workflows/weekly-ai-pr.yml) to propose bounded, source-cited updates to `conditions.json` and `labs.json` in its weekly Pull Request (without a key, deterministic release detection still opens a clean review PR).
 
 ---
 

@@ -5,6 +5,7 @@ import labsData from '../data/labs.json';
 import forecastsData from '../data/forecasts.json';
 import changelogData from '../data/changelog.json';
 import historyData from '../data/forecast-history.json';
+import liveSignalsData from '../data/live-signals.json';
 import stateSnapshotData from '../data/agi-state.json';
 import { computeAgiCountdown, diffDays, formatIsoDate } from '../shared/agi-engine.mjs';
 import type {
@@ -14,6 +15,7 @@ import type {
   ExternalForecast,
   ForecastHistoryPoint,
   LabProfile,
+  LiveSignalsData,
 } from './types/data';
 import {
   CHANGELOG_EN,
@@ -27,6 +29,7 @@ import { HistoricalTrajectorySection } from './components/HistoricalTrajectorySe
 import { CriticalPathChart } from './components/CriticalPathChart';
 import { ForecastTimelineChart } from './components/ForecastTimelineChart';
 import { LabsMatrixSection } from './components/LabsMatrixSection';
+import { LiveSignalsSection } from './components/LiveSignalsSection';
 import { getReportToc, ReportReader } from './components/ReportReader';
 import { SidebarNav, type ThemeMode } from './components/SidebarNav';
 
@@ -35,6 +38,7 @@ const labs = labsData as LabProfile[];
 const forecasts = forecastsData as ExternalForecast[];
 const changelog = changelogData as ChangelogEntry[];
 const forecastHistory = historyData as ForecastHistoryPoint[];
+const liveSignals = liveSignalsData as LiveSignalsData;
 const snapshot = stateSnapshotData as AgiStateSnapshot;
 
 type WeightPreset = 'default' | 'capability' | 'infra-safety' | 'custom';
@@ -136,7 +140,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const sectionIds = ['overview', 'trajectory', 'conditions', 'labs', 'forecasts', 'report'];
+    const sectionIds = ['overview', 'trajectory', 'conditions', 'labs', 'forecasts', 'signals', 'report'];
     const handleScroll = () => {
       const anchorOffset = window.innerWidth >= 1024 ? 140 : 180;
       let currentMain = sectionIds[0];
@@ -806,6 +810,9 @@ export default function App() {
             </table>
           </div>
         </section>
+
+        {/* SECTION 4.5: Automated External Intelligence Signals */}
+        <LiveSignalsSection signals={liveSignals} lang={lang} />
 
         {/* SECTION 5: Synchronized In-Site Deep Research Report */}
         <ReportReader lang={lang} />

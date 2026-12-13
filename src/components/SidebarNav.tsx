@@ -11,6 +11,7 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  Radio,
   Sun,
   TrendingDown,
   X,
@@ -68,6 +69,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     { id: 'conditions', label: t.nav.conditions, icon: Layers },
     { id: 'labs', label: t.nav.labs, icon: Building2 },
     { id: 'forecasts', label: t.nav.forecasts, icon: Compass },
+    { id: 'signals', label: t.nav.signals, icon: Radio },
     { id: 'report', label: t.nav.report, icon: BookOpen },
   ];
 

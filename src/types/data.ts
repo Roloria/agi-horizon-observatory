@@ -60,3 +60,48 @@ export interface ForecastHistoryPoint {
   noteZh: string;
   noteEn: string;
 }
+
+export interface LiveSignalsData {
+  generatedAtIso: string;
+  sources: Array<{
+    id: string;
+    name: string;
+    status: 'ok' | 'fallback';
+    count: number;
+    latencyMs?: number;
+    error?: string;
+  }>;
+  latestAnnouncements: Array<{
+    source: string;
+    category: string;
+    title: string;
+    date: string;
+    url: string;
+  }>;
+  latestOpenReleases: Array<{
+    org: string;
+    labId: string;
+    modelId: string;
+    lastModified: string;
+    likes: number;
+    downloads: number;
+    url: string;
+  }>;
+  latestEpochModels: Array<{
+    model: string;
+    organization: string;
+    date: string;
+    parameters: string | null;
+    activeParameters: string | null;
+    url: string;
+  }>;
+  benchmarkSnapshots: {
+    sweBenchVerified: {
+      topModel: string;
+      resolvedPct: number;
+      submissionDate: string;
+      url: string;
+    } | null;
+    epochNotableCount: number | null;
+  };
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAtIso": "2026-12-13T02:19:21.440Z",
+  "asOfDate": "2026-12-13",
+  "mode": "deterministic-scan",
+  "detectedCandidates": [
+    {
+      "type": "new-flagship-detected",
+      "labId": "openai",
+      "labName": "OpenAI",
+      "detectedModel": "GPT-6.3 Astra",
+      "currentFlagship": "GPT-6.2 Astra",
+      "source": "OpenAI",
+      "date": "2026-12-11",
+      "title": "Introducing GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+      "type": "new-flagship-detected",
+      "labId": "openai",
+      "labName": "OpenAI",
+      "detectedModel": "GPT-6 Cyber",
+      "currentFlagship": "GPT-6.2 Astra",
+      "source": "OpenAI",
+      "date": "2026-12-11",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "qwen",
+      "labName": "阿里通义（Qwen）",
+      "detectedModel": "Qwen/Qwen4-35B-A3B",
+      "currentFlagship": "Qwen4-Max",
+      "date": "2026-12-08",
+      "likes": 8915,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "minimax",
+      "labName": "MiniMax",
+      "detectedModel": "MiniMaxAI/MiniMax-H3",
+      "currentFlagship": "MiniMax M4",
+      "date": "2026-11-24",
+      "likes": 7194,
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "minimax",
+      "labName": "MiniMax",
+      "detectedModel": "MiniMaxAI/MiniMax-M2",
+      "currentFlagship": "MiniMax M4",
+      "date": "2026-11-19",
+      "likes": 1503,
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "zhipu-glm",
+      "labName": "智谱 AI（GLM）",
+      "detectedModel": "zai-org/GLM-5.3-Flash",
+      "currentFlagship": "GLM-5.4",
+      "date": "2026-10-15",
+      "likes": 3307,
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    }
+  ],
+  "dimensionHints": [
+    {
+      "conditionId": "compute-energy-infra",
+      "source": "Google DeepMind",
+      "date": "2026-12-11",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+    },
+    {
+      "conditionId": "alignment-governance",
+      "source": "OpenAI",
+      "date": "2026-12-11",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    {
+      "conditionId": "long-horizon-agents",
+      "source": "METR",
+      "date": "2026-12-05",
+      "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/"
+    }
+  ],
+  "appliedUpdates": []
+}

@@ -236,5 +236,22 @@
     "noteEn": "First live observatory snapshot: the bipolar flagship wave saturates static tests, while continual learning, grid power, and ASL-4 hold P50 arrival at 2029-11-05 (1,059 days), 41 days earlier than the Q3 backcast.",
     "backcast": false,
     "auto": false
+  },
+  {
+    "date": "2026-12-13",
+    "metaculus5121": "2031-03-01",
+    "metaculus5121Low": "2028-09-01",
+    "metaculus5121High": "2036-01-01",
+    "metaculus3479": "2027-10-15",
+    "labLeaders": "2028-09-01",
+    "modelP50": "2029-11-05",
+    "modelP15": "2028-07-18",
+    "modelP80": "2032-05-08",
+    "backcast": false,
+    "auto": true,
+    "milestoneZh": "每日观测快照",
+    "milestoneEn": "Daily Observatory Snapshot",
+    "noteZh": "基准 P50 剩余 1058 天（预计抵达 2029-11-05），最慢关键短板：可控对齐、可观测性与安全部署验证。",
+    "noteEn": "Baseline P50: 1058 days remaining (projected arrival 2029-11-05)."
   }
 ]

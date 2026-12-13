@@ -1,0 +1,73 @@
+name: Weekly AI Intelligence Review PR
+
+on:
+  schedule:
+    # 每周一 UTC 03:00（北京时间 11:00）汇总一周前沿动态并自动发起审核 PR
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-intelligence-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect latest external signals & benchmarks
+        run: node scripts/collect-live-signals.mjs
+
+      - name: Generate weekly intelligence digest & optional AI score proposals
+        env:
+          # 可选配置：添加 OPENAI_API_KEY 或 LLM_API_KEY 后可自动生成结构化调分建议
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: node scripts/weekly-ai-review.mjs --summary-out /tmp/weekly-pr-body.md
+
+      - name: Verify TypeScript and production build
+        run: npm run build
+
+      - name: Create or update Weekly Review Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/weekly-ai-review"
+          git config user.name "agi-observatory-bot"
+          git config user.email "bot@agi-observatory.local"
+          git add data/live-signals.json data/weekly-digest.json data/conditions.json data/labs.json data/agi-state.json data/changelog.json data/forecast-history.json data/forecasts.json
+          if git diff --cached --quiet; then
+            echo "No weekly signal or review changes detected."
+            exit 0
+          fi
+
+          git checkout -B "$BRANCH"
+          git commit -m "chore(intel): weekly AGI signal digest & review ($(date -u +%Y-%m-%d))"
+          git push --force-with-lease origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file /tmp/weekly-pr-body.md
+            echo "Updated existing PR #$EXISTING_PR"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(intel): Weekly AGI Intelligence Review ($(date -u +%Y-%m-%d))" \
+              --body-file /tmp/weekly-pr-body.md
+          fi
