@@ -1,57 +1,50 @@
 {
-  "generatedAtIso": "2026-12-13T02:19:21.179Z",
+  "generatedAtIso": "2026-12-13T15:19:25.532Z",
   "sources": [
-    {
-      "id": "deepmind-rss",
-      "name": "Google DeepMind RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 833
-    },
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 1029
+      "latencyMs": 75
+    },
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 90
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 1457
+      "latencyMs": 670
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 1016
+      "latencyMs": 35
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 1475
+      "latencyMs": 219
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 1184
+      "latencyMs": 180
     }
   ],
   "latestAnnouncements": [
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Easing power grid congestion",
-      "date": "2026-12-11",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -67,25 +60,18 @@
       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
     },
     {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Easing power grid congestion",
+      "date": "2026-12-11",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+    },
+    {
       "source": "METR",
       "category": "eval",
       "title": "How do AI agents behave when facing human and AI adversaries?",
       "date": "2026-12-11",
       "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Accurate, robust transcription for real-world audio",
-      "date": "2026-12-10",
-      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-      "date": "2026-12-10",
-      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
     },
     {
       "source": "OpenAI",
@@ -118,6 +104,20 @@
     {
       "source": "Google DeepMind",
       "category": "lab",
+      "title": "Accurate, robust transcription for real-world audio",
+      "date": "2026-12-10",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "date": "2026-12-10",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
       "title": "Nano Banana 3 brings precise creative control to your images",
       "date": "2026-12-08",
       "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
@@ -136,9 +136,18 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 8915,
-      "downloads": 269386,
+      "likes": 9121,
+      "downloads": 290818,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "org": "Qwen",
+      "labId": "qwen",
+      "modelId": "Qwen/Qwen4-35B-A3B-FP8",
+      "lastModified": "2026-12-08",
+      "likes": 1002,
+      "downloads": 196379,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
       "org": "ByteDance-Seed",
@@ -154,8 +163,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11934,
-      "downloads": 429111,
+      "likes": 11941,
+      "downloads": 368883,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -163,8 +172,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-11-25",
-      "likes": 2137,
-      "downloads": 158225,
+      "likes": 2154,
+      "downloads": 162313,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -172,8 +181,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7194,
-      "downloads": 5536280,
+      "likes": 7213,
+      "downloads": 5971605,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -182,7 +191,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1503,
-      "downloads": 96504,
+      "downloads": 96501,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -190,8 +199,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 5850,
-      "downloads": 518594,
+      "likes": 5879,
+      "downloads": 508849,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
     {
@@ -199,8 +208,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash",
       "lastModified": "2026-10-16",
-      "likes": 4991,
-      "downloads": 490610,
+      "likes": 5001,
+      "downloads": 480395,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
     },
     {
@@ -208,18 +217,9 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3307,
-      "downloads": 4875288,
+      "likes": 3313,
+      "downloads": 4667964,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
-    },
-    {
-      "org": "meta-llama",
-      "labId": "meta",
-      "modelId": "meta-llama/Prompt-Guard-86M",
-      "lastModified": "2025-11-12",
-      "likes": 438,
-      "downloads": 28725,
-      "url": "https://huggingface.co/meta-llama/Prompt-Guard-86M"
     }
   ],
   "latestEpochModels": [
