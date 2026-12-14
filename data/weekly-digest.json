@@ -1,6 +1,6 @@
 {
-  "generatedAtIso": "2026-12-13T02:19:21.440Z",
-  "asOfDate": "2026-12-13",
+  "generatedAtIso": "2026-12-14T18:48:24.583Z",
+  "asOfDate": "2026-12-14",
   "mode": "deterministic-scan",
   "detectedCandidates": [
     {
@@ -32,8 +32,18 @@
       "detectedModel": "Qwen/Qwen4-35B-A3B",
       "currentFlagship": "Qwen4-Max",
       "date": "2026-12-08",
-      "likes": 8915,
+      "likes": 9514,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "qwen",
+      "labName": "阿里通义（Qwen）",
+      "detectedModel": "Qwen/Qwen4-35B-A3B-FP8",
+      "currentFlagship": "Qwen4-Max",
+      "date": "2026-12-08",
+      "likes": 1038,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
       "type": "hf-trending-release",
@@ -42,7 +52,7 @@
       "detectedModel": "MiniMaxAI/MiniMax-H3",
       "currentFlagship": "MiniMax M4",
       "date": "2026-11-24",
-      "likes": 7194,
+      "likes": 7265,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -52,7 +62,7 @@
       "detectedModel": "MiniMaxAI/MiniMax-M2",
       "currentFlagship": "MiniMax M4",
       "date": "2026-11-19",
-      "likes": 1503,
+      "likes": 1502,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -62,24 +72,24 @@
       "detectedModel": "zai-org/GLM-5.3-Flash",
       "currentFlagship": "GLM-5.4",
       "date": "2026-10-15",
-      "likes": 3307,
+      "likes": 3315,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
   "dimensionHints": [
-    {
-      "conditionId": "compute-energy-infra",
-      "source": "Google DeepMind",
-      "date": "2026-12-11",
-      "title": "Easing power grid congestion",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-    },
     {
       "conditionId": "alignment-governance",
       "source": "OpenAI",
       "date": "2026-12-11",
       "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    {
+      "conditionId": "compute-energy-infra",
+      "source": "Google DeepMind",
+      "date": "2026-12-11",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
     },
     {
       "conditionId": "long-horizon-agents",

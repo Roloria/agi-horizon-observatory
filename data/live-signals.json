@@ -1,50 +1,64 @@
 {
-  "generatedAtIso": "2026-12-14T16:41:09.908Z",
+  "generatedAtIso": "2026-12-14T18:48:24.533Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 258
+      "latencyMs": 134
     },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 376
+      "latencyMs": 218
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 608
+      "latencyMs": 271
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 161
+      "latencyMs": 67
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 224
+      "latencyMs": 475
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 773
+      "latencyMs": 291
     }
   ],
   "latestAnnouncements": [
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "date": "2026-12-14",
+      "url": "https://openai.com/index/norad-tracks-santa-2026"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "date": "2026-12-14",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -88,20 +102,6 @@
       "url": "https://openai.com/index/honoring-human-rights-defenders"
     },
     {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Additional privacy information for Australian users",
-      "date": "2026-12-10",
-      "url": "https://openai.com/policies/au-privacy-information"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Reconstructing molecular structures with AI",
-      "date": "2026-12-10",
-      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-    },
-    {
       "source": "Google DeepMind",
       "category": "lab",
       "title": "Accurate, robust transcription for real-world audio",
@@ -136,7 +136,7 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 1403,
+      "likes": 1612,
       "downloads": 0,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
@@ -145,7 +145,7 @@
       "labId": "bytedance-seed",
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
-      "likes": 506,
+      "likes": 505,
       "downloads": 61493,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
@@ -154,7 +154,7 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 9478,
+      "likes": 9514,
       "downloads": 313071,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
@@ -163,7 +163,7 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1034,
+      "likes": 1038,
       "downloads": 207607,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
@@ -181,7 +181,7 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-11-25",
-      "likes": 2205,
+      "likes": 2207,
       "downloads": 165732,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
@@ -190,7 +190,7 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7263,
+      "likes": 7265,
       "downloads": 6092772,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
@@ -199,7 +199,7 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
-      "likes": 1503,
+      "likes": 1502,
       "downloads": 97095,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
@@ -208,7 +208,7 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 5929,
+      "likes": 5928,
       "downloads": 489595,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
@@ -217,7 +217,7 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3314,
+      "likes": 3315,
       "downloads": 4478682,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
