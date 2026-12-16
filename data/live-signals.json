@@ -1,77 +1,56 @@
 {
-  "generatedAtIso": "2026-12-15T21:02:31.103Z",
+  "generatedAtIso": "2026-12-16T13:02:39.153Z",
   "sources": [
-    {
-      "id": "openai-rss",
-      "name": "OpenAI RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 148
-    },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 241
+      "latencyMs": 152
+    },
+    {
+      "id": "openai-rss",
+      "name": "OpenAI RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 166
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 360
+      "latencyMs": 482
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 59
+      "latencyMs": 95
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 1150
+      "latencyMs": 327
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 251
+      "latencyMs": 296
     }
   ],
   "latestAnnouncements": [
     {
       "source": "OpenAI",
       "category": "lab",
-      "title": "The judgement bubble",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/the-judgement-bubble"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Dynamic Weird Machine Programming",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "AI use is accelerating. So is the gap between companies.",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/enterprise-ai-in-2027"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "How Meesho lets AI clear low-risk pull requests",
-      "date": "2026-12-15",
-      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "date": "2026-12-16",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
     },
     {
       "source": "Google DeepMind",
@@ -88,6 +67,41 @@
       "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
     },
     {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "date": "2026-12-15",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Dynamic Weird Machine Programming",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "The judgement bubble",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/the-judgement-bubble"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/enterprise-ai-in-2027"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "date": "2026-12-15",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+    },
+    {
       "source": "METR",
       "category": "eval",
       "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
@@ -102,13 +116,6 @@
       "url": "https://openai.com/index/norad-tracks-santa-2026"
     },
     {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Meet Skydive",
-      "date": "2026-12-14",
-      "url": "https://openai.com/index/meet-skydive"
-    },
-    {
       "source": "Google DeepMind",
       "category": "lab",
       "title": "Easing power grid congestion",
@@ -121,13 +128,6 @@
       "title": "How do AI agents behave when facing human and AI adversaries?",
       "date": "2026-12-11",
       "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Accurate, robust transcription for real-world audio",
-      "date": "2026-12-10",
-      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
     }
   ],
   "latestOpenReleases": [
@@ -136,8 +136,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 2781,
-      "downloads": 22018,
+      "likes": 3078,
+      "downloads": 44508,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -146,7 +146,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 62725,
+      "downloads": 64729,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -154,8 +154,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 9887,
-      "downloads": 331870,
+      "likes": 10053,
+      "downloads": 355962,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -163,8 +163,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1075,
-      "downloads": 231550,
+      "likes": 1102,
+      "downloads": 309673,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11945,
-      "downloads": 362483,
+      "likes": 11944,
+      "downloads": 358355,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-11-25",
-      "likes": 2249,
-      "downloads": 168382,
+      "likes": 2289,
+      "downloads": 171146,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7316,
-      "downloads": 6145931,
+      "likes": 7362,
+      "downloads": 6284996,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -200,7 +200,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 96089,
+      "downloads": 96009,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -208,8 +208,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 5973,
-      "downloads": 489715,
+      "likes": 6011,
+      "downloads": 489046,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
     {
@@ -217,8 +217,8 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3323,
-      "downloads": 4282729,
+      "likes": 3326,
+      "downloads": 4090457,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
