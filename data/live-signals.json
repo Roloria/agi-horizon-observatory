@@ -1,47 +1,47 @@
 {
-  "generatedAtIso": "2026-12-16T13:02:39.153Z",
+  "generatedAtIso": "2026-12-17T07:57:09.337Z",
   "sources": [
-    {
-      "id": "deepmind-rss",
-      "name": "Google DeepMind RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 152
-    },
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 166
+      "latencyMs": 150
+    },
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 216
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 482
+      "latencyMs": 613
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 95
+      "latencyMs": 136
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 327
+      "latencyMs": 295
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 296
+      "latencyMs": 346
     }
   ],
   "latestAnnouncements": [
@@ -53,25 +53,25 @@
       "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
     },
     {
-      "source": "Google DeepMind",
+      "source": "OpenAI",
       "category": "lab",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+      "title": "How Brex is testing Daybreak to speed up security reviews",
+      "date": "2026-12-16",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
     },
     {
       "source": "Google DeepMind",
       "category": "lab",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "date": "2026-12-16",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
     },
     {
       "source": "Google DeepMind",
       "category": "lab",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "date": "2026-12-16",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
     },
     {
       "source": "OpenAI",
@@ -102,41 +102,50 @@
       "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
     },
     {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "date": "2026-12-15",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "date": "2026-12-15",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "date": "2026-12-15",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
       "source": "METR",
       "category": "eval",
       "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
       "date": "2026-12-15",
       "url": "https://metr.org/blog/2026-12-15-monitorability/"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-      "date": "2026-12-14",
-      "url": "https://openai.com/index/norad-tracks-santa-2026"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Easing power grid congestion",
-      "date": "2026-12-11",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-    },
-    {
-      "source": "METR",
-      "category": "eval",
-      "title": "How do AI agents behave when facing human and AI adversaries?",
-      "date": "2026-12-11",
-      "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
     }
   ],
   "latestOpenReleases": [
+    {
+      "org": "moonshotai",
+      "labId": "moonshot-kimi",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "lastModified": "2026-12-17",
+      "likes": 2324,
+      "downloads": 171146,
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
     {
       "org": "deepseek-ai",
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 3078,
+      "likes": 3374,
       "downloads": 44508,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
@@ -154,7 +163,7 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 10053,
+      "likes": 10232,
       "downloads": 355962,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
@@ -163,7 +172,7 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1102,
+      "likes": 1128,
       "downloads": 309673,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
@@ -172,25 +181,16 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11944,
+      "likes": 11946,
       "downloads": 358355,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
-    },
-    {
-      "org": "moonshotai",
-      "labId": "moonshot-kimi",
-      "modelId": "moonshotai/Kimi-K3.1-Pro",
-      "lastModified": "2026-11-25",
-      "likes": 2289,
-      "downloads": 171146,
-      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
       "org": "MiniMaxAI",
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7362,
+      "likes": 7418,
       "downloads": 6284996,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
@@ -208,7 +208,7 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6011,
+      "likes": 6043,
       "downloads": 489046,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
@@ -217,7 +217,7 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3326,
+      "likes": 3330,
       "downloads": 4090457,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
