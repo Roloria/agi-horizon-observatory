@@ -1,50 +1,64 @@
 {
-  "generatedAtIso": "2026-12-17T07:57:09.337Z",
+  "generatedAtIso": "2026-12-18T07:35:28.695Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 150
-    },
-    {
-      "id": "deepmind-rss",
-      "name": "Google DeepMind RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 216
+      "latencyMs": 114
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 613
+      "latencyMs": 145
+    },
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 163
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 136
+      "latencyMs": 104
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 295
+      "latencyMs": 145
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 346
+      "latencyMs": 189
     }
   ],
   "latestAnnouncements": [
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Global post-election report",
+      "date": "2026-12-17",
+      "url": "https://openai.com/index/global-post-election-report"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "PerfectTed is making AI everyone’s advantage",
+      "date": "2026-12-17",
+      "url": "https://openai.com/business/customer-stories/perfectted"
+    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -76,13 +90,6 @@
     {
       "source": "OpenAI",
       "category": "lab",
-      "title": "Dynamic Weird Machine Programming",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
       "title": "The judgement bubble",
       "date": "2026-12-15",
       "url": "https://openai.com/index/the-judgement-bubble"
@@ -90,16 +97,16 @@
     {
       "source": "OpenAI",
       "category": "lab",
-      "title": "AI use is accelerating. So is the gap between companies.",
+      "title": "Dynamic Weird Machine Programming",
       "date": "2026-12-15",
-      "url": "https://openai.com/index/enterprise-ai-in-2027"
+      "url": "https://openai.com/index/dynamic-weird-machine-programming"
     },
     {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "How Meesho lets AI clear low-risk pull requests",
+      "source": "METR",
+      "category": "eval",
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
       "date": "2026-12-15",
-      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+      "url": "https://metr.org/blog/2026-12-15-monitorability/"
     },
     {
       "source": "Google DeepMind",
@@ -121,13 +128,6 @@
       "title": "Gemini Decision 2: A frontier decision model",
       "date": "2026-12-15",
       "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
-    },
-    {
-      "source": "METR",
-      "category": "eval",
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "date": "2026-12-15",
-      "url": "https://metr.org/blog/2026-12-15-monitorability/"
     }
   ],
   "latestOpenReleases": [
@@ -136,8 +136,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2324,
-      "downloads": 171146,
+      "likes": 2371,
+      "downloads": 174181,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 3374,
-      "downloads": 44508,
+      "likes": 3680,
+      "downloads": 66827,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -155,7 +155,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 64729,
+      "downloads": 66443,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -163,8 +163,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 10232,
-      "downloads": 355962,
+      "likes": 10496,
+      "downloads": 378565,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1128,
-      "downloads": 309673,
+      "likes": 1158,
+      "downloads": 387543,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11946,
-      "downloads": 358355,
+      "likes": 11913,
+      "downloads": 357283,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7418,
-      "downloads": 6284996,
+      "likes": 7463,
+      "downloads": 6585265,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -200,7 +200,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 96009,
+      "downloads": 95040,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -208,8 +208,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6043,
-      "downloads": 489046,
+      "likes": 6077,
+      "downloads": 478738,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
     {
@@ -217,12 +217,28 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3330,
-      "downloads": 4090457,
+      "likes": 3335,
+      "downloads": 3885452,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
   "latestEpochModels": [
+    {
+      "model": "Mistral 5 Nano Preview",
+      "organization": "Mistral AI,Nvidia",
+      "date": "2026-12-17",
+      "parameters": "95.2B",
+      "activeParameters": "6.7B",
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
+    {
+      "model": "Mistral 5 Flash Preview",
+      "organization": "Mistral AI,Nvidia",
+      "date": "2026-12-17",
+      "parameters": "422.1B",
+      "activeParameters": "24.1B",
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
     {
       "model": "Gemini 4 Carbon",
       "organization": "Google DeepMind",
@@ -256,36 +272,20 @@
       "url": "https://epoch.ai/data/notable-ai-models"
     },
     {
+      "model": "Tencent Hy4",
+      "organization": "Tencent",
+      "date": "2026-11-04",
+      "parameters": "771.2B",
+      "activeParameters": "49.0B",
+      "url": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
+    },
+    {
       "model": "Ripple-65B Preview",
       "organization": "Ricursive Intelligence",
       "date": "2026-11-04",
       "parameters": "65.0B",
       "activeParameters": "65.0B",
       "url": "https://epoch.ai/data/notable-ai-models"
-    },
-    {
-      "model": "DeepSeek V4.1 Flash 1017",
-      "organization": "DeepSeek",
-      "date": "2026-10-17",
-      "parameters": "552.0B",
-      "activeParameters": "16.0B",
-      "url": "https://api-docs.deepseek.com/news/news261017"
-    },
-    {
-      "model": "MAI-Base-2",
-      "organization": "Microsoft",
-      "date": "2026-10-15",
-      "parameters": "2.80T",
-      "activeParameters": "80.0B",
-      "url": "https://epoch.ai/data/notable-ai-models"
-    },
-    {
-      "model": "Grok Voice 3.0",
-      "organization": "xAI",
-      "date": "2026-10-14",
-      "parameters": null,
-      "activeParameters": null,
-      "url": "https://x.ai/news/grok-voice-3"
     }
   ],
   "benchmarkSnapshots": {
@@ -295,6 +295,6 @@
       "submissionDate": "2025-12-05",
       "url": "https://www.swebench.com/"
     },
-    "epochNotableCount": 1104
+    "epochNotableCount": 1107
   }
 }
