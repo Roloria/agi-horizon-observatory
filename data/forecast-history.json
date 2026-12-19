@@ -238,7 +238,7 @@
     "auto": false
   },
   {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "metaculus5121": "2031-03-01",
     "metaculus5121Low": "2028-09-01",
     "metaculus5121High": "2036-01-01",
@@ -251,7 +251,7 @@
     "auto": true,
     "milestoneZh": "每日观测快照",
     "milestoneEn": "Daily Observatory Snapshot",
-    "noteZh": "基准 P50 剩余 1053 天（预计抵达 2029-11-05），最慢关键短板：可控对齐、可观测性与安全部署验证。",
-    "noteEn": "Baseline P50: 1053 days remaining (projected arrival 2029-11-05)."
+    "noteZh": "基准 P50 剩余 1052 天（预计抵达 2029-11-05），最慢关键短板：可控对齐、可观测性与安全部署验证。",
+    "noteEn": "Baseline P50: 1052 days remaining (projected arrival 2029-11-05)."
   }
 ]

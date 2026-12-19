@@ -1,77 +1,98 @@
 {
-  "generatedAtIso": "2026-12-18T07:35:28.695Z",
+  "generatedAtIso": "2026-12-19T07:16:56.780Z",
   "sources": [
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 117
+    },
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 114
+      "latencyMs": 206
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 145
-    },
-    {
-      "id": "deepmind-rss",
-      "name": "Google DeepMind RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 163
+      "latencyMs": 278
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 104
+      "latencyMs": 92
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 145
+      "latencyMs": 270
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 189
+      "latencyMs": 336
     }
   ],
   "latestAnnouncements": [
     {
       "source": "OpenAI",
       "category": "lab",
-      "title": "Global post-election report",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/human-oversight-of-ai-research"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "date": "2026-12-18",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "date": "2026-12-18",
+      "url": "https://openai.com/business/customer-stories/qodo"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Market beyond your means",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/market-beyond-your-means"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "Open-Source Agent Evaluation Platform",
       "date": "2026-12-17",
-      "url": "https://openai.com/index/global-post-election-report"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "date": "2026-12-17",
-      "url": "https://openai.com/business/customer-stories/perfectted"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "How Deutsche Telekom turns conversation into connection",
-      "date": "2026-12-16",
-      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "How Brex is testing Daybreak to speed up security reviews",
-      "date": "2026-12-16",
-      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
+      "url": "https://metr.org/blog/2026-12-17-hawk/"
     },
     {
       "source": "Google DeepMind",
@@ -86,27 +107,6 @@
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "date": "2026-12-16",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "The judgement bubble",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/the-judgement-bubble"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Dynamic Weird Machine Programming",
-      "date": "2026-12-15",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming"
-    },
-    {
-      "source": "METR",
-      "category": "eval",
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "date": "2026-12-15",
-      "url": "https://metr.org/blog/2026-12-15-monitorability/"
     },
     {
       "source": "Google DeepMind",
@@ -136,8 +136,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2371,
-      "downloads": 174181,
+      "likes": 2401,
+      "downloads": 177173,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 3680,
-      "downloads": 66827,
+      "likes": 3888,
+      "downloads": 90338,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -155,7 +155,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 66443,
+      "downloads": 67541,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -163,8 +163,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 10496,
-      "downloads": 378565,
+      "likes": 10623,
+      "downloads": 403520,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1158,
-      "downloads": 387543,
+      "likes": 1156,
+      "downloads": 431939,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11913,
-      "downloads": 357283,
+      "likes": 11908,
+      "downloads": 352532,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7463,
-      "downloads": 6585265,
+      "likes": 7465,
+      "downloads": 6541954,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -200,7 +200,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 95040,
+      "downloads": 94664,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -208,8 +208,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6077,
-      "downloads": 478738,
+      "likes": 6087,
+      "downloads": 469583,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     },
     {
@@ -217,8 +217,8 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.3-Flash",
       "lastModified": "2026-10-15",
-      "likes": 3335,
-      "downloads": 3885452,
+      "likes": 3333,
+      "downloads": 3665375,
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
@@ -240,52 +240,52 @@
       "url": "https://epoch.ai/data/notable-ai-models"
     },
     {
-      "model": "Gemini 4 Carbon",
-      "organization": "Google DeepMind",
-      "date": "2026-11-10",
+      "model": "GPT-6.3 Astra",
+      "organization": "OpenAI",
+      "date": "2026-12-11",
       "parameters": null,
       "activeParameters": null,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
     },
     {
-      "model": "Claude Mythos 5.2",
-      "organization": "Anthropic",
-      "date": "2026-11-09",
+      "model": "Qwen4-35B-A3B",
+      "organization": "Alibaba",
+      "date": "2026-12-04",
+      "parameters": "35.0B",
+      "activeParameters": "3.0B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "model": "Amazon Ergo",
+      "organization": "Amazon",
+      "date": "2026-12-01",
+      "parameters": "1.10T",
+      "activeParameters": "55.0B",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "model": "GLM-5.4",
+      "organization": "Z.ai (Zhipu AI)",
+      "date": "2026-11-23",
       "parameters": null,
       "activeParameters": null,
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2 "
+      "url": "https://z.ai/blog/glm-5.4"
     },
     {
-      "model": "Claude Fable 5.2",
-      "organization": "Anthropic",
-      "date": "2026-11-09",
-      "parameters": null,
-      "activeParameters": null,
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2 "
-    },
-    {
-      "model": "Inkling 2 Small",
+      "model": "Inkling 2 Mini",
       "organization": "Thinking Machines",
-      "date": "2026-11-05",
-      "parameters": "594.0B",
-      "activeParameters": "17.0B",
-      "url": "https://epoch.ai/data/notable-ai-models"
+      "date": "2026-11-20",
+      "parameters": "26.4B",
+      "activeParameters": "3.4B",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
     },
     {
-      "model": "Tencent Hy4",
-      "organization": "Tencent",
-      "date": "2026-11-04",
-      "parameters": "771.2B",
-      "activeParameters": "49.0B",
-      "url": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
-    },
-    {
-      "model": "Ripple-65B Preview",
-      "organization": "Ricursive Intelligence",
-      "date": "2026-11-04",
-      "parameters": "65.0B",
-      "activeParameters": "65.0B",
-      "url": "https://epoch.ai/data/notable-ai-models"
+      "model": "Gemini 4 Neon",
+      "organization": "Google DeepMind",
+      "date": "2026-11-18",
+      "parameters": null,
+      "activeParameters": null,
+      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/"
     }
   ],
   "benchmarkSnapshots": {
@@ -295,6 +295,6 @@
       "submissionDate": "2025-12-05",
       "url": "https://www.swebench.com/"
     },
-    "epochNotableCount": 1107
+    "epochNotableCount": 1119
   }
 }
