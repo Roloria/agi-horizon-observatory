@@ -1,50 +1,57 @@
 {
-  "generatedAtIso": "2026-12-19T07:16:56.780Z",
+  "generatedAtIso": "2026-12-20T07:26:23.953Z",
   "sources": [
-    {
-      "id": "deepmind-rss",
-      "name": "Google DeepMind RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 117
-    },
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 206
+      "latencyMs": 110
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 278
+      "latencyMs": 171
+    },
+    {
+      "id": "deepmind-rss",
+      "name": "Google DeepMind RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 176
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 92
+      "latencyMs": 45
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 270
+      "latencyMs": 203
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 336
+      "latencyMs": 39
     }
   ],
   "latestAnnouncements": [
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+      "date": "2026-12-19",
+      "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
+    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -109,35 +116,37 @@
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
     },
     {
+      "source": "METR",
+      "category": "eval",
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "date": "2026-12-15",
+      "url": "https://metr.org/blog/2026-12-15-monitorability/"
+    },
+    {
       "source": "Google DeepMind",
       "category": "lab",
       "title": "Lyria 4: Evolving music generation into co-production",
       "date": "2026-12-15",
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
     }
   ],
   "latestOpenReleases": [
+    {
+      "org": "zai-org",
+      "labId": "zhipu-glm",
+      "modelId": "zai-org/SCAIL-2",
+      "lastModified": "2026-12-20",
+      "likes": 368,
+      "downloads": 14405,
+      "url": "https://huggingface.co/zai-org/SCAIL-2"
+    },
     {
       "org": "moonshotai",
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2401,
-      "downloads": 177173,
+      "likes": 2437,
+      "downloads": 181506,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -145,8 +154,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 3888,
-      "downloads": 90338,
+      "likes": 4139,
+      "downloads": 110420,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -155,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 67541,
+      "downloads": 69250,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -163,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 10623,
-      "downloads": 403520,
+      "likes": 10792,
+      "downloads": 423983,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -172,8 +181,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1156,
-      "downloads": 431939,
+      "likes": 1133,
+      "downloads": 441720,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -181,8 +190,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11908,
-      "downloads": 352532,
+      "likes": 11909,
+      "downloads": 349771,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -190,8 +199,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7465,
-      "downloads": 6541954,
+      "likes": 7504,
+      "downloads": 6543638,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -200,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 94664,
+      "downloads": 94362,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -208,18 +217,9 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6087,
-      "downloads": 469583,
+      "likes": 6102,
+      "downloads": 463847,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
-    },
-    {
-      "org": "zai-org",
-      "labId": "zhipu-glm",
-      "modelId": "zai-org/GLM-5.3-Flash",
-      "lastModified": "2026-10-15",
-      "likes": 3333,
-      "downloads": 3665375,
-      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
   "latestEpochModels": [
