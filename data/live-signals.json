@@ -1,47 +1,47 @@
 {
-  "generatedAtIso": "2026-12-20T07:26:23.953Z",
+  "generatedAtIso": "2026-12-21T08:13:37.508Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 110
-    },
-    {
-      "id": "metr-rss",
-      "name": "METR RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 171
+      "latencyMs": 113
     },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 176
+      "latencyMs": 146
+    },
+    {
+      "id": "metr-rss",
+      "name": "METR RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 338
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 45
+      "latencyMs": 110
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 203
+      "latencyMs": 199
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 39
+      "latencyMs": 397
     }
   ],
   "latestAnnouncements": [
@@ -116,18 +116,18 @@
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
     },
     {
-      "source": "METR",
-      "category": "eval",
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "date": "2026-12-15",
-      "url": "https://metr.org/blog/2026-12-15-monitorability/"
-    },
-    {
       "source": "Google DeepMind",
       "category": "lab",
       "title": "Lyria 4: Evolving music generation into co-production",
       "date": "2026-12-15",
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "date": "2026-12-15",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
     }
   ],
   "latestOpenReleases": [
@@ -136,8 +136,8 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/SCAIL-2",
       "lastModified": "2026-12-20",
-      "likes": 368,
-      "downloads": 14405,
+      "likes": 371,
+      "downloads": 15656,
       "url": "https://huggingface.co/zai-org/SCAIL-2"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2437,
-      "downloads": 181506,
+      "likes": 2480,
+      "downloads": 184479,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -154,8 +154,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 4139,
-      "downloads": 110420,
+      "likes": 4383,
+      "downloads": 121760,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -164,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 69250,
+      "downloads": 70435,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 10792,
-      "downloads": 423983,
+      "likes": 10965,
+      "downloads": 439362,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1133,
-      "downloads": 441720,
+      "likes": 1134,
+      "downloads": 449286,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11909,
-      "downloads": 349771,
+      "likes": 11910,
+      "downloads": 343550,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -199,8 +199,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7504,
-      "downloads": 6543638,
+      "likes": 7552,
+      "downloads": 6872977,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -209,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 94362,
+      "downloads": 93141,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -217,8 +217,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6102,
-      "downloads": 463847,
+      "likes": 6109,
+      "downloads": 461305,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
   ],
