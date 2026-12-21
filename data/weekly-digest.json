@@ -1,29 +1,18 @@
 {
-  "generatedAtIso": "2026-12-13T02:19:21.440Z",
-  "asOfDate": "2026-12-13",
+  "generatedAtIso": "2026-12-21T10:16:00.470Z",
+  "asOfDate": "2026-12-21",
   "mode": "deterministic-scan",
   "detectedCandidates": [
     {
       "type": "new-flagship-detected",
-      "labId": "openai",
-      "labName": "OpenAI",
-      "detectedModel": "GPT-6.3 Astra",
-      "currentFlagship": "GPT-6.2 Astra",
-      "source": "OpenAI",
-      "date": "2026-12-11",
-      "title": "Introducing GPT-6.3 Astra",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-    },
-    {
-      "type": "new-flagship-detected",
-      "labId": "openai",
-      "labName": "OpenAI",
-      "detectedModel": "GPT-6 Cyber",
-      "currentFlagship": "GPT-6.2 Astra",
-      "source": "OpenAI",
-      "date": "2026-12-11",
-      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      "labId": "google-deepmind",
+      "labName": "Google DeepMind",
+      "detectedModel": "Gemini 4 is",
+      "currentFlagship": "Gemini 4 Carbon / Argon",
+      "source": "Google DeepMind",
+      "date": "2026-12-15",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
     },
     {
       "type": "hf-trending-release",
@@ -32,8 +21,18 @@
       "detectedModel": "Qwen/Qwen4-35B-A3B",
       "currentFlagship": "Qwen4-Max",
       "date": "2026-12-08",
-      "likes": 8915,
+      "likes": 10987,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "type": "hf-trending-release",
+      "labId": "qwen",
+      "labName": "阿里通义（Qwen）",
+      "detectedModel": "Qwen/Qwen4-35B-A3B-FP8",
+      "currentFlagship": "Qwen4-Max",
+      "date": "2026-12-08",
+      "likes": 1136,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
       "type": "hf-trending-release",
@@ -42,7 +41,7 @@
       "detectedModel": "MiniMaxAI/MiniMax-H3",
       "currentFlagship": "MiniMax M4",
       "date": "2026-11-24",
-      "likes": 7194,
+      "likes": 7555,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -52,41 +51,24 @@
       "detectedModel": "MiniMaxAI/MiniMax-M2",
       "currentFlagship": "MiniMax M4",
       "date": "2026-11-19",
-      "likes": 1503,
+      "likes": 1502,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
-    },
-    {
-      "type": "hf-trending-release",
-      "labId": "zhipu-glm",
-      "labName": "智谱 AI（GLM）",
-      "detectedModel": "zai-org/GLM-5.3-Flash",
-      "currentFlagship": "GLM-5.4",
-      "date": "2026-10-15",
-      "likes": 3307,
-      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     }
   ],
   "dimensionHints": [
     {
-      "conditionId": "compute-energy-infra",
-      "source": "Google DeepMind",
-      "date": "2026-12-11",
-      "title": "Easing power grid congestion",
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+      "conditionId": "long-horizon-agents",
+      "source": "METR",
+      "date": "2026-12-19",
+      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+      "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
     },
     {
       "conditionId": "alignment-governance",
-      "source": "OpenAI",
-      "date": "2026-12-11",
-      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
-    },
-    {
-      "conditionId": "long-horizon-agents",
-      "source": "METR",
-      "date": "2026-12-05",
-      "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
-      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/"
+      "source": "Google DeepMind",
+      "date": "2026-12-16",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
     }
   ],
   "appliedUpdates": []
