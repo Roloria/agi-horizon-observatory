@@ -1,50 +1,99 @@
 {
-  "generatedAtIso": "2026-12-22T08:17:48.154Z",
+  "generatedAtIso": "2026-12-23T08:07:55.852Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 208
-    },
-    {
-      "id": "metr-rss",
-      "name": "METR RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 330
+      "latencyMs": 122
     },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 334
+      "latencyMs": 143
+    },
+    {
+      "id": "metr-rss",
+      "name": "METR RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 1180
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 133
+      "latencyMs": 87
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 257
+      "latencyMs": 436
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 182
+      "latencyMs": 45
     }
   ],
   "latestAnnouncements": [
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    },
+    {
+      "source": "OpenAI",
+      "category": "lab",
+      "title": "Opening an OpenAI Office in Canada",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada"
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Bringing real-time security oversight to AI agents",
+      "date": "2026-12-22",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    },
+    {
+      "source": "METR",
+      "category": "eval",
+      "title": "Summary of METR's review of evidence regarding Amazon Ergo",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -67,20 +116,6 @@
       "url": "https://openai.com/index/next-generation-game-development"
     },
     {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "date": "2026-12-21",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
-    },
-    {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
-      "date": "2026-12-21",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
-    },
-    {
       "source": "METR",
       "category": "eval",
       "title": "Five Basic Questions About Reward Hacking on METR Tasks",
@@ -88,46 +123,11 @@
       "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
     },
     {
-      "source": "OpenAI",
-      "category": "lab",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/human-oversight-of-ai-research"
-    },
-    {
       "source": "METR",
       "category": "eval",
       "title": "Open-Source Agent Evaluation Platform",
       "date": "2026-12-17",
       "url": "https://metr.org/blog/2026-12-17-hawk/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "date": "2026-12-16",
-      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "date": "2026-12-16",
-      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
-    },
-    {
-      "source": "METR",
-      "category": "eval",
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "date": "2026-12-15",
-      "url": "https://metr.org/blog/2026-12-15-monitorability/"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "date": "2026-12-15",
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
     }
   ],
   "latestOpenReleases": [
@@ -137,7 +137,7 @@
       "modelId": "zai-org/SCAIL-2",
       "lastModified": "2026-12-20",
       "likes": 373,
-      "downloads": 20279,
+      "downloads": 20838,
       "url": "https://huggingface.co/zai-org/SCAIL-2"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2519,
-      "downloads": 187819,
+      "likes": 2564,
+      "downloads": 191884,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -154,8 +154,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 4589,
-      "downloads": 134345,
+      "likes": 4766,
+      "downloads": 152991,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -164,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 71836,
+      "downloads": 73741,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 11152,
-      "downloads": 455790,
+      "likes": 11347,
+      "downloads": 475674,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1145,
-      "downloads": 456751,
+      "likes": 1149,
+      "downloads": 468589,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11910,
-      "downloads": 341262,
+      "likes": 11915,
+      "downloads": 342816,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -199,8 +199,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7602,
-      "downloads": 6902210,
+      "likes": 7656,
+      "downloads": 6943551,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -209,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 91957,
+      "downloads": 92684,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -217,8 +217,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6107,
-      "downloads": 457052,
+      "likes": 6111,
+      "downloads": 444309,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
   ],
