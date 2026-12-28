@@ -1,47 +1,47 @@
 {
-  "generatedAtIso": "2026-12-28T09:07:54.903Z",
+  "generatedAtIso": "2026-12-28T10:59:46.234Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 215
+      "latencyMs": 159
     },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 218
+      "latencyMs": 184
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 520
+      "latencyMs": 388
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 114
+      "latencyMs": 165
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 327
+      "latencyMs": 219
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 378
+      "latencyMs": 248
     }
   ],
   "latestAnnouncements": [
@@ -136,7 +136,7 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.4",
       "lastModified": "2026-12-23",
-      "likes": 1114,
+      "likes": 1124,
       "downloads": 14124,
       "url": "https://huggingface.co/zai-org/GLM-5.4"
     },
@@ -145,7 +145,7 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2733,
+      "likes": 2734,
       "downloads": 178215,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
@@ -154,7 +154,7 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 5355,
+      "likes": 5364,
       "downloads": 235891,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
@@ -164,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 80055,
+      "downloads": 81779,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -172,7 +172,7 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 12029,
+      "likes": 12036,
       "downloads": 567520,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
@@ -199,7 +199,7 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7792,
+      "likes": 7793,
       "downloads": 6863263,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
@@ -209,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 90195,
+      "downloads": 90278,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -217,7 +217,7 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6109,
+      "likes": 6110,
       "downloads": 398180,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
