@@ -1,50 +1,57 @@
 {
-  "generatedAtIso": "2026-12-27T08:00:26.636Z",
+  "generatedAtIso": "2026-12-28T09:07:54.903Z",
   "sources": [
     {
       "id": "openai-rss",
       "name": "OpenAI RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 131
+      "latencyMs": 215
     },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 140
+      "latencyMs": 218
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 197
+      "latencyMs": 520
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 101
+      "latencyMs": 114
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 235
+      "latencyMs": 327
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 180,
-      "latencyMs": 578
+      "latencyMs": 378
     }
   ],
   "latestAnnouncements": [
+    {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "date": "2026-12-27",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
     {
       "source": "OpenAI",
       "category": "lab",
@@ -121,13 +128,6 @@
       "title": "Five Basic Questions About Reward Hacking on METR Tasks",
       "date": "2026-12-19",
       "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
-    },
-    {
-      "source": "METR",
-      "category": "eval",
-      "title": "Open-Source Agent Evaluation Platform",
-      "date": "2026-12-17",
-      "url": "https://metr.org/blog/2026-12-17-hawk/"
     }
   ],
   "latestOpenReleases": [
@@ -136,8 +136,8 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.4",
       "lastModified": "2026-12-23",
-      "likes": 988,
-      "downloads": 11852,
+      "likes": 1114,
+      "downloads": 14124,
       "url": "https://huggingface.co/zai-org/GLM-5.4"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2682,
-      "downloads": 179732,
+      "likes": 2733,
+      "downloads": 178215,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -154,8 +154,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 5240,
-      "downloads": 222338,
+      "likes": 5355,
+      "downloads": 235891,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -164,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 505,
-      "downloads": 78908,
+      "downloads": 80055,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 11876,
-      "downloads": 552260,
+      "likes": 12029,
+      "downloads": 567520,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1155,
-      "downloads": 523159,
+      "likes": 1159,
+      "downloads": 531937,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -190,8 +190,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
-      "likes": 11910,
-      "downloads": 320319,
+      "likes": 11913,
+      "downloads": 310496,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -199,8 +199,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7742,
-      "downloads": 6876783,
+      "likes": 7792,
+      "downloads": 6863263,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -209,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 90707,
+      "downloads": 90195,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -217,8 +217,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6105,
-      "downloads": 405691,
+      "likes": 6109,
+      "downloads": 398180,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
   ],
