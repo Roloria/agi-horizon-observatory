@@ -1,47 +1,47 @@
 {
-  "generatedAtIso": "2026-12-31T08:50:46.503Z",
+  "generatedAtIso": "2027-01-01T09:06:21.983Z",
   "sources": [
-    {
-      "id": "openai-rss",
-      "name": "OpenAI RSS",
-      "status": "ok",
-      "count": 6,
-      "latencyMs": 174
-    },
     {
       "id": "deepmind-rss",
       "name": "Google DeepMind RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 219
+      "latencyMs": 84
+    },
+    {
+      "id": "openai-rss",
+      "name": "OpenAI RSS",
+      "status": "ok",
+      "count": 6,
+      "latencyMs": 128
     },
     {
       "id": "metr-rss",
       "name": "METR RSS",
       "status": "ok",
       "count": 6,
-      "latencyMs": 411
+      "latencyMs": 229
     },
     {
       "id": "huggingface-api",
       "name": "HuggingFace Hub Registry",
       "status": "ok",
       "count": 10,
-      "latencyMs": 113
+      "latencyMs": 154
     },
     {
       "id": "epoch-notable-csv",
       "name": "Epoch AI Notable Models",
       "status": "ok",
       "count": 8,
-      "latencyMs": 171
+      "latencyMs": 185
     },
     {
       "id": "swebench-json",
       "name": "SWE-bench Verified JSON",
       "status": "ok",
       "count": 177,
-      "latencyMs": 384
+      "latencyMs": 280
     }
   ],
   "latestAnnouncements": [
@@ -67,6 +67,13 @@
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
     },
     {
+      "source": "Google DeepMind",
+      "category": "lab",
+      "title": "Bringing real-time security oversight to AI agents",
+      "date": "2026-12-22",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    },
+    {
       "source": "OpenAI",
       "category": "lab",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
@@ -86,13 +93,6 @@
       "title": "Opening an OpenAI Office in Canada",
       "date": "2026-12-22",
       "url": "https://openai.com/index/opening-an-openai-office-in-canada"
-    },
-    {
-      "source": "Google DeepMind",
-      "category": "lab",
-      "title": "Bringing real-time security oversight to AI agents",
-      "date": "2026-12-22",
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
     },
     {
       "source": "METR",
@@ -136,8 +136,8 @@
       "labId": "zhipu-glm",
       "modelId": "zai-org/GLM-5.4",
       "lastModified": "2026-12-31",
-      "likes": 1444,
-      "downloads": 23342,
+      "likes": 1458,
+      "downloads": 26325,
       "url": "https://huggingface.co/zai-org/GLM-5.4"
     },
     {
@@ -145,8 +145,8 @@
       "labId": "moonshot-kimi",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "lastModified": "2026-12-17",
-      "likes": 2870,
-      "downloads": 183922,
+      "likes": 2885,
+      "downloads": 186210,
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     },
     {
@@ -154,8 +154,8 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "lastModified": "2026-12-14",
-      "likes": 5693,
-      "downloads": 268634,
+      "likes": 5748,
+      "downloads": 279586,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
@@ -164,7 +164,7 @@
       "modelId": "ByteDance-Seed/Seed-OSS-36B-Instruct",
       "lastModified": "2026-12-14",
       "likes": 506,
-      "downloads": 84021,
+      "downloads": 84657,
       "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
     },
     {
@@ -172,8 +172,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B",
       "lastModified": "2026-12-08",
-      "likes": 12564,
-      "downloads": 620206,
+      "likes": 12720,
+      "downloads": 639930,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     },
     {
@@ -181,8 +181,8 @@
       "labId": "qwen",
       "modelId": "Qwen/Qwen4-35B-A3B-FP8",
       "lastModified": "2026-12-08",
-      "likes": 1191,
-      "downloads": 564596,
+      "likes": 1193,
+      "downloads": 576390,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
     },
     {
@@ -191,7 +191,7 @@
       "modelId": "moonshotai/Kimi-K3",
       "lastModified": "2026-12-01",
       "likes": 11921,
-      "downloads": 300558,
+      "downloads": 295987,
       "url": "https://huggingface.co/moonshotai/Kimi-K3"
     },
     {
@@ -199,8 +199,8 @@
       "labId": "minimax",
       "modelId": "MiniMaxAI/MiniMax-H3",
       "lastModified": "2026-11-24",
-      "likes": 7930,
-      "downloads": 7201212,
+      "likes": 7951,
+      "downloads": 7308546,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
     },
     {
@@ -209,7 +209,7 @@
       "modelId": "MiniMaxAI/MiniMax-M2",
       "lastModified": "2026-11-19",
       "likes": 1502,
-      "downloads": 88613,
+      "downloads": 87851,
       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
     },
     {
@@ -217,12 +217,20 @@
       "labId": "deepseek",
       "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "lastModified": "2026-11-10",
-      "likes": 6121,
-      "downloads": 378571,
+      "likes": 6125,
+      "downloads": 369481,
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
   ],
   "latestEpochModels": [
+    {
+      "model": "Grok 5",
+      "organization": "xAI",
+      "date": "2026-12-31",
+      "parameters": "1.80T",
+      "activeParameters": null,
+      "url": "https://epoch.ai/data/notable-ai-models"
+    },
     {
       "model": "Mistral 5 Nano Preview",
       "organization": "Mistral AI,Nvidia",
@@ -278,14 +286,6 @@
       "parameters": "26.4B",
       "activeParameters": "3.4B",
       "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
-    },
-    {
-      "model": "Gemini 4 Neon",
-      "organization": "Google DeepMind",
-      "date": "2026-11-18",
-      "parameters": null,
-      "activeParameters": null,
-      "url": "https://deepmind.google/models/model-cards/gemini-4-neon/"
     }
   ],
   "benchmarkSnapshots": {
@@ -295,6 +295,6 @@
       "submissionDate": "2026-03-27",
       "url": "https://www.swebench.com/"
     },
-    "epochNotableCount": 1119
+    "epochNotableCount": 1120
   }
 }
